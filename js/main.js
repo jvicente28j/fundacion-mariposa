@@ -1,0 +1,154 @@
+/*
+ * main.js — rellena la página con CONTENIDO (js/contenido.js)
+ * y gestiona el menú, el slider y las tarjetas/panel.
+ */
+(function () {
+  "use strict";
+  const C = window.CONTENIDO || CONTENIDO;
+  const $ = (sel, raiz = document) => raiz.querySelector(sel);
+  const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+
+  // Lee "a.b.c" dentro de CONTENIDO
+  const leer = (ruta) => ruta.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
+
+  // Crea un elemento con atributos y texto (textContent: nunca HTML suelto)
+  function el(etiqueta, attrs = {}, hijos = []) {
+    const n = document.createElement(etiqueta);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "texto") n.textContent = v;
+      else if (k === "clase") n.className = v;
+      else n.setAttribute(k, v === true ? "" : v);
+    }
+    for (const h of [].concat(hijos)) if (h) n.append(h);
+    return n;
+  }
+
+  function imagen(datos, extra = {}) {
+    return el("img", { src: datos.src, alt: datos.alt || "", loading: "lazy", decoding: "async", ...extra });
+  }
+
+  const ICONOS = {
+    instagram:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>',
+    linkedin:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    correo:
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+  };
+
+  /* ---------- Rellenar desde CONTENIDO ---------- */
+  function rellenarTextos() {
+    document.title = C.sitio.tituloPestaña;
+    const meta = $('meta[name="description"]');
+    if (meta) meta.content = C.sitio.descripcion;
+    $$("[data-texto]").forEach((n) => {
+      const v = leer(n.dataset.texto);
+      if (v != null) n.textContent = v;
+    });
+    $$("[data-img]").forEach((n) => {
+      const v = leer(n.dataset.img);
+      if (v) {
+        n.src = v.src;
+        // La mascota es decorativa salvo en la cabecera
+        if (n.id === "mascota-cabecera") n.alt = v.alt;
+      }
+    });
+  }
+
+  function rellenarMenu() {
+    const lista = $("#menu-lista");
+    C.menu.forEach((item) => lista.append(el("li", {}, el("a", { href: item.ancla, texto: item.texto }))));
+  }
+
+  function rellenarDescubre() {
+    const caja = $("#descubre-parrafos");
+    C.descubre.parrafos.forEach((p) => caja.append(el("p", { texto: p })));
+    const wrap = $("#slider-diapositivas");
+    const total = C.descubre.slides.length;
+    C.descubre.slides.forEach((s, i) => {
+      wrap.append(
+        el("figure", { clase: "swiper-slide", role: "group", "aria-roledescription": "diapositiva", "aria-label": `${i + 1} de ${total}` }, [
+          imagen(s, { loading: i === 0 ? "eager" : "lazy", width: 800, height: 600 }),
+          s.pie ? el("figcaption", { texto: s.pie }) : null,
+        ])
+      );
+    });
+  }
+
+  function crearPanel(t) {
+    const p = t.panel;
+    const puntos = el(
+      "ol",
+      { clase: "panel__puntos" },
+      p.puntos.map((pt, i) =>
+        el("li", {}, [el("span", { clase: "panel__num", "aria-hidden": "true", texto: String(i + 1) }), el("div", {}, [el("h4", { texto: pt.titulo }), el("p", { texto: pt.texto })])])
+      )
+    );
+    const galeria = p.galeria
+      ? el("div", { clase: "panel__galeria" }, p.galeria.map((g) => el("figure", {}, imagen(g, { width: 800, height: 600 }))))
+      : null;
+    return el(
+      "div",
+      { clase: `panel panel--${t.color}`, id: `panel-${t.id}`, role: "tabpanel", "aria-labelledby": `tab-${t.id}`, tabindex: "0" },
+      [
+        el("figure", { clase: "panel__imagen" }, imagen(p.imagen, { width: 800, height: 600 })),
+        el("div", { clase: "panel__texto" }, [el("h3", { texto: p.titular }), el("p", { clase: "panel__entradilla", texto: p.entradilla }), puntos]),
+        galeria,
+      ]
+    );
+  }
+
+  function rellenarTarjetas() {
+    const lista = $("#tarjetas");
+    const paneles = $("#paneles");
+    if (C.panelInicial === "bienvenida") {
+      paneles.append(
+        el("div", { clase: "panel panel--bienvenida", id: "panel-bienvenida" }, [
+          el("figure", { clase: "panel__imagen" }, imagen(C.mascota.saludo, { alt: "", width: 322, height: 279 })),
+          el("div", { clase: "panel__texto" }, [el("h3", { texto: C.bienvenida.titular }), el("p", { texto: C.bienvenida.texto })]),
+        ])
+      );
+    }
+    C.tarjetas.forEach((t) => {
+      lista.append(
+        el("article", { clase: `tarjeta tarjeta--${t.color}`, id: t.id }, [
+          el("h3", { clase: "tarjeta__titulo", texto: t.titulo }),
+          el("p", { texto: t.texto }),
+          el("button", {
+            clase: "boton tarjeta__boton",
+            type: "button",
+            role: "tab",
+            id: `tab-${t.id}`,
+            "aria-controls": `panel-${t.id}`,
+            "aria-selected": "false",
+            texto: t.boton,
+          }),
+        ])
+      );
+      paneles.append(crearPanel(t));
+    });
+  }
+
+  function rellenarContacto() {
+    const ul = $("#redes");
+    C.contacto.redes.forEach((r) => {
+      const a = el("a", { clase: `red red--${r.tipo}`, href: r.url }, [
+        el("span", { clase: "red__icono" }),
+        el("span", { clase: "red__texto" }, [el("strong", { texto: r.texto }), el("span", { texto: r.detalle })]),
+      ]);
+      a.firstChild.innerHTML = ICONOS[r.tipo] || "";
+      if (/^https?:/.test(r.url)) {
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      ul.append(el("li", {}, a));
+    });
+  }
+
+  rellenarTextos();
+  rellenarMenu();
+  rellenarDescubre();
+  rellenarTarjetas();
+  rellenarContacto();
+})();
