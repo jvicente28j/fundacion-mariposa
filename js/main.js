@@ -7,6 +7,7 @@
   const C = window.CONTENIDO || CONTENIDO;
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
+  const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // Lee "a.b.c" dentro de CONTENIDO
   const leer = (ruta) => ruta.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
@@ -174,10 +175,83 @@
     });
   }
 
+  /* ---------- Carrusel (conserva el scroll horizontal sin CDN) ---------- */
+  function iniciarSlider() {
+    const slider = $("#slider");
+    // Esta variable la aporta el CSS de Swiper; link.sheet también puede existir si falla la descarga.
+    const estilosCargados = getComputedStyle(slider).getPropertyValue("--swiper-theme-color").trim();
+    if (typeof window.Swiper !== "function" || !estilosCargados) {
+      $(".swiper-wrapper", slider).tabIndex = 0;
+      return;
+    }
+
+    const swiper = new window.Swiper(slider, {
+      loop: true,
+      speed: movimientoReducido.matches ? 0 : 500,
+      autoplay: {
+        enabled: !movimientoReducido.matches,
+        delay: 5000,
+        disableOnInteraction: false,
+      },
+      navigation: {
+        prevEl: $(".swiper-button-prev", slider),
+        nextEl: $(".swiper-button-next", slider),
+      },
+      pagination: { el: $(".swiper-pagination", slider), clickable: true },
+      // Solo captura las flechas cuando el foco está en el carrusel.
+      keyboard: { enabled: false, onlyInViewport: true, pageUpDown: false },
+      a11y: {
+        enabled: true,
+        prevSlideMessage: "Imagen anterior",
+        nextSlideMessage: "Imagen siguiente",
+        firstSlideMessage: "Esta es la primera imagen",
+        lastSlideMessage: "Esta es la última imagen",
+        paginationBulletMessage: "Ir a la imagen {{index}}",
+        slideLabelMessage: "{{index}} de {{slidesLength}}",
+        containerRoleDescriptionMessage: "carrusel",
+        itemRoleDescriptionMessage: "diapositiva",
+      },
+    });
+    let ratonDentro = false;
+    slider.tabIndex = 0;
+
+    function actualizarReproduccion() {
+      const tieneFoco = slider.contains(document.activeElement);
+      const reproducir = !movimientoReducido.matches && !ratonDentro && !tieneFoco && !document.hidden;
+      swiper.params.speed = movimientoReducido.matches ? 0 : 500;
+      swiper.params.autoplay.enabled = !movimientoReducido.matches;
+      // stop/start evita que una transición interna reanude el autoplay con foco.
+      if (reproducir && !swiper.autoplay.running) swiper.autoplay.start();
+      else if (!reproducir && swiper.autoplay.running) swiper.autoplay.stop();
+      if (tieneFoco) swiper.keyboard.enable();
+      else swiper.keyboard.disable();
+      swiper.wrapperEl.setAttribute("aria-live", reproducir ? "off" : "polite");
+    }
+
+    slider.addEventListener("pointerenter", (evento) => {
+      if (evento.pointerType === "mouse") {
+        ratonDentro = true;
+        actualizarReproduccion();
+      }
+    });
+    slider.addEventListener("pointerleave", (evento) => {
+      if (evento.pointerType === "mouse") {
+        ratonDentro = false;
+        actualizarReproduccion();
+      }
+    });
+    slider.addEventListener("focusin", actualizarReproduccion);
+    slider.addEventListener("focusout", () => queueMicrotask(actualizarReproduccion));
+    document.addEventListener("visibilitychange", actualizarReproduccion);
+    movimientoReducido.addEventListener("change", actualizarReproduccion);
+    actualizarReproduccion();
+  }
+
   rellenarTextos();
   rellenarMenu();
   rellenarDescubre();
   rellenarTarjetas();
   rellenarContacto();
   iniciarMenu();
+  iniciarSlider();
 })();

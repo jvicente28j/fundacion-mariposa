@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 2 · Componentes interactivos**
-- Siguiente paso exacto: añadir Swiper 11.x con versión exacta por jsDelivr y comprobar autoplay, controles, pausa y modo de movimiento reducido.
+- Siguiente paso exacto: activar las tarjetas como pestañas accesibles (un panel visible, teclado y estado inicial configurable) y añadir su transición.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -25,7 +25,7 @@
 
 ## Fase 2 · Componentes interactivos
 - [x] Cabecera fija + menú hamburguesa con anclas
-- [ ] Slider Swiper
+- [x] Slider Swiper
 - [ ] Tarjetas como pestañas accesibles + panel dinámico
 - [ ] Scroll suave y salto al panel en móvil
 
@@ -58,6 +58,8 @@
 - Fase 1: cabecera con fondo blanco (la mascota luce más). Sin Swiper el slider funciona como fila con scroll horizontal.
 - Capturas de revisión: puppeteer-core instalado solo en el scratchpad del agente (no en el proyecto), usando el Chrome del equipo.
 - Fase 2: se continúa por encargo explícito del usuario; la revisión de la fase queda pendiente de Claude. Menú comprobado en el navegador: apertura/cierre, Escape con retorno de foco, enlace y clic fuera; consola sin errores.
+- Fase 2: Swiper **11.2.10**, última estable 11.x comprobada en https://data.jsdelivr.com/v1/package/npm/swiper; CSS y JS fijados en jsDelivr. Autoplay de 5 s; se detiene con ratón, foco, pestaña del navegador oculta o movimiento reducido, y vuelve a empezar al salir. El teclado del carrusel solo se activa cuando tiene foco, para no capturar flechas ajenas.
+- Fase 2: Swiper comprobado en Chrome: autoplay, flechas, puntos, teclado, bucle, gesto táctil a 390 px y cambio de preferencia de movimiento (también carga inicial reducida), sin errores de consola. Bloqueando por separado el JS y el CSS del CDN se conserva el scroll horizontal con teclado y el menú, sin excepciones de JavaScript. No se añadieron dependencias al proyecto.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)

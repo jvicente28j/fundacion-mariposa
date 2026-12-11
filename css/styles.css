@@ -255,7 +255,14 @@ a { color: var(--turquesa-oscuro); }
 
 /* Slider (estilos propios; Swiper aporta el movimiento) */
 .swiper {
+  --swiper-navigation-color: var(--morado);
+  --swiper-navigation-size: 20px;
+  --swiper-pagination-color: var(--magenta-oscuro);
+  --swiper-pagination-bullet-inactive-color: var(--noche);
+  --swiper-pagination-bullet-inactive-opacity: 0.4;
   position: relative;
+  min-width: 0;
+  width: 100%;
   overflow: hidden;
   border-radius: var(--radio);
   background: var(--blanco);
@@ -270,6 +277,22 @@ a { color: var(--turquesa-oscuro); }
 .swiper:not(.swiper-initialized) .swiper-slide { flex: 0 0 100%; scroll-snap-align: start; }
 .swiper:not(.swiper-initialized) .swiper-button-prev,
 .swiper:not(.swiper-initialized) .swiper-button-next { display: none; }
+
+.swiper-button-prev,
+.swiper-button-next {
+  width: 44px;
+  height: 44px;
+  top: 42%;
+  margin-top: -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  box-shadow: var(--sombra-suave);
+}
+.swiper-button-prev:hover,
+.swiper-button-next:hover { color: var(--magenta-oscuro); }
+.swiper-pagination-bullet { width: 12px; height: 12px; }
 
 .swiper-slide img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .swiper-slide figcaption {
