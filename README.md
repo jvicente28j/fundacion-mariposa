@@ -56,13 +56,16 @@ Consejos:
 | `descubre` | Título, párrafos y diapositivas del slider (`slides`) |
 | `tarjetas` | Las tres tarjetas (Cuidados, Derma VII, Teo) y el contenido de su panel: `titular`, `entradilla`, `imagen`, `puntos` y `galeria` (opcional) |
 | `panelInicial` | Panel abierto al cargar: `"derma-vii"`, `"cuidados"`, `"teo"` o `"bienvenida"` (mascota saludando) |
+| `bienvenida` | Titular y texto del panel de bienvenida |
 | `contacto` | Instagram, LinkedIn, correo y aviso legal del pie |
 
-Puedes añadir o quitar párrafos, diapositivas o puntos copiando o borrando un elemento completo de la lista (de `{` a `},`).
+Puedes añadir o quitar párrafos copiando o borrando una cadena completa con su coma (`"Texto del párrafo",`). Para diapositivas o puntos, copia o borra el objeto completo (de `{` a `},`).
+
+Si la URL termina en `#cuidados`, `#derma-vii` o `#teo`, ese tema tiene prioridad sobre `panelInicial`.
 
 ### Publicar los cambios
 
-Cada cambio que se sube a la rama `main` de GitHub se publica solo en GitHub Pages en uno o dos minutos:
+Sube los cambios a la rama `main` de GitHub para publicarlos en GitHub Pages:
 
 ```bash
 git add .
@@ -72,11 +75,17 @@ git push
 
 También puedes editar `js/contenido.js` directamente en la web de GitHub (icono del lápiz) y pulsar **Commit changes**.
 
+La publicación suele tardar unos minutos. En este repositorio algún push no ha disparado la publicación automática; si no arranca, solicítala con GitHub CLI (`gh`, con sesión iniciada):
+
+```bash
+gh api -X POST repos/jvicente28j/fundacion-mariposa/pages/builds
+```
+
 ---
 
 ## Ver la web en tu ordenador
 
-Abre `index.html` con doble clic, o mejor, levanta un servidor local desde la carpeta del proyecto:
+Abre `index.html` con doble clic, o mejor, levanta un servidor local desde la carpeta del proyecto (el comando `npx` requiere Node.js y npm):
 
 ```bash
 npx serve -l 8000 .

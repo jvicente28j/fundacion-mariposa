@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 4 · Pulido y revisión completados; revisión cruzada de Codex hecha**
-- Siguiente paso exacto: revisión cruzada de la Fase 5 por Codex; después, Claude escribe el "Resumen para mañana".
+- Fase en curso: **Fase 5 · Publicación y documentación revisadas por Codex**
+- Siguiente paso exacto: Claude: escribir el Resumen para mañana
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -48,6 +48,7 @@
 - [x] Rutas relativas comprobadas para GitHub Pages
 - [x] `README.md` con cómo cambiar textos e imágenes
 - [x] URL pública anotada arriba (comprobada en GitHub Pages tras el commit 0b14e18: menú, slider, pestañas, vuelo y aparición del contenido sin errores a 390, 768 y 1366 px)
+- Revisado por Codex: OK. README contrastado con el código: añadido el bloque bienvenida, corregida la instrucción de párrafos (son cadenas, no objetos) y aclarados la prioridad del fragmento sobre panelInicial, el requisito de Node/npm y cómo solicitar una publicación si no se dispara sola. Web pública comprobada a 390 y 1366 px con todas las imágenes cargadas: sin errores/avisos de consola, peticiones fallidas ni 404; vuelo y aterrizaje correctos. Apertura directa con file:// comprobada; slider recortado a 4:3 y paneles sin recorte. Solo se modificó documentación.
 
 ## Decisiones
 - Entorno: esta carpeta (`C:\Users\manch\orca\workspaces\fundacion-mariposa\sponge`) es un **worktree de Orca** del repositorio local `C:\Users\manch\orca\projects\fundacion-mariposa`. Ya es repo git: no hacer `git init`. Comprobar la rama con `git branch --show-current` y el remoto con `git remote -v`. GitHub Pages publica desde `main`, así que al cerrar cada fase hay que asegurarse de que los cambios llegan a `main` en GitHub (push de la rama y merge a `main`, o push directo a `main` si es la rama del worktree).
