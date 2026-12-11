@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 3 · Animación de la mascota revisada por Codex**
-- Siguiente paso exacto: Fase 4, rendimiento (lazy loading, prioridad de la imagen de la intro, tamaños).
+- Siguiente paso exacto: revisión cruzada de la Fase 4 por Codex. Después, Fase 5 (publicación y README).
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -40,7 +40,7 @@
 ## Fase 4 · Pulido y revisión
 - [x] Responsive revisado (móvil, tablet, escritorio)
 - [x] Accesibilidad (alt, contraste, teclado)
-- [ ] Rendimiento (lazy loading, tamaños)
+- [x] Rendimiento (lazy loading, tamaños)
 - [ ] Revisión cruzada por el otro agente
 
 ## Fase 5 · Publicación
@@ -80,6 +80,8 @@
 - Fase 4: lo último del pie podía quedarse invisible en tablet (nunca llega al 90 % de la pantalla): al tocar el fondo de la página se muestra todo lo pendiente.
 - Fase 4: los contactos del pie van en 3 columnas solo desde 960 px; en tablet se apilan (el correo se partía mal). Los números de los paneles usan el tono oscuro con texto blanco.
 - Fase 4: auditoría axe-core (WCAG 2.1 AA + buenas prácticas) sin fallos a 390 y 1366 px con cada pestaña abierta.
+
+- Fase 4 (rendimiento): lo hizo Claude porque era poco trabajo. Todas las imágenes generadas llevan loading="lazy", decoding="async", width y height (salvo la primera diapositiva, eager); la mascota de la intro va con fetchpriority="high"; preconnect a cdn.jsdelivr.net. Unos 300 KB transferidos en total; lo más pesado es Swiper (bundle completo, se deja así por sencillez) y los PNG de la mascota (ya están a su tamaño de uso).
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
