@@ -3,16 +3,16 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 0 · Preparación del repositorio** (sin empezar)
-- Siguiente paso exacto: comprobar `git`, `gh` y `gh auth status`.
-- Repositorio: (pendiente, Fase 0)
-- URL pública: (pendiente, Fase 0; la web se verá cuando exista `index.html`)
+- Fase en curso: **Fase 1 · Esqueleto visual**
+- Siguiente paso exacto: crear estructura de carpetas, `index.html`, `css/styles.css`, `js/contenido.js`.
+- Repositorio: https://github.com/jvicente28j/fundacion-mariposa
+- URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
 ## Fase 0 · Preparación del repositorio
-- [ ] `git` y `gh` disponibles, sesión de GitHub iniciada
-- [ ] `git init`, `.gitignore` y commit "kit inicial"
-- [ ] Repo público creado en GitHub y push hecho
-- [ ] GitHub Pages activado (main, raíz) y URL anotada arriba
+- [x] `git` y `gh` disponibles, sesión de GitHub iniciada
+- [x] `git init`, `.gitignore` y commit "kit inicial"
+- [x] Repo público creado en GitHub y push hecho
+- [x] GitHub Pages activado (main, raíz) y URL anotada arriba
 
 ## Fase 1 · Esqueleto visual
 - [ ] Estructura de carpetas y archivos base
@@ -48,6 +48,9 @@
 
 ## Decisiones
 - Entorno: esta carpeta (`C:\Users\manch\orca\workspaces\fundacion-mariposa\sponge`) es un **worktree de Orca** del repositorio local `C:\Users\manch\orca\projects\fundacion-mariposa`. Ya es repo git: no hacer `git init`. Comprobar la rama con `git branch --show-current` y el remoto con `git remote -v`. GitHub Pages publica desde `main`, así que al cerrar cada fase hay que asegurarse de que los cambios llegan a `main` en GitHub (push de la rama y merge a `main`, o push directo a `main` si es la rama del worktree).
+
+- Fase 0: el repo es un worktree sin `main` local (solo `master` vacío). Se trabaja en la rama del worktree, que sigue a `origin/main` (`git push` = `git push origin HEAD:main`, con `push.default=upstream`). `gh repo create --source` no reconoce worktrees, así que se creó el repo vacío y se añadió `origin` a mano.
+- No hay Python en el equipo: el servidor local se levanta con `npx serve` (Node 22).
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
