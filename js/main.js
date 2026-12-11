@@ -8,6 +8,7 @@
   const $ = (sel, raiz = document) => raiz.querySelector(sel);
   const $$ = (sel, raiz = document) => Array.from(raiz.querySelectorAll(sel));
   const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const vistaEscritorio = window.matchMedia("(min-width: 960px)");
 
   // Lee "a.b.c" dentro de CONTENIDO
   const leer = (ruta) => ruta.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
@@ -105,9 +106,9 @@
     const paneles = $("#paneles");
     if (C.panelInicial === "bienvenida") {
       paneles.append(
-        el("div", { clase: "panel panel--bienvenida", id: "panel-bienvenida" }, [
+        el("div", { clase: "panel panel--bienvenida", id: "panel-bienvenida", role: "region", "aria-labelledby": "bienvenida-titulo", tabindex: "0" }, [
           el("figure", { clase: "panel__imagen" }, imagen(C.mascota.saludo, { alt: "", width: 322, height: 279 })),
-          el("div", { clase: "panel__texto" }, [el("h3", { texto: C.bienvenida.titular }), el("p", { texto: C.bienvenida.texto })]),
+          el("div", { clase: "panel__texto" }, [el("h3", { id: "bienvenida-titulo", texto: C.bienvenida.titular }), el("p", { texto: C.bienvenida.texto })]),
         ])
       );
     }
@@ -247,6 +248,69 @@
     actualizarReproduccion();
   }
 
+  /* ---------- Pestañas con activación automática (WAI-ARIA) ---------- */
+  function iniciarPestanas() {
+    const lista = $("#tarjetas");
+    const pestanas = $$('[role="tab"]', lista);
+    const paneles = $$(".panel", $("#paneles"));
+    let panelActual = null;
+
+    function activar(id, { animar = true } = {}) {
+      const panel = paneles.find((p) => p.id === `panel-${id}`);
+      if (!panel) return null;
+      if (panel === panelActual) return panel;
+
+      pestanas.forEach((pestana, indice) => {
+        const seleccionada = pestana.getAttribute("aria-controls") === panel.id;
+        pestana.setAttribute("aria-selected", String(seleccionada));
+        pestana.tabIndex = seleccionada || (id === "bienvenida" && indice === 0) ? 0 : -1;
+      });
+      paneles.forEach((p) => {
+        p.hidden = p !== panel;
+        p.classList.remove("panel--entrando");
+      });
+      if (animar && !movimientoReducido.matches) panel.classList.add("panel--entrando");
+      panelActual = panel;
+      return panel;
+    }
+
+    pestanas.forEach((pestana, indice) => {
+      // Los botones nativos también generan click con Enter y Espacio.
+      pestana.addEventListener("click", () => activar(pestana.id.slice(4)));
+      pestana.addEventListener("keydown", (evento) => {
+        let siguiente;
+        switch (evento.key) {
+          case "ArrowRight":
+          case "ArrowDown": siguiente = (indice + 1) % pestanas.length; break;
+          case "ArrowLeft":
+          case "ArrowUp": siguiente = (indice - 1 + pestanas.length) % pestanas.length; break;
+          case "Home": siguiente = 0; break;
+          case "End": siguiente = pestanas.length - 1; break;
+          default: return;
+        }
+        evento.preventDefault();
+        evento.stopPropagation();
+        const nueva = pestanas[siguiente];
+        activar(nueva.id.slice(4));
+        nueva.focus();
+      });
+    });
+
+    function actualizarOrientacion() {
+      lista.setAttribute("aria-orientation", vistaEscritorio.matches ? "horizontal" : "vertical");
+    }
+    vistaEscritorio.addEventListener("change", actualizarOrientacion);
+    actualizarOrientacion();
+
+    const inicial = C.panelInicial || "derma-vii";
+    if (!activar(inicial, { animar: false })) {
+      if (!activar("derma-vii", { animar: false }) && pestanas[0]) {
+        activar(pestanas[0].id.slice(4), { animar: false });
+      }
+    }
+    return activar;
+  }
+
   rellenarTextos();
   rellenarMenu();
   rellenarDescubre();
@@ -254,4 +318,5 @@
   rellenarContacto();
   iniciarMenu();
   iniciarSlider();
+  iniciarPestanas();
 })();

@@ -366,6 +366,13 @@ a { color: var(--turquesa-oscuro); }
 .panel--naranja { --c: var(--naranja); --c-oscuro: var(--naranja-oscuro); --c-suave: var(--naranja-suave); }
 .panel--bienvenida { --c: var(--lavanda); --c-oscuro: var(--morado); --c-suave: var(--lavanda-suave); }
 .panel[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel--entrando { animation: entrada-panel 350ms ease both; }
+}
+@keyframes entrada-panel {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 .panel:focus-visible { outline-offset: 4px; }
 .panel__imagen img {
   width: 100%;

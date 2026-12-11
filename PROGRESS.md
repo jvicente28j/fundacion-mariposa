@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 2 · Componentes interactivos**
-- Siguiente paso exacto: activar las tarjetas como pestañas accesibles (un panel visible, teclado y estado inicial configurable) y añadir su transición.
+- Siguiente paso exacto: añadir scroll suave a las anclas, salto al panel en móvil con ratón/dedo y apertura de pestañas desde enlaces y fragmentos de URL.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -26,7 +26,7 @@
 ## Fase 2 · Componentes interactivos
 - [x] Cabecera fija + menú hamburguesa con anclas
 - [x] Slider Swiper
-- [ ] Tarjetas como pestañas accesibles + panel dinámico
+- [x] Tarjetas como pestañas accesibles + panel dinámico
 - [ ] Scroll suave y salto al panel en móvil
 
 ## Fase 3 · Animación de la mascota
@@ -60,6 +60,8 @@
 - Fase 2: se continúa por encargo explícito del usuario; la revisión de la fase queda pendiente de Claude. Menú comprobado en el navegador: apertura/cierre, Escape con retorno de foco, enlace y clic fuera; consola sin errores.
 - Fase 2: Swiper **11.2.10**, última estable 11.x comprobada en https://data.jsdelivr.com/v1/package/npm/swiper; CSS y JS fijados en jsDelivr. Autoplay de 5 s; se detiene con ratón, foco, pestaña del navegador oculta o movimiento reducido, y vuelve a empezar al salir. El teclado del carrusel solo se activa cuando tiene foco, para no capturar flechas ajenas.
 - Fase 2: Swiper comprobado en Chrome: autoplay, flechas, puntos, teclado, bucle, gesto táctil a 390 px y cambio de preferencia de movimiento (también carga inicial reducida), sin errores de consola. Bloqueando por separado el JS y el CSS del CDN se conserva el scroll horizontal con teclado y el menú, sin excepciones de JavaScript. No se añadieron dependencias al proyecto.
+- Fase 2: pestañas con activación por clic/Enter/Espacio y automática con flechas en ambas direcciones, Inicio/Fin y un único tabulador activo. La orientación ARIA sigue el layout (vertical por debajo de 960 px). Se conserva el foco en la pestaña; Tab entra al panel visible. El estado de bienvenida es una región con título propio, sin pestaña seleccionada; un panelInicial desconocido vuelve a Derma VII.
+- Fase 2: comprobados todos los controles de pestañas y vuelta circular, estados aria-selected/tabindex/hidden, opciones iniciales Derma VII/Cuidados/bienvenida y valor no válido. Fundido con translateY de 350 ms solo sin movimiento reducido; sin animación al cargar. Pruebas a 1280 y 390 px sin errores de consola; contenido.js e imágenes intactos.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
