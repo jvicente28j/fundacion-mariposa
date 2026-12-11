@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Foto: cómo se aplica Derma VII (imagen provisional)">
+<rect width="800" height="600" fill="#FDEEF4"/>
+<circle cx="96" cy="90" r="132" fill="#EB4F8D" opacity=".35"/>
+<circle cx="720" cy="528" r="168.00000000000003" fill="#F7D35A" opacity=".3"/>
+<circle cx="656" cy="108" r="36" fill="#F7D35A" opacity=".8"/>
+<g transform="translate(400 240)"><rect x="-120" y="-30" width="200" height="70" rx="30" fill="#EB4F8D"/><rect x="80" y="-18" width="40" height="46" rx="8" fill="#7E2FA2"/><text x="-20" y="15" text-anchor="middle" font-family="Arial" font-size="26" font-weight="700" fill="#fff">VII</text></g>
+<rect x="145" y="396" width="510" height="56" rx="28" fill="#FFFFFF" opacity=".92"/>
+<text x="400" y="433" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="28" font-weight="700" fill="#3C3F66">Foto: cómo se aplica Derma VII</text>
+
+</svg>
