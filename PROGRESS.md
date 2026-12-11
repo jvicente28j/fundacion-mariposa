@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 1 · Esqueleto visual**
-- Siguiente paso exacto: crear estructura de carpetas, `index.html`, `css/styles.css`, `js/contenido.js`.
+- Siguiente paso exacto: esperar la revisión del usuario de la Fase 1. Después, Fase 2: menú hamburguesa (abrir/cerrar, Escape, cerrar al pulsar ancla) en js/main.js.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -15,12 +15,12 @@
 - [x] GitHub Pages activado (main, raíz) y URL anotada arriba
 
 ## Fase 1 · Esqueleto visual
-- [ ] Estructura de carpetas y archivos base
-- [ ] `index.html` semántico con todas las secciones e ids
-- [ ] `css/styles.css`: variables de paleta, tipografías, layout responsive
-- [ ] `js/contenido.js` con textos de ejemplo y rutas de imágenes
-- [ ] Placeholders SVG en `assets/img/placeholders/`
-- [ ] Mascota `pose-frente.png` colocada en la cabecera (estática)
+- [x] Estructura de carpetas y archivos base
+- [x] `index.html` semántico con todas las secciones e ids
+- [x] `css/styles.css`: variables de paleta, tipografías, layout responsive
+- [x] `js/contenido.js` con textos de ejemplo y rutas de imágenes
+- [x] Placeholders SVG en `assets/img/placeholders/`
+- [x] Mascota `pose-frente.png` colocada en la cabecera (estática)
 - [ ] Revisión del usuario (PARAR aquí)
 
 ## Fase 2 · Componentes interactivos
@@ -51,6 +51,12 @@
 
 - Fase 0: el repo es un worktree sin `main` local (solo `master` vacío). Se trabaja en la rama del worktree, que sigue a `origin/main` (`git push` = `git push origin HEAD:main`, con `push.default=upstream`). `gh repo create --source` no reconoce worktrees, así que se creó el repo vacío y se añadió `origin` a mano.
 - No hay Python en el equipo: el servidor local se levanta con `npx serve` (Node 22).
+
+- Fase 1: el HTML trae la estructura y los contenedores; js/main.js lo rellena todo desde CONTENIDO (textos con textContent, nunca HTML).
+- Fase 1: las ids de ancla (cuidados, derma-vii, teo) van en las tarjetas; los paneles son panel-<id>.
+- Fase 1: para contraste AA, los botones y títulos de color usan tonos oscuros (--magenta-oscuro, --turquesa-oscuro, --naranja-oscuro) definidos en :root junto a la paleta, más tonos -suave para fondos.
+- Fase 1: cabecera con fondo blanco (la mascota luce más). Sin Swiper el slider funciona como fila con scroll horizontal.
+- Capturas de revisión: puppeteer-core instalado solo en el scratchpad del agente (no en el proyecto), usando el Chrome del equipo.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
