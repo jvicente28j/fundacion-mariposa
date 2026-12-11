@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 3 · Animación de la mascota**
-- Siguiente paso exacto: Fase 3 (Claude): js/animacion-mascota.js con GSAP + ScrollTrigger: intro con aleteo, vuelo hasta #hueco-mascota, aparición del contenido y modo reduced-motion.
+- Siguiente paso exacto: revisión cruzada de la Fase 3 por Codex (animación de la mascota, aparición del contenido, reduced-motion, sin regresiones de Fase 2). Después, Fase 4.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -31,10 +31,10 @@
 - Revisado por Claude: OK a 390 y 1366 px (menú con Escape y foco, Swiper iniciado, pestañas con flechas/Inicio/Fin, ancla #cuidados abre su pestaña, sin desbordamiento, consola sin errores ni avisos). Fallo encontrado y arreglado: al saltar a una tarjeta o panel quedaba 80 px más abajo de lo debido porque se sumaban scroll-padding-top del html y scroll-margin-top; se quitó scroll-margin-top.
 
 ## Fase 3 · Animación de la mascota
-- [ ] Pantalla de intro con aleteo
-- [ ] Recorrido con ScrollTrigger hasta la cabecera (cambio de poses)
-- [ ] Aparición progresiva del contenido
-- [ ] Modo `prefers-reduced-motion`
+- [x] Pantalla de intro con aleteo
+- [x] Recorrido con ScrollTrigger hasta la cabecera (cambio de poses)
+- [x] Aparición progresiva del contenido
+- [x] Modo `prefers-reduced-motion`
 
 ## Fase 4 · Pulido y revisión
 - [ ] Responsive revisado (móvil, tablet, escritorio)
@@ -67,6 +67,11 @@
 - Fase 2: la entrada con fragmento se alinea sin animación, después del ajuste de layout y de las fuentes, salvo que la persona ya haya interactuado. Así se evitan desplazamientos de la tarjeta al redimensionar y saltos tardíos tras un toque en móvil.
 - Fase 2: comprobados anclas del menú/intro, entrada directa a los tres temas, repetición de enlaces, historial, márgenes de la cabecera y scroll de ratón/teclado a 390 y 1280 px. También toque móvil emulado, fuentes retrasadas, movimiento reducido y carga directa con file://; sin errores de consola en las cargas normales. Comprobación visual local en escritorio y móvil; sin dependencias de proyecto ni cambios en assets/img/ o contenido.js.
 - Pendiente: revisión de Claude; no se ha comprobado esta fase en Safari/Firefox, en móvil físico ni en el despliegue público de GitHub Pages.
+
+- Fase 3: GSAP 3.15.1 + ScrollTrigger por jsDelivr. La mascota voladora es una capa fija creada por js/animacion-mascota.js con las tres poses superpuestas; viaja con scrub desde la mascota de la intro hasta #hueco-mascota. x e y usan curvas distintas (power1.out / power2.in) para que vaya primero hacia la derecha y luego suba, sin tapar el nombre de la cabecera. Al llegar (progreso 100 %) se oculta y se ve la imagen real de la cabecera.
+- Fase 3: el trazo punteado de pose-vuelo.png se recorta con clip-path.
+- Fase 3: la aparición del contenido usa solo opacidad (no visibility) para que siga siendo enfocable con teclado; tarjetas y paneles solo hacen fundido (sin desplazamiento) porque son destino de anclas. end: "max" hace que lo que se salta al entrar con #ancla se muestre igualmente.
+- Fase 3: con prefers-reduced-motion la mascota grande de la intro se queda estática (sin aleteo) y la pequeña ya está en la cabecera. Sin GSAP (CDN caído) la web queda igual que en modo reducido.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
