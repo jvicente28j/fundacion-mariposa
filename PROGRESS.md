@@ -2,9 +2,43 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
+## Resumen para mañana
+
+**Fases 0 a 5 terminadas y revisadas.** Cada fase la revisó el agente que no la programó:
+
+| Fase | Programó | Revisó |
+|---|---|---|
+| 0 · Repositorio | Claude | (no se revisa) |
+| 1 · Esqueleto | Claude | tú |
+| 2 · Menú, slider, pestañas | Codex | Claude |
+| 3 · Animación de la mascota | Claude | Codex |
+| 4 · Pulido | Claude | Codex |
+| 5 · Publicación | Claude | Codex |
+
+**Web pública:** https://jvicente28j.github.io/fundacion-mariposa/. Comprobada después del último push: carga sin errores, sin 404, y la mascota vuela hasta la cabecera.
+**Repositorio:** https://github.com/jvicente28j/fundacion-mariposa
+
+**Cómo cambiar textos e imágenes:** todo está en `js/contenido.js`. El `README.md` lo explica paso a paso.
+
+**Qué tienes que revisar tú:**
+1. **La animación de la mascota** (lo más importante). Mírala en el móvil y en el ordenador, haciendo scroll despacio y deprisa, y volviendo arriba. Decide si te gustan la trayectoria (primero va a la derecha y luego sube al hueco de la cabecera), la velocidad (dura unas 0,85 pantallas de scroll), el aleteo y el recorte del trazo punteado de `pose-vuelo.png`. En móvil la mascota pasa un momento por encima del titular al despegar.
+2. Hemos probado solo en Chrome (escritorio y móvil emulado). Falta un móvil real, Safari (iPhone) y Firefox.
+3. Con «reducir movimiento» activado en el sistema, la mascota grande de la intro se queda quieta y la pequeña ya aparece en la cabecera.
+4. El slider tiene un botón Pausar/Reanudar (lo añadió Codex por accesibilidad: el autoplay tiene que poder pararse).
+5. Al cargar se abre el panel de Derma VII. Si prefieres la bienvenida con la mascota saludando, pon `panelInicial: "bienvenida"` en `contenido.js`.
+
+**Pendiente:** textos reales, fotos de Teo, cajas reales del medicamento y los enlaces reales de Instagram, LinkedIn y correo. Ahora son de ejemplo.
+
+**Decisiones importantes** (detalle en Decisiones, más abajo):
+- Se trabaja en la rama de este worktree y cada `git push` va directo a `main` en GitHub, que es lo que publica Pages.
+- Los botones y títulos de color usan versiones más oscuras de la paleta (`--magenta-oscuro`, etc.) para cumplir el contraste AA.
+- Librerías: GSAP 3.15.1 + ScrollTrigger y Swiper 11.2.10 desde jsDelivr. Si el CDN falla, la web sigue funcionando sin animaciones (el slider pasa a scroll horizontal).
+- Pestañas accesibles con `aria-owns`. La auditoría axe-core (WCAG 2.1 AA) no da ningún fallo.
+- Una vez, GitHub Pages no publicó tras un push. Si un cambio no aparece en unos minutos: `gh api -X POST repos/jvicente28j/fundacion-mariposa/pages/builds`.
+
 ## Estado actual
-- Fase en curso: **Fase 5 · Publicación y documentación revisadas por Codex**
-- Siguiente paso exacto: Claude: escribir el Resumen para mañana
+- Fase en curso: **todas las fases terminadas** (0–5)
+- Siguiente paso exacto: esperar los textos e imágenes reales del usuario y sustituirlos en js/contenido.js.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -21,7 +55,7 @@
 - [x] `js/contenido.js` con textos de ejemplo y rutas de imágenes
 - [x] Placeholders SVG en `assets/img/placeholders/`
 - [x] Mascota `pose-frente.png` colocada en la cabecera (estática)
-- [ ] Revisión del usuario (PARAR aquí)
+- [x] Revisión del usuario (aprobada)
 
 ## Fase 2 · Componentes interactivos
 - [x] Cabecera fija + menú hamburguesa con anclas
@@ -69,7 +103,7 @@
 - Fase 2: scroll nativo suave solo sin movimiento reducido; el clic/toque de tarjeta baja al panel únicamente por debajo de 960 px. Con teclado se conserva la vista de las tarjetas. Los enlaces del menú y los fragmentos #cuidados/#derma-vii/#teo abren el panel y llevan a la tarjeta; el fragmento tiene prioridad sobre panelInicial. Se conserva el historial nativo, incluido Atrás/Adelante y volver a un enlace cuyo fragmento no cambia.
 - Fase 2: la entrada con fragmento se alinea sin animación, después del ajuste de layout y de las fuentes, salvo que la persona ya haya interactuado. Así se evitan desplazamientos de la tarjeta al redimensionar y saltos tardíos tras un toque en móvil.
 - Fase 2: comprobados anclas del menú/intro, entrada directa a los tres temas, repetición de enlaces, historial, márgenes de la cabecera y scroll de ratón/teclado a 390 y 1280 px. También toque móvil emulado, fuentes retrasadas, movimiento reducido y carga directa con file://; sin errores de consola en las cargas normales. Comprobación visual local en escritorio y móvil; sin dependencias de proyecto ni cambios en assets/img/ o contenido.js.
-- Pendiente: revisión de Claude; no se ha comprobado esta fase en Safari/Firefox, en móvil físico ni en el despliegue público de GitHub Pages.
+- Fase 2 revisada por Claude y comprobada en GitHub Pages; falta probar en Safari/Firefox y en un móvil real.
 
 - Fase 3: GSAP 3.15.1 + ScrollTrigger por jsDelivr. La mascota voladora es una capa fija creada por js/animacion-mascota.js con las tres poses superpuestas; viaja con scrub desde la mascota de la intro hasta #hueco-mascota. x e y usan curvas distintas (power1.inOut / power2.in) para que vaya primero hacia la derecha y luego suba, sin tapar el nombre de la cabecera ni salirse del ancho móvil. Las poses y el aterrizaje siguen el progreso de la animación (incluido el retardo del scrub), no el progreso instantáneo del scroll; al llegar se oculta y se ve la imagen real de la cabecera.
 - Fase 3: el trazo punteado de pose-vuelo.png se recorta con clip-path.
