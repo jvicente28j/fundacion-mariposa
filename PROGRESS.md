@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 4 · Pulido y revisión completados; revisión cruzada de Codex hecha**
-- Siguiente paso exacto: comprobar la web publicada en GitHub Pages tras el último push y anotar la URL (Fase 5).
+- Siguiente paso exacto: revisión cruzada de la Fase 5 por Codex; después, Claude escribe el "Resumen para mañana".
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -47,7 +47,7 @@
 ## Fase 5 · Publicación
 - [x] Rutas relativas comprobadas para GitHub Pages
 - [x] `README.md` con cómo cambiar textos e imágenes
-- [ ] URL pública anotada arriba
+- [x] URL pública anotada arriba (comprobada en GitHub Pages tras el commit 0b14e18: menú, slider, pestañas, vuelo y aparición del contenido sin errores a 390, 768 y 1366 px)
 
 ## Decisiones
 - Entorno: esta carpeta (`C:\Users\manch\orca\workspaces\fundacion-mariposa\sponge`) es un **worktree de Orca** del repositorio local `C:\Users\manch\orca\projects\fundacion-mariposa`. Ya es repo git: no hacer `git init`. Comprobar la rama con `git branch --show-current` y el remoto con `git remote -v`. GitHub Pages publica desde `main`, así que al cerrar cada fase hay que asegurarse de que los cambios llegan a `main` en GitHub (push de la rama y merge a `main`, o push directo a `main` si es la rama del worktree).
@@ -86,6 +86,8 @@
 - Revisión Fase 4 (Codex): axe-core 4.14.1, fuera del proyecto, con WCAG 2.1 A/AA y buenas prácticas: nueve auditorías (tres paneles por tres tamaños), cero infracciones automáticas. Los contrastes que axe deja como indeterminados por gradientes y ::before se calcularon con la paleta y la mezcla decorativa al 25 %: mínimos de 3,93:1 para títulos grandes, 5,22:1 para texto y 5,06:1 para botones/números; cumplen AA. Se comprobó el árbol AX de Chrome, sin prueba con lector de pantalla de voz ni móvil físico.
 - Revisión Fase 4 (Codex): el carrusel tiene role="group" para admitir su nombre accesible y un control permanente de pausa, necesario para detener el autoplay sin mantener ratón/foco encima. La pausa manual persiste al salir del carrusel; reanudar conserva las pausas temporales por ratón/foco existentes. El botón se oculta con movimiento reducido o si Swiper no carga.
 - Revisión Fase 4 (rendimiento): mediciones de Chrome local sin limitación de CPU/red, mediante PerformanceObserver (no Lighthouse ni medición en producción): FCP 108–548 ms, LCP 352–716 ms y CLS 0,020–0,038. No se añadieron dependencias al repositorio; queda comprobar GitHub Pages en la Fase 5.
+
+- Fase 5: un push (0b14e18) no disparó la publicación de GitHub Pages; se forzó con `gh api -X POST repos/jvicente28j/fundacion-mariposa/pages/builds`. Si un cambio no aparece en la web tras unos minutos, ese comando lo republica.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
