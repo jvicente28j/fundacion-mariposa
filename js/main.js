@@ -10,6 +10,13 @@
   const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
   const vistaEscritorio = window.matchMedia("(min-width: 960px)");
 
+  function desplazarHasta(elemento, suave = true) {
+    elemento.scrollIntoView({
+      behavior: suave && !movimientoReducido.matches ? "smooth" : "instant",
+      block: "start",
+    });
+  }
+
   // Lee "a.b.c" dentro de CONTENIDO
   const leer = (ruta) => ruta.split(".").reduce((o, k) => (o == null ? o : o[k]), C);
 
@@ -276,7 +283,11 @@
 
     pestanas.forEach((pestana, indice) => {
       // Los botones nativos también generan click con Enter y Espacio.
-      pestana.addEventListener("click", () => activar(pestana.id.slice(4)));
+      pestana.addEventListener("click", (evento) => {
+        const panel = activar(pestana.id.slice(4));
+        // El click de teclado tiene detail=0: las flechas y Enter/Espacio conservan la vista de las tarjetas.
+        if (panel && !vistaEscritorio.matches && evento.detail > 0) desplazarHasta(panel);
+      });
       pestana.addEventListener("keydown", (evento) => {
         let siguiente;
         switch (evento.key) {
@@ -311,6 +322,61 @@
     return activar;
   }
 
+  /* ---------- Enlaces directos a las tarjetas ---------- */
+  function iniciarAnclas(activar) {
+    const pestanas = $$('[role="tab"]', $("#tarjetas"));
+    let interaccionInicial = false;
+    ["pointerdown", "keydown", "wheel"].forEach((tipo) => {
+      document.addEventListener(tipo, () => { interaccionInicial = true; }, { once: true, passive: true });
+    });
+
+    function pestanaDeAncla(hash) {
+      const pestana = document.getElementById(`tab-${hash.slice(1)}`);
+      return pestanas.includes(pestana) ? pestana : null;
+    }
+
+    function abrirAncla(hash, { enfocar = false, inicial = false } = {}) {
+      const pestana = pestanaDeAncla(hash);
+      if (!pestana) return;
+      const id = pestana.id.slice(4);
+      activar(id, { animar: !inicial });
+      if (enfocar) pestana.focus({ preventScroll: true });
+      // Deja que el layout y Swiper terminen de ajustarse si acaba de cambiar el viewport.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if ((!inicial || !interaccionInicial) && window.location.hash === hash && pestana.getAttribute("aria-selected") === "true") {
+          desplazarHasta(document.getElementById(id), !inicial);
+        }
+      }));
+    }
+
+    $("#menu").addEventListener("click", (evento) => {
+      if (evento.button !== 0 || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+      const enlace = evento.target.closest('a[href^="#"]');
+      const pestana = enlace && pestanaDeAncla(enlace.hash);
+      if (!pestana) return;
+      if (window.location.hash === enlace.hash) {
+        // Sin hashchange, gestiona también el foco al volver al mismo enlace.
+        evento.preventDefault();
+        abrirAncla(enlace.hash, { enfocar: true });
+        return;
+      }
+      activar(pestana.id.slice(4));
+      pestana.focus({ preventScroll: true });
+      // El enlace nativo actualiza el historial y baja a la tarjeta.
+    });
+    window.addEventListener("hashchange", () => abrirAncla(window.location.hash, { enfocar: true }));
+    const anclaInicial = window.location.hash;
+    abrirAncla(anclaInicial, { inicial: true });
+    window.addEventListener("load", async () => {
+      // Las fuentes pueden cambiar la altura del texto después del primer salto, sobre todo en móvil.
+      await document.fonts.ready;
+      const pestana = pestanaDeAncla(anclaInicial);
+      if (!interaccionInicial && window.location.hash === anclaInicial && pestana?.getAttribute("aria-selected") === "true") {
+        desplazarHasta(document.getElementById(anclaInicial.slice(1)), false);
+      }
+    }, { once: true });
+  }
+
   rellenarTextos();
   rellenarMenu();
   rellenarDescubre();
@@ -318,5 +384,6 @@
   rellenarContacto();
   iniciarMenu();
   iniciarSlider();
-  iniciarPestanas();
+  const activarPanel = iniciarPestanas();
+  iniciarAnclas(activarPanel);
 })();

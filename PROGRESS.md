@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 2 · Componentes interactivos**
-- Siguiente paso exacto: añadir scroll suave a las anclas, salto al panel en móvil con ratón/dedo y apertura de pestañas desde enlaces y fragmentos de URL.
+- Fase en curso: **Fase 2 · Componentes interactivos implementados; pendiente de revisión de Claude**
+- Siguiente paso exacto: Claude debe revisar la Fase 2 (menú, Swiper, pestañas, anclas y móvil); después, aplicar sus correcciones antes de iniciar la Fase 3.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -27,7 +27,7 @@
 - [x] Cabecera fija + menú hamburguesa con anclas
 - [x] Slider Swiper
 - [x] Tarjetas como pestañas accesibles + panel dinámico
-- [ ] Scroll suave y salto al panel en móvil
+- [x] Scroll suave y salto al panel en móvil
 
 ## Fase 3 · Animación de la mascota
 - [ ] Pantalla de intro con aleteo
@@ -62,6 +62,10 @@
 - Fase 2: Swiper comprobado en Chrome: autoplay, flechas, puntos, teclado, bucle, gesto táctil a 390 px y cambio de preferencia de movimiento (también carga inicial reducida), sin errores de consola. Bloqueando por separado el JS y el CSS del CDN se conserva el scroll horizontal con teclado y el menú, sin excepciones de JavaScript. No se añadieron dependencias al proyecto.
 - Fase 2: pestañas con activación por clic/Enter/Espacio y automática con flechas en ambas direcciones, Inicio/Fin y un único tabulador activo. La orientación ARIA sigue el layout (vertical por debajo de 960 px). Se conserva el foco en la pestaña; Tab entra al panel visible. El estado de bienvenida es una región con título propio, sin pestaña seleccionada; un panelInicial desconocido vuelve a Derma VII.
 - Fase 2: comprobados todos los controles de pestañas y vuelta circular, estados aria-selected/tabindex/hidden, opciones iniciales Derma VII/Cuidados/bienvenida y valor no válido. Fundido con translateY de 350 ms solo sin movimiento reducido; sin animación al cargar. Pruebas a 1280 y 390 px sin errores de consola; contenido.js e imágenes intactos.
+- Fase 2: scroll nativo suave solo sin movimiento reducido; el clic/toque de tarjeta baja al panel únicamente por debajo de 960 px. Con teclado se conserva la vista de las tarjetas. Los enlaces del menú y los fragmentos #cuidados/#derma-vii/#teo abren el panel y llevan a la tarjeta; el fragmento tiene prioridad sobre panelInicial. Se conserva el historial nativo, incluido Atrás/Adelante y volver a un enlace cuyo fragmento no cambia.
+- Fase 2: la entrada con fragmento se alinea sin animación, después del ajuste de layout y de las fuentes, salvo que la persona ya haya interactuado. Así se evitan desplazamientos de la tarjeta al redimensionar y saltos tardíos tras un toque en móvil.
+- Fase 2: comprobados anclas del menú/intro, entrada directa a los tres temas, repetición de enlaces, historial, márgenes de la cabecera y scroll de ratón/teclado a 390 y 1280 px. También toque móvil emulado, fuentes retrasadas, movimiento reducido y carga directa con file://; sin errores de consola en las cargas normales. Comprobación visual local en escritorio y móvil; sin dependencias de proyecto ni cambios en assets/img/ o contenido.js.
+- Pendiente: revisión de Claude; no se ha comprobado esta fase en Safari/Firefox, en móvil físico ni en el despliegue público de GitHub Pages.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
