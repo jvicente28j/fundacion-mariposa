@@ -325,7 +325,6 @@ a { color: var(--turquesa-oscuro); }
   background: var(--blanco);
   box-shadow: var(--sombra-suave);
   overflow: hidden;
-  scroll-margin-top: calc(var(--alto-cabecera) + 16px);
   transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
 }
 .tarjeta::before {
@@ -364,7 +363,6 @@ a { color: var(--turquesa-oscuro); }
   padding: 20px;
   border-radius: var(--radio);
   background: var(--c-suave);
-  scroll-margin-top: calc(var(--alto-cabecera) + 16px);
 }
 .panel--turquesa { --c: var(--turquesa); --c-oscuro: var(--turquesa-oscuro); --c-suave: var(--turquesa-suave); }
 .panel--naranja { --c: var(--naranja); --c-oscuro: var(--naranja-oscuro); --c-suave: var(--naranja-suave); }

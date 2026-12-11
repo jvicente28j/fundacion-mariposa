@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 2 · Componentes interactivos implementados; pendiente de revisión de Claude**
-- Siguiente paso exacto: Claude debe revisar la Fase 2 (menú, Swiper, pestañas, anclas y móvil); después, aplicar sus correcciones antes de iniciar la Fase 3.
+- Fase en curso: **Fase 3 · Animación de la mascota**
+- Siguiente paso exacto: Fase 3 (Claude): js/animacion-mascota.js con GSAP + ScrollTrigger: intro con aleteo, vuelo hasta #hueco-mascota, aparición del contenido y modo reduced-motion.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -28,6 +28,7 @@
 - [x] Slider Swiper
 - [x] Tarjetas como pestañas accesibles + panel dinámico
 - [x] Scroll suave y salto al panel en móvil
+- Revisado por Claude: OK a 390 y 1366 px (menú con Escape y foco, Swiper iniciado, pestañas con flechas/Inicio/Fin, ancla #cuidados abre su pestaña, sin desbordamiento, consola sin errores ni avisos). Fallo encontrado y arreglado: al saltar a una tarjeta o panel quedaba 80 px más abajo de lo debido porque se sumaban scroll-padding-top del html y scroll-margin-top; se quitó scroll-margin-top.
 
 ## Fase 3 · Animación de la mascota
 - [ ] Pantalla de intro con aleteo
