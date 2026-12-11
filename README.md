@@ -1,0 +1,103 @@
+# Fundación Mariposa · Derma VII
+
+Web de un **proyecto universitario ficticio** (asignatura Nuevos Fármacos y Biomoléculas) sobre la epidermólisis bullosa («piel de mariposa») y **Derma VII**, un medicamento inventado.
+
+> Derma VII no es un medicamento real y esta web no ofrece consejo médico.
+
+**Web publicada:** https://jvicente28j.github.io/fundacion-mariposa/
+
+---
+
+## Cómo cambiar textos e imágenes
+
+**Todo el contenido está en un único archivo: [`js/contenido.js`](js/contenido.js).** No hace falta tocar `index.html` ni los demás archivos.
+
+### Cambiar un texto
+
+1. Abre `js/contenido.js`.
+2. Busca el texto que quieras cambiar (por ejemplo, `"Descubre la piel de mariposa"`).
+3. Escribe el nuevo texto **entre las comillas**. No borres las comillas ni la coma del final.
+
+```js
+titulo: "Descubre la piel de mariposa",   // ← cambia solo lo que va entre comillas
+```
+
+Si el texto lleva comillas dentro, usa las españolas « » o las simples ' '.
+
+### Cambiar una imagen
+
+1. Copia la imagen nueva en su carpeta de `assets/img/`:
+   - fotos de Teo → `assets/img/teo/`
+   - cajas del medicamento → `assets/img/cajas/`
+   - otras imágenes → `assets/img/` (o crea una subcarpeta)
+2. En `js/contenido.js`, cambia la ruta `src` de la imagen que quieras sustituir.
+3. Cambia también el `alt`: una descripción breve de lo que se ve, para quien no pueda ver la imagen.
+
+```js
+// Antes (imagen provisional):
+imagen: { src: "assets/img/placeholders/teo-principal.svg", alt: "Teo con su familia" },
+// Después (imagen real):
+imagen: { src: "assets/img/teo/teo-familia.jpg", alt: "Teo jugando con su madre en el parque" },
+```
+
+Consejos:
+- Usa nombres de archivo **sin espacios, tildes ni mayúsculas** (`teo-familia.jpg`, no `Teo Familia.JPG`). GitHub Pages distingue mayúsculas de minúsculas.
+- Las fotos se ven bien a unos **1200 px de ancho** y conviene que no pasen de **300 KB** (puedes reducirlas con https://squoosh.app).
+- Las imágenes del slider se recortan en formato **4:3** (por ejemplo, 1200 × 900 px). Las de los paneles se muestran enteras, pero también quedan mejor en 4:3.
+
+### Qué hay en `contenido.js`
+
+| Bloque | Qué controla |
+|---|---|
+| `sitio` | Nombre de la fundación, año y título de la pestaña del navegador |
+| `menu` | Enlaces del menú hamburguesa |
+| `mascota` | Las 4 poses de la mascota |
+| `intro` | Titular y frase de la pantalla inicial |
+| `descubre` | Título, párrafos y diapositivas del slider (`slides`) |
+| `tarjetas` | Las tres tarjetas (Cuidados, Derma VII, Teo) y el contenido de su panel: `titular`, `entradilla`, `imagen`, `puntos` y `galeria` (opcional) |
+| `panelInicial` | Panel abierto al cargar: `"derma-vii"`, `"cuidados"`, `"teo"` o `"bienvenida"` (mascota saludando) |
+| `contacto` | Instagram, LinkedIn, correo y aviso legal del pie |
+
+Puedes añadir o quitar párrafos, diapositivas o puntos copiando o borrando un elemento completo de la lista (de `{` a `},`).
+
+### Publicar los cambios
+
+Cada cambio que se sube a la rama `main` de GitHub se publica solo en GitHub Pages en uno o dos minutos:
+
+```bash
+git add .
+git commit -m "textos reales de Teo"
+git push
+```
+
+También puedes editar `js/contenido.js` directamente en la web de GitHub (icono del lápiz) y pulsar **Commit changes**.
+
+---
+
+## Ver la web en tu ordenador
+
+Abre `index.html` con doble clic, o mejor, levanta un servidor local desde la carpeta del proyecto:
+
+```bash
+npx serve -l 8000 .
+# o, si tienes Python:
+python -m http.server 8000
+```
+
+y entra en http://localhost:8000/.
+
+## Cómo está hecha
+
+- HTML, CSS y JavaScript sin frameworks ni paso de compilación.
+- [GSAP](https://gsap.com/) + ScrollTrigger (animación de la mascota) y [Swiper](https://swiperjs.com/) (slider), cargados desde jsDelivr.
+- Tipografías Nunito y Baloo 2 de Google Fonts.
+- Accesible: navegable con teclado, textos alternativos, contraste AA y sin animaciones si el sistema tiene activado «reducir movimiento».
+
+```
+index.html               estructura de la página (se rellena desde contenido.js)
+css/styles.css           estilos; la paleta de colores está en :root, al principio
+js/contenido.js          ← TEXTOS E IMÁGENES
+js/main.js               menú, slider, tarjetas y panel
+js/animacion-mascota.js  vuelo de la mascota y aparición del contenido
+assets/img/              imágenes (mascota, cajas, teo, placeholders)
+```

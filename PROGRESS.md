@@ -4,7 +4,7 @@
 
 ## Estado actual
 - Fase en curso: **Fase 4 · Pulido y revisión completados; revisión cruzada de Codex hecha**
-- Siguiente paso exacto: Fase 5 (Claude): README.md y comprobación en GitHub Pages
+- Siguiente paso exacto: comprobar la web publicada en GitHub Pages tras el último push y anotar la URL (Fase 5).
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -45,8 +45,8 @@
 - Revisado por Codex: OK a 390, 768 y 1366 px: árbol de accesibilidad de Chrome con un tablist y tres tabs con descripciones, entrada por Tab a la activa y luego al panel, flechas/Inicio/Fin, menú/Escape/foco, Swiper, anclas, vuelo, movimiento reducido, pie visible y sin desbordamientos ni errores/avisos de consola. Corregidos el nombre del carrusel en un div sin rol (ahora role="group") y la falta de una pausa permanente del autoplay (botón Pausar/Reanudar, oculto sin Swiper o con movimiento reducido). Auditoría y límites detallados en Decisiones.
 
 ## Fase 5 · Publicación
-- [ ] Rutas relativas comprobadas para GitHub Pages
-- [ ] `README.md` con cómo cambiar textos e imágenes
+- [x] Rutas relativas comprobadas para GitHub Pages
+- [x] `README.md` con cómo cambiar textos e imágenes
 - [ ] URL pública anotada arriba
 
 ## Decisiones
