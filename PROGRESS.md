@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 1 · Esqueleto visual**
-- Siguiente paso exacto: esperar la revisión del usuario de la Fase 1. Después, Fase 2: menú hamburguesa (abrir/cerrar, Escape, cerrar al pulsar ancla) en js/main.js.
+- Fase en curso: **Fase 2 · Componentes interactivos**
+- Siguiente paso exacto: añadir Swiper 11.x con versión exacta por jsDelivr y comprobar autoplay, controles, pausa y modo de movimiento reducido.
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -24,7 +24,7 @@
 - [ ] Revisión del usuario (PARAR aquí)
 
 ## Fase 2 · Componentes interactivos
-- [ ] Cabecera fija + menú hamburguesa con anclas
+- [x] Cabecera fija + menú hamburguesa con anclas
 - [ ] Slider Swiper
 - [ ] Tarjetas como pestañas accesibles + panel dinámico
 - [ ] Scroll suave y salto al panel en móvil
@@ -57,6 +57,7 @@
 - Fase 1: para contraste AA, los botones y títulos de color usan tonos oscuros (--magenta-oscuro, --turquesa-oscuro, --naranja-oscuro) definidos en :root junto a la paleta, más tonos -suave para fondos.
 - Fase 1: cabecera con fondo blanco (la mascota luce más). Sin Swiper el slider funciona como fila con scroll horizontal.
 - Capturas de revisión: puppeteer-core instalado solo en el scratchpad del agente (no en el proyecto), usando el Chrome del equipo.
+- Fase 2: se continúa por encargo explícito del usuario; la revisión de la fase queda pendiente de Claude. Menú comprobado en el navegador: apertura/cierre, Escape con retorno de foco, enlace y clic fuera; consola sin errores.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)

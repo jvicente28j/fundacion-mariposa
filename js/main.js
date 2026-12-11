@@ -146,9 +146,38 @@
     });
   }
 
+  /* ---------- Menú de navegación ---------- */
+  function iniciarMenu() {
+    const boton = $(".hamburguesa");
+    const menu = $("#menu");
+
+    function abrirMenu(abierto) {
+      menu.hidden = !abierto;
+      boton.setAttribute("aria-expanded", String(abierto));
+      boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    }
+
+    boton.addEventListener("click", () => abrirMenu(menu.hidden));
+    menu.addEventListener("click", (evento) => {
+      if (evento.target.closest("a")) abrirMenu(false);
+    });
+    document.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && !menu.hidden) {
+        abrirMenu(false);
+        boton.focus();
+      }
+    });
+    document.addEventListener("click", (evento) => {
+      if (!menu.hidden && !menu.contains(evento.target) && !boton.contains(evento.target)) {
+        abrirMenu(false);
+      }
+    });
+  }
+
   rellenarTextos();
   rellenarMenu();
   rellenarDescubre();
   rellenarTarjetas();
   rellenarContacto();
+  iniciarMenu();
 })();
