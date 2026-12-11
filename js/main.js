@@ -223,11 +223,16 @@
       },
     });
     let ratonDentro = false;
+    let pausaManual = false;
+    const botonPausa = $(".swiper-pausa", slider);
     slider.tabIndex = 0;
 
     function actualizarReproduccion() {
       const tieneFoco = slider.contains(document.activeElement);
-      const reproducir = !movimientoReducido.matches && !ratonDentro && !tieneFoco && !document.hidden;
+      const reproducir = !pausaManual && !movimientoReducido.matches && !ratonDentro && !tieneFoco && !document.hidden;
+      botonPausa.hidden = movimientoReducido.matches;
+      botonPausa.textContent = pausaManual ? "Reanudar" : "Pausar";
+      botonPausa.setAttribute("aria-label", pausaManual ? "Reanudar reproducción automática" : "Pausar reproducción automática");
       swiper.params.speed = movimientoReducido.matches ? 0 : 500;
       swiper.params.autoplay.enabled = !movimientoReducido.matches;
       // stop/start evita que una transición interna reanude el autoplay con foco.
@@ -238,6 +243,10 @@
       swiper.wrapperEl.setAttribute("aria-live", reproducir ? "off" : "polite");
     }
 
+    botonPausa.addEventListener("click", () => {
+      pausaManual = !pausaManual;
+      actualizarReproduccion();
+    });
     slider.addEventListener("pointerenter", (evento) => {
       if (evento.pointerType === "mouse") {
         ratonDentro = true;

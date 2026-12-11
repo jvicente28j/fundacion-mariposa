@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 3 · Animación de la mascota revisada por Codex**
-- Siguiente paso exacto: revisión cruzada de la Fase 4 por Codex. Después, Fase 5 (publicación y README).
+- Fase en curso: **Fase 4 · Pulido y revisión completados; revisión cruzada de Codex hecha**
+- Siguiente paso exacto: Fase 5 (Claude): README.md y comprobación en GitHub Pages
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -41,7 +41,8 @@
 - [x] Responsive revisado (móvil, tablet, escritorio)
 - [x] Accesibilidad (alt, contraste, teclado)
 - [x] Rendimiento (lazy loading, tamaños)
-- [ ] Revisión cruzada por el otro agente
+- [x] Revisión cruzada por el otro agente
+- Revisado por Codex: OK a 390, 768 y 1366 px: árbol de accesibilidad de Chrome con un tablist y tres tabs con descripciones, entrada por Tab a la activa y luego al panel, flechas/Inicio/Fin, menú/Escape/foco, Swiper, anclas, vuelo, movimiento reducido, pie visible y sin desbordamientos ni errores/avisos de consola. Corregidos el nombre del carrusel en un div sin rol (ahora role="group") y la falta de una pausa permanente del autoplay (botón Pausar/Reanudar, oculto sin Swiper o con movimiento reducido). Auditoría y límites detallados en Decisiones.
 
 ## Fase 5 · Publicación
 - [ ] Rutas relativas comprobadas para GitHub Pages
@@ -81,7 +82,10 @@
 - Fase 4: los contactos del pie van en 3 columnas solo desde 960 px; en tablet se apilan (el correo se partía mal). Los números de los paneles usan el tono oscuro con texto blanco.
 - Fase 4: auditoría axe-core (WCAG 2.1 AA + buenas prácticas) sin fallos a 390 y 1366 px con cada pestaña abierta.
 
-- Fase 4 (rendimiento): lo hizo Claude porque era poco trabajo. Todas las imágenes generadas llevan loading="lazy", decoding="async", width y height (salvo la primera diapositiva, eager); la mascota de la intro va con fetchpriority="high"; preconnect a cdn.jsdelivr.net. Unos 300 KB transferidos en total; lo más pesado es Swiper (bundle completo, se deja así por sencillez) y los PNG de la mascota (ya están a su tamaño de uso).
+- Fase 4 (rendimiento): lo hizo Claude porque era poco trabajo. Las imágenes de contenido generadas por main.js llevan loading="lazy", decoding="async", width y height (salvo la primera diapositiva, eager); la mascota de la intro va con fetchpriority="high"; preconnect a cdn.jsdelivr.net. Unos 300 KB transferidos en total; lo más pesado es Swiper (bundle completo, se deja así por sencillez) y los PNG de la mascota (ya están a su tamaño de uso).
+- Revisión Fase 4 (Codex): axe-core 4.14.1, fuera del proyecto, con WCAG 2.1 A/AA y buenas prácticas: nueve auditorías (tres paneles por tres tamaños), cero infracciones automáticas. Los contrastes que axe deja como indeterminados por gradientes y ::before se calcularon con la paleta y la mezcla decorativa al 25 %: mínimos de 3,93:1 para títulos grandes, 5,22:1 para texto y 5,06:1 para botones/números; cumplen AA. Se comprobó el árbol AX de Chrome, sin prueba con lector de pantalla de voz ni móvil físico.
+- Revisión Fase 4 (Codex): el carrusel tiene role="group" para admitir su nombre accesible y un control permanente de pausa, necesario para detener el autoplay sin mantener ratón/foco encima. La pausa manual persiste al salir del carrusel; reanudar conserva las pausas temporales por ratón/foco existentes. El botón se oculta con movimiento reducido o si Swiper no carga.
+- Revisión Fase 4 (rendimiento): mediciones de Chrome local sin limitación de CPU/red, mediante PerformanceObserver (no Lighthouse ni medición en producción): FCP 108–548 ms, LCP 352–716 ms y CLS 0,020–0,038. No se añadieron dependencias al repositorio; queda comprobar GitHub Pages en la Fase 5.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)
