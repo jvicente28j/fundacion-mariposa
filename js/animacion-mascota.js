@@ -26,7 +26,7 @@
 
   const mm = gsap.matchMedia();
 
-  mm.add("(prefers-reduced-motion: no-preference)", () => {
+  mm.add("(prefers-reduced-motion: no-preference)", (context) => {
     /* ---------- La mascota voladora ----------
        Es una capa fija (position: fixed) con las tres poses superpuestas.
        Se coloca encima de la mascota de la intro y viaja hasta el hueco. */
@@ -53,10 +53,12 @@
       const r = el.getBoundingClientRect();
       return { x: r.left, y: r.top + window.scrollY, w: r.width, h: r.height };
     };
-    let origen = caja(fotoIntro);
+    // El contenedor no aletea: sus medidas no varían con la animación CSS.
+    const cajaIntro = fotoIntro.parentElement;
+    let origen = caja(cajaIntro);
     let destino = hueco.getBoundingClientRect();
     function medir() {
-      origen = caja(fotoIntro);
+      origen = caja(cajaIntro);
       destino = hueco.getBoundingClientRect();
       gsap.set(volador, { width: origen.w, height: origen.h });
     }
@@ -70,8 +72,10 @@
       aleteo.classList.toggle("aleteando", nombre !== "frente");
     }
 
-    function alActualizar(self) {
-      const p = self.progress;
+    let vuelo;
+    function alActualizar() {
+      // Con scrub suavizado, el scroll llega antes que la animación.
+      const p = vuelo ? vuelo.progress() : 0;
       ponerPose(p < 0.04 ? "baile" : p > 0.97 ? "frente" : "vuelo");
       // Al llegar, la mascota "se posa": se ve la imagen real de la cabecera
       const posada = p >= 0.999;
@@ -87,8 +91,9 @@
 
     gsap.set(volador, { x: origen.x, y: origen.y, scale: 1, transformOrigin: "0 0" });
 
-    const vuelo = gsap.timeline({
+    vuelo = gsap.timeline({
       defaults: { duration: 1 },
+      onUpdate: alActualizar,
       scrollTrigger: {
         trigger: intro,
         start: 0,
@@ -96,19 +101,18 @@
         scrub: 0.6,
         invalidateOnRefresh: true,
         onRefreshInit: medir,
-        onUpdate: alActualizar,
         onRefresh: alActualizar,
       },
     });
     // x e y con curvas de aceleración distintas => la trayectoria es una curva
     vuelo
-      .fromTo(volador, { x: () => origen.x }, { x: xFinal, ease: "power1.out" }, 0)
+      .fromTo(volador, { x: () => origen.x }, { x: xFinal, ease: "power1.inOut" }, 0)
       .fromTo(volador, { y: () => origen.y }, { y: yFinal, ease: "power2.in" }, 0)
       .fromTo(volador, { scale: 1 }, { scale: escalaFinal, ease: "power1.inOut" }, 0)
       .fromTo(volador, { rotation: 0 }, { rotation: -8, ease: "sine.inOut", duration: 0.5, yoyo: true, repeat: 1 }, 0);
     if (desliza) vuelo.to(desliza, { autoAlpha: 0, y: -10, duration: 0.2, ease: "none" }, 0);
 
-    alActualizar(vuelo.scrollTrigger);
+    alActualizar();
 
     /* ---------- Aparición progresiva del contenido ---------- */
     // Solo opacidad (nunca visibility): lo que aún no ha aparecido sigue siendo
@@ -119,11 +123,13 @@
     );
     const soloFundido = gsap.utils.toArray(".tarjeta, .paneles");
     const pendientes = new Set([...conDesplazamiento, ...soloFundido]);
-    const mostrar = (lote) => {
+    // Los fundidos creados después (scroll/foco) también deben revertirse al reducir movimiento.
+    context.add("mostrar", (lote) => {
       lote = lote.filter((el) => pendientes.delete(el));
       if (lote.length)
         gsap.to(lote, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.12, overwrite: true });
-    };
+    });
+    const mostrar = context.mostrar;
     gsap.set(conDesplazamiento, { opacity: 0, y: 36 });
     gsap.set(soloFundido, { opacity: 0 });
     ScrollTrigger.batch([...pendientes], { start: "top 90%", end: "max", once: true, onEnter: mostrar });

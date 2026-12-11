@@ -3,8 +3,8 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Estado actual
-- Fase en curso: **Fase 3 · Animación de la mascota**
-- Siguiente paso exacto: revisión cruzada de la Fase 3 por Codex (animación de la mascota, aparición del contenido, reduced-motion, sin regresiones de Fase 2). Después, Fase 4.
+- Fase en curso: **Fase 3 · Animación de la mascota revisada por Codex**
+- Siguiente paso exacto: Fase 4 (Claude): pulido responsive, accesibilidad y rendimiento
 - Repositorio: https://github.com/jvicente28j/fundacion-mariposa
 - URL pública: https://jvicente28j.github.io/fundacion-mariposa/
 
@@ -35,6 +35,7 @@
 - [x] Recorrido con ScrollTrigger hasta la cabecera (cambio de poses)
 - [x] Aparición progresiva del contenido
 - [x] Modo `prefers-reduced-motion`
+- Revisado por Codex: OK a 390 y 1366 px, incluyendo vuelta arriba, giro/redimensionado a mitad de vuelo, entrada con #teo/#cuidados, foco por Tab y modo reducido (inicial y al cambiar la preferencia). Fallos arreglados: el aterrizaje y las poses seguían al scroll en vez de al scrub suavizado; la curva recortaba la mascota por la derecha en móvil; los fundidos iniciados por foco seguían activos al reducir movimiento; el fallback sin GSAP conservaba animaciones CSS. Medidas del origen estabilizadas usando el contenedor sin aleteo. Comprobación breve de menú, Swiper, pestañas con teclado y anclas sin regresiones; consola sin errores ni avisos y sin desbordamiento horizontal.
 
 ## Fase 4 · Pulido y revisión
 - [ ] Responsive revisado (móvil, tablet, escritorio)
@@ -68,10 +69,11 @@
 - Fase 2: comprobados anclas del menú/intro, entrada directa a los tres temas, repetición de enlaces, historial, márgenes de la cabecera y scroll de ratón/teclado a 390 y 1280 px. También toque móvil emulado, fuentes retrasadas, movimiento reducido y carga directa con file://; sin errores de consola en las cargas normales. Comprobación visual local en escritorio y móvil; sin dependencias de proyecto ni cambios en assets/img/ o contenido.js.
 - Pendiente: revisión de Claude; no se ha comprobado esta fase en Safari/Firefox, en móvil físico ni en el despliegue público de GitHub Pages.
 
-- Fase 3: GSAP 3.15.1 + ScrollTrigger por jsDelivr. La mascota voladora es una capa fija creada por js/animacion-mascota.js con las tres poses superpuestas; viaja con scrub desde la mascota de la intro hasta #hueco-mascota. x e y usan curvas distintas (power1.out / power2.in) para que vaya primero hacia la derecha y luego suba, sin tapar el nombre de la cabecera. Al llegar (progreso 100 %) se oculta y se ve la imagen real de la cabecera.
+- Fase 3: GSAP 3.15.1 + ScrollTrigger por jsDelivr. La mascota voladora es una capa fija creada por js/animacion-mascota.js con las tres poses superpuestas; viaja con scrub desde la mascota de la intro hasta #hueco-mascota. x e y usan curvas distintas (power1.inOut / power2.in) para que vaya primero hacia la derecha y luego suba, sin tapar el nombre de la cabecera ni salirse del ancho móvil. Las poses y el aterrizaje siguen el progreso de la animación (incluido el retardo del scrub), no el progreso instantáneo del scroll; al llegar se oculta y se ve la imagen real de la cabecera.
 - Fase 3: el trazo punteado de pose-vuelo.png se recorta con clip-path.
 - Fase 3: la aparición del contenido usa solo opacidad (no visibility) para que siga siendo enfocable con teclado; tarjetas y paneles solo hacen fundido (sin desplazamiento) porque son destino de anclas. end: "max" hace que lo que se salta al entrar con #ancla se muestre igualmente.
 - Fase 3: con prefers-reduced-motion la mascota grande de la intro se queda estática (sin aleteo) y la pequeña ya está en la cabecera. Sin GSAP (CDN caído) la web queda igual que en modo reducido.
+- Revisión Fase 3: los fundidos creados por callbacks de scroll/foco se registran en el contexto de matchMedia para que se cancelen y reviertan al activar movimiento reducido. Pruebas locales con Chrome, capturas de intro/vuelo/aterrizaje y giro móvil emulado; no se han probado móviles físicos ni otros navegadores.
 
 ## Contenido real recibido del usuario
 - Mascota: 4 poses en `assets/img/mascota/` (recortadas de la ilustración original)

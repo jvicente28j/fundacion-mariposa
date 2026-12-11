@@ -499,8 +499,7 @@ a { color: var(--turquesa-oscuro); }
   75% { transform: scale(0.97, 1.02) rotate(2deg); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro__mascota img { animation: aleteo 2.4s ease-in-out infinite; transform-origin: 50% 70%; }
-  .intro__desliza svg { animation: rebote 1.8s ease-in-out infinite; }
+  .con-vuelo .intro__desliza svg { animation: rebote 1.8s ease-in-out infinite; }
 }
 @keyframes rebote {
   0%, 100% { transform: translateY(0); }
