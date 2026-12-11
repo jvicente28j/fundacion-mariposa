@@ -66,7 +66,9 @@
     <!-- 2 · Tarjetas + 3 · Panel dinámico -->
     <section class="seccion tarjetas" aria-label="Cuidados, Derma VII y Teo">
       <div class="contenedor">
-        <div class="tarjetas__lista" id="tarjetas" role="tablist" aria-label="Elige un tema"></div>
+        <!-- Las pestañas viven dentro de cada tarjeta; este tablist las reúne con aria-owns -->
+        <div id="pestanas" role="tablist" aria-label="Elige un tema"></div>
+        <div class="tarjetas__lista" id="tarjetas"></div>
         <div class="paneles" id="paneles"></div>
       </div>
     </section>

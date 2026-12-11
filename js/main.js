@@ -77,9 +77,9 @@
     const total = C.descubre.slides.length;
     C.descubre.slides.forEach((s, i) => {
       wrap.append(
-        el("figure", { clase: "swiper-slide", role: "group", "aria-roledescription": "diapositiva", "aria-label": `${i + 1} de ${total}` }, [
+        el("div", { clase: "swiper-slide", role: "group", "aria-roledescription": "diapositiva", "aria-label": `${i + 1} de ${total}` }, [
           imagen(s, { loading: i === 0 ? "eager" : "lazy", width: 800, height: 600 }),
-          s.pie ? el("figcaption", { texto: s.pie }) : null,
+          s.pie ? el("p", { clase: "swiper-slide__pie", texto: s.pie }) : null,
         ])
       );
     });
@@ -123,8 +123,9 @@
       lista.append(
         el("article", { clase: `tarjeta tarjeta--${t.color}`, id: t.id }, [
           el("h3", { clase: "tarjeta__titulo", texto: t.titulo }),
-          el("p", { texto: t.texto }),
+          el("p", { id: `texto-${t.id}`, texto: t.texto }),
           el("button", {
+            "aria-describedby": `texto-${t.id}`,
             clase: "boton tarjeta__boton",
             type: "button",
             role: "tab",
@@ -137,6 +138,7 @@
       );
       paneles.append(crearPanel(t));
     });
+    $("#pestanas").setAttribute("aria-owns", C.tarjetas.map((t) => `tab-${t.id}`).join(" "));
   }
 
   function rellenarContacto() {
@@ -308,7 +310,7 @@
     });
 
     function actualizarOrientacion() {
-      lista.setAttribute("aria-orientation", vistaEscritorio.matches ? "horizontal" : "vertical");
+      $("#pestanas").setAttribute("aria-orientation", vistaEscritorio.matches ? "horizontal" : "vertical");
     }
     vistaEscritorio.addEventListener("change", actualizarOrientacion);
     actualizarOrientacion();

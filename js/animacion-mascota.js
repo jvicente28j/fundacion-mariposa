@@ -138,6 +138,13 @@
       for (const el of pendientes) if (el.contains(evento.target)) mostrar([el]);
     };
     document.addEventListener("focusin", alEnfocar);
+    // Lo que está muy abajo (el final del pie) puede no llegar nunca al 90 % de la
+    // pantalla: al tocar el fondo de la página se muestra todo lo pendiente.
+    const alFondo = () => {
+      const fondo = document.documentElement.scrollHeight - window.innerHeight - 4;
+      if (pendientes.size && window.scrollY >= fondo) mostrar([...pendientes]);
+    };
+    window.addEventListener("scroll", alFondo, { passive: true });
 
     // Las fuentes y las imágenes cambian alturas: recalcular al terminar de cargar
     const recalcular = () => ScrollTrigger.refresh();
@@ -148,6 +155,7 @@
     return () => {
       volador.remove();
       document.removeEventListener("focusin", alEnfocar);
+      window.removeEventListener("scroll", alFondo);
       document.documentElement.classList.remove("con-vuelo");
       fotoCabecera.style.visibility = "";
     };
