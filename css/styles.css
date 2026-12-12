@@ -509,13 +509,23 @@ a { color: var(--turquesa-oscuro); }
   .intro__mascota { width: 380px; }
 }
 
-/* ---------- Mascota: aleteo y vuelo (Fase 3) ---------- */
-@keyframes aleteo {
-  0%, 100% { transform: scale(1, 1) rotate(0deg); }
-  25% { transform: scale(0.96, 1.03) rotate(-2deg); }
-  50% { transform: scale(1.03, 0.97) rotate(0deg); }
-  75% { transform: scale(0.97, 1.02) rotate(2deg); }
+/* ---------- Mascota: despegue, vuelo y rizo (animación v2) ---------- */
+/* Intro: la mascota en capas, de pie sobre su sombra. Las cinco imágenes
+   miden 265 × 249 y encajan superpuestas. */
+.intro__mascota {
+  position: relative;
+  aspect-ratio: 265 / 249;
 }
+.intro__mascota img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+/* sombra.png trae restos de las patas a la derecha: se recortan */
+.intro__sombra,
+.mascota-capas__sombra { clip-path: inset(0 42% 0 0); }
+
 @media (prefers-reduced-motion: no-preference) {
   .con-vuelo .intro__desliza svg { animation: rebote 1.8s ease-in-out infinite; }
 }
@@ -524,8 +534,9 @@ a { color: var(--turquesa-oscuro); }
   50% { transform: translateY(6px); }
 }
 
-/* Capa que vuela (la crea animacion-mascota.js, versión 2 en capas) */
-.con-vuelo #mascota-intro,
+/* Capa que vuela (la crea animacion-mascota.js). Mientras existe, la mascota
+   estática de la intro (salvo su sombra) y la de la cabecera se ocultan. */
+.con-vuelo .intro__capa,
 .con-vuelo #mascota-cabecera { visibility: hidden; }
 .mascota-voladora {
   position: fixed;
@@ -535,55 +546,19 @@ a { color: var(--turquesa-oscuro); }
   pointer-events: none;
   will-change: transform;
 }
-.mascota-voladora__balanceo { position: relative; width: 100%; height: 100%; }
-.mascota-voladora__baile,
-.mascota-capas {
+.mascota-voladora div,
+.mascota-voladora img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-.mascota-voladora__baile { object-fit: contain; transform-origin: 50% 70%; }
-.mascota-voladora__baile.aleteando { animation: aleteo 2.4s ease-in-out infinite; }
-/* Las tres capas miden lo mismo (265 × 249) y encajan superpuestas.
-   Ocupan todo el alto de la caja y se centran en horizontal. */
-.mascota-capas {
-  left: 50%;
-  right: auto;
-  width: auto;
-  aspect-ratio: 265 / 249;
-  transform: translateX(-50%);
-  opacity: 0;
-}
-.mascota-capas > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  will-change: transform;
-}
+/* Agacharse/estirarse y respirar: desde los pies */
+.mascota-voladora__salto,
+.mascota-capas__cuerpo { transform-origin: 57% 92%; }
 /* El ala se pliega desde donde se une al cuerpo */
-.mascota-capas__ala--izquierda { transform-origin: 53% 50%; }
-.mascota-capas__ala--derecha { transform-origin: 62% 50%; }
-
-/* Estela de puntos (como el trazo punteado del dibujo original) */
-.mascota-estela {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 59;
-  pointer-events: none;
-  opacity: 0;
-  overflow: visible;
-}
-.mascota-estela path {
-  fill: none;
-  stroke: var(--lavanda);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 11;
-}
+.mascota-capas__ala--izquierda { transform-origin: 53% 50%; will-change: transform; }
+.mascota-capas__ala--derecha { transform-origin: 62% 50%; will-change: transform; }
 
 /* Entrada del titular y la frase de la intro (con "translate" para no
    chocar con el desvanecimiento del vuelo, que usa transform y opacity) */

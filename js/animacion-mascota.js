@@ -1,18 +1,21 @@
 /*
- * animacion-mascota.js — intro y vuelo de la mascota (versión 2, en capas)
+ * animacion-mascota.js — despegue, vuelo con rizo y aterrizaje de la mascota
  *
- * 1. Al cargar: la mascota grande (pose baile) aletea en el centro de la intro.
- * 2. Al empezar el scroll, la pose de baile se funde con la mascota en capas
- *    (cuerpo + dos alas). Las alas aletean de verdad (scaleX desde la unión
- *    con el cuerpo) y aletean más deprisa cuanto más rápido se hace scroll.
- * 3. La mascota vuela por una curva (MotionPathPlugin) con scrub suavizado,
- *    balanceo, inclinación según la dirección y una estela de puntos, y se
- *    encoge de forma continua hasta posarse en el hueco de la cabecera.
- * 4. En la cabecera se queda la misma mascota, aleteando despacio.
- * 5. El titular y la frase de la intro se desvanecen al despegar.
- * 6. Al volver arriba, todo se deshace (scrub lo revierte solo).
- * 7. Con prefers-reduced-motion: reduce no hay vuelo ni aleteo: la mascota
- *    está quieta en la cabecera y el contenido se ve desde el principio.
+ * La mascota es siempre la misma, en capas (ala izquierda, ala derecha y
+ * cuerpo), y su sombra es un elemento aparte en el suelo de la intro.
+ *
+ * 1. Reposo (en la intro): aleteo lento y pequeño y una leve respiración.
+ * 2. Despegue (por tiempo, ~0,7 s, al empezar el scroll): se agacha abriendo
+ *    las alas, se estira y salta aleteando rápido, y vuelve a su forma en el
+ *    aire. La sombra se encoge y se desvanece.
+ * 3. Vuelo (con scrub, ligado al scroll): sube, hace un rizo vertical de 360°
+ *    (queda boca abajo arriba del todo) y planea hasta el hueco de la
+ *    cabecera mientras se encoge de forma continua. El aleteo sigue la
+ *    velocidad del scroll y se acelera en el rizo.
+ * 4. En la cabecera se queda aleteando despacio, en reposo.
+ * 5. Si se vuelve arriba del todo, aterriza con un amortiguado y vuelve la sombra.
+ * 6. Con prefers-reduced-motion: reduce no hay animación: la mascota está
+ *    quieta en la cabecera (y en la intro) y el contenido se ve desde el principio.
  *
  * Si GSAP no carga, la web se queda estática (igual que en modo reducido).
  */
@@ -20,146 +23,128 @@
   "use strict";
   if (!window.gsap || !window.ScrollTrigger || !window.MotionPathPlugin) return;
   gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+  const MP = MotionPathPlugin;
 
   const C = window.CONTENIDO || CONTENIDO;
   const intro = document.querySelector(".intro");
-  const fotoIntro = document.getElementById("mascota-intro");
+  const cajaIntro = document.getElementById("mascota-intro");
+  const sombra = document.querySelector(".intro__sombra");
   const hueco = document.getElementById("hueco-mascota");
-  const fotoCabecera = document.getElementById("mascota-cabecera");
   const desliza = document.querySelector(".intro__desliza");
   const textosIntro = gsap.utils.toArray(".intro__titulo, .intro__texto");
-  if (!intro || !fotoIntro || !hueco || !fotoCabecera) return;
-
-  // Proporción de las capas (las tres imágenes miden 265 × 249)
-  const PROP_CAPAS = 265 / 249;
-  // Recorrido en coordenadas normalizadas: (0,0) = mascota de la intro,
-  // (1,1) = hueco de la cabecera. Primero sube (el titular está debajo) y
-  // luego planea hacia el hueco con una curva suave.
-  const RECORRIDO = [
-    { x: 0, y: 0 },
-    { x: 0.12, y: 0.42 },
-    { x: 0.5, y: 0.72 },
-    { x: 0.88, y: 0.9 },
-    { x: 1, y: 1 },
-  ];
-  const suavizarRecorrido = gsap.parseEase("sine.inOut");
+  if (!intro || !cajaIntro || !hueco) return;
 
   const mm = gsap.matchMedia();
 
   mm.add("(prefers-reduced-motion: no-preference)", (context) => {
-    /* ---------- Montaje de la mascota voladora ----------
-       volador (fixed: posición + escala)
-         └ balanceo (sube/baja e inclinación)
-             ├ img baile (solo al principio)
-             └ capas: ala izquierda, ala derecha (detrás) y cuerpo (delante) */
-    const crear = (tag, clase) => {
-      const n = document.createElement(tag);
-      if (clase) n.className = clase;
+    /* ---------- Montaje ----------
+       volador (fixed: posición, escala y giro del rizo)
+         └ salto (agacharse / estirarse / saltar, desde los pies)
+             └ balanceo (sube y baja, inclinación)
+                 ├ ala izquierda, ala derecha (detrás)
+                 └ cuerpo (delante; respira) */
+    const div = (clase) => {
+      const n = document.createElement("div");
+      n.className = clase;
       return n;
     };
     const imagen = (src, clase) => {
-      const img = crear("img", clase);
+      const img = document.createElement("img");
       img.src = src;
       img.alt = "";
-      img.decoding = "async";
+      img.className = clase;
       return img;
     };
-    const volador = crear("div", "mascota-voladora");
+    const volador = div("mascota-voladora");
     volador.setAttribute("aria-hidden", "true");
-    const balanceo = crear("div", "mascota-voladora__balanceo");
-    const baile = imagen(C.mascota.baile.src, "mascota-voladora__baile");
-    const capas = crear("div", "mascota-capas");
+    const salto = div("mascota-voladora__salto");
+    const balanceo = div("mascota-voladora__balanceo");
     const alaIzq = imagen(C.mascota.capas.alaIzquierda, "mascota-capas__ala mascota-capas__ala--izquierda");
     const alaDer = imagen(C.mascota.capas.alaDerecha, "mascota-capas__ala mascota-capas__ala--derecha");
     const cuerpo = imagen(C.mascota.capas.cuerpo, "mascota-capas__cuerpo");
-    capas.append(alaIzq, alaDer, cuerpo);
-    balanceo.append(baile, capas);
-    volador.append(balanceo);
-
-    // Estela: un path SVG de puntos que sigue a la mascota
-    const SVG = "http://www.w3.org/2000/svg";
-    const estela = document.createElementNS(SVG, "svg");
-    estela.setAttribute("class", "mascota-estela");
-    estela.setAttribute("aria-hidden", "true");
-    const trazo = document.createElementNS(SVG, "path");
-    estela.append(trazo);
-
-    document.body.append(estela, volador);
+    balanceo.append(alaIzq, alaDer, cuerpo);
+    salto.append(balanceo);
+    volador.append(salto);
+    document.body.append(volador);
     document.documentElement.classList.add("con-vuelo");
 
-    /* ---------- Medidas ---------- */
-    const cajaIntro = fotoIntro.parentElement; // el contenedor no aletea
-    let W = 0, H = 0, S = { x: 0, y: 0 }, E = { x: 0, y: 0 }, escalaFinal = 1;
+    /* ---------- Recorrido en píxeles (se recalcula al cambiar el tamaño) ----------
+       Tres tramos: subida → rizo (círculo completo) → planeo hasta el hueco.
+       MotionPathPlugin convierte cada tramo en una curva medida y da la
+       posición en cualquier punto (getPositionOnPath). */
+    let W = 0, H = 0, escalaFinal = 1, R = 0;
+    let tramos = []; // { raw, largo, rizo }
+    let largoTotal = 1;
     function medir() {
-      // Origen: centro de la mascota de la intro con la página arriba del todo
-      const r = cajaIntro.getBoundingClientRect();
+      const vw = window.innerWidth;
+            const r = cajaIntro.getBoundingClientRect();
       W = r.width;
       H = r.height;
-      S = { x: r.left + W / 2, y: r.top + window.scrollY + H / 2 };
+      // Origen: centro de la mascota de la intro con la página arriba del todo
+      const S = { x: r.left + W / 2, y: r.top + window.scrollY + H / 2 };
       // Destino: centro del hueco de la cabecera (la cabecera es fija)
       const h = hueco.getBoundingClientRect();
-      E = { x: h.left + h.width / 2, y: h.top + h.height / 2 };
-      // Las capas ocupan todo el alto de la caja; que quepan en el hueco
-      escalaFinal = Math.min(h.width / (H * PROP_CAPAS), h.height / H);
-      gsap.set(volador, { width: W, height: H });
-      estela.setAttribute("viewBox", `0 0 ${window.innerWidth} ${window.innerHeight}`);
-      dibujarEstelaCompleta();
+      const E = { x: h.left + h.width / 2, y: h.top + h.height / 2 };
+      escalaFinal = Math.min(h.width / W, h.height / H);
+      // Rizo: radio según la pantalla, centrado en horizontal y en la parte alta
+      // (justo bajo la cabecera), para no bajar hacia el titular ni hacia Descubre
+      R = Math.min(vw * 0.18, 140);
+      const altoCabecera = h.bottom + 8;
+      const cx = vw / 2;
+      const cy = altoCabecera + R + 0.3 * H;
+      const B = { x: cx, y: cy + R }; // entrada y salida del rizo (abajo)
+      const n = (v) => v.toFixed(1);
+      const subida = `M${n(S.x)},${n(S.y)} C${n(S.x - 0.3 * R)},${n(S.y - 0.9 * R)} ${n(B.x - 2.2 * R)},${n(B.y)} ${n(B.x)},${n(B.y)}`;
+      // Rizo de montaña rusa: entra hacia la derecha, sube por la derecha,
+      // pasa boca abajo por arriba y baja por la izquierda (dos semicírculos)
+      const rizo = `M${n(B.x)},${n(B.y)} A${n(R)},${n(R)} 0 0 0 ${n(cx)},${n(cy - R)} A${n(R)},${n(R)} 0 0 0 ${n(B.x)},${n(B.y)}`;
+      const planeo = `M${n(B.x)},${n(B.y)} C${n(B.x + 2 * R)},${n(B.y)} ${n(E.x)},${n(E.y + 2.4 * R)} ${n(E.x)},${n(E.y)}`;
+      tramos = [subida, rizo, planeo].map((d, i) => {
+        const raw = MP.stringToRawPath(d);
+        MP.cacheRawPathMeasurements(raw);
+        return { raw, largo: raw.totalLength, rizo: i === 1 };
+      });
+      largoTotal = tramos.reduce((a, t) => a + t.largo, 0);
+      gsap.set(volador, { width: W, height: H, xPercent: -50, yPercent: -50, transformOrigin: "50% 50%" });
     }
 
-    /* ---------- Estado del vuelo ----------
-       La línea de tiempo (con scrub) solo mueve objetos "proxy"; render()
-       traduce esos valores a píxeles. Así el recorrido se adapta solo a
-       cualquier tamaño de pantalla. */
-    let vuelo = null;
+    // Posición, giro del rizo y "cuánto rizo" para un avance t (0..1) del recorrido
+    function enRecorrido(t) {
+      let s = Math.min(Math.max(t, 0), 1) * largoTotal;
+      for (const tr of tramos) {
+        if (s <= tr.largo || tr === tramos[tramos.length - 1]) {
+          const local = tr.largo ? Math.min(s / tr.largo, 1) : 0;
+          const pos = MP.getPositionOnPath(tr.raw, local, false);
+          // En el rizo la mascota gira siguiendo la curva (como autoRotate):
+          // 0° al entrar, -180° (boca abajo) arriba y -360° al salir.
+          return { x: pos.x, y: pos.y, giro: tr.rizo ? -360 * local : 0, rizo: tr.rizo ? Math.sin(Math.PI * local) : 0 };
+        }
+        s -= tr.largo;
+      }
+      return { x: 0, y: 0, giro: 0, rizo: 0 };
+    }
+
+    /* ---------- Vuelo ligado al scroll (scrub) ---------- */
+    const avance = { t: 0 };
+    const estado = { escala: 0 };
+    let enRizo = 0;
     let enVuelo = false;
     let posada = false;
-    const punto = { x: 0, y: 0 }; // posición normalizada sobre RECORRIDO
-    const estado = { escala: 0, mezcla: 0, textos: 0 };
-    const ponerCss = gsap.quickSetter(volador, "css");
-    const aPixeles = (p) => ({ x: S.x + p.x * (E.x - S.x), y: S.y + p.y * (E.y - S.y) });
-
-    // Puntos de la curva ya en píxeles, para la estela
-    let curva = [];
-    let ultimoTramo = -1;
-    function dibujarEstelaCompleta() {
-      const muestra = { x: 0, y: 0 };
-      const t = gsap.to(muestra, { motionPath: { path: RECORRIDO, curviness: 1.25 }, duration: 1, ease: "none", paused: true });
-      curva = [];
-      for (let i = 0; i <= 60; i++) {
-        t.progress(i / 60);
-        curva.push(aPixeles(muestra));
-      }
-      t.kill();
-      ultimoTramo = -1; // las coordenadas cambian al redimensionar aunque el progreso sea el mismo
-    }
-    function actualizarEstela(p) {
-      // Se va trazando mientras vuela y se desvanece al llegar
-      // La muestra debe seguir la misma aceleración que el punto animado.
-      const tramo = Math.round(suavizarRecorrido(p) * 60);
-      if (tramo !== ultimoTramo) {
-        ultimoTramo = tramo;
-        const pts = curva.slice(0, Math.max(tramo, 1) + 1);
-        trazo.setAttribute("d", pts.length > 1 ? "M" + pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join("L") : "");
-      }
-      const visible = p < 0.03 ? p / 0.03 : p > 0.7 ? Math.max(0, 1 - (p - 0.7) / 0.28) : 1;
-      estela.style.opacity = (0.7 * visible).toFixed(3);
-    }
-
+    let fase = "suelo"; // suelo | despegando | aire | aterrizando
+    let vuelo = null;
+    const ponerVolador = gsap.quickSetter(volador, "css");
     function render() {
       const p = vuelo ? vuelo.progress() : 0;
-      const pos = aPixeles(punto);
+      const pos = enRecorrido(avance.t);
       const s = 1 + (escalaFinal - 1) * estado.escala;
-      ponerCss({ x: pos.x - W / 2, y: pos.y - H / 2, scale: s });
-      baile.style.opacity = (1 - estado.mezcla).toFixed(3);
-      capas.style.opacity = estado.mezcla.toFixed(3);
-      baile.classList.toggle("aleteando", estado.mezcla < 0.5);
-      actualizarEstela(p);
+      ponerVolador({ x: pos.x, y: pos.y, scale: s, rotation: pos.giro });
+      enRizo = pos.rizo;
       enVuelo = p > 0.002 && p < 0.998;
       posada = p >= 0.998;
     }
 
-    /* ---------- Línea de tiempo del vuelo (scrub) ---------- */
-    const recorridoScroll = () => Math.max(intro.offsetHeight * 0.9, 320);
+    // Recorrido corto: la sección Descubre empieza a subir mientras vuela
+    const recorridoScroll = () => Math.max(intro.offsetHeight * 0.6, 320);
     vuelo = gsap.timeline({
       defaults: { duration: 1, ease: "none" },
       onUpdate: render,
@@ -171,50 +156,110 @@
         invalidateOnRefresh: true,
         onRefreshInit: medir,
         onRefresh: render,
+        onUpdate: (self) => {
+          if (self.progress > 0 && fase === "suelo") despegar();
+        },
       },
     });
     vuelo
-      .to(punto, { motionPath: { path: RECORRIDO, curviness: 1.25 }, ease: suavizarRecorrido }, 0)
-      // Se encoge antes de acercarse a la cabecera, para no tapar el nombre
-      .to(estado, { escala: 1, ease: "power2.out" }, 0)
-      .to(estado, { mezcla: 1, duration: 0.08 }, 0)
+      .to(avance, { t: 1, ease: "sine.inOut" }, 0)
+      // La escala baja de forma continua durante todo el vuelo, también en el rizo
+      .to(estado, { escala: 1, ease: "power1.out" }, 0)
       // El titular y la frase se desvanecen y suben a la mitad de velocidad que la
       // página, para no meterse debajo de la mascota mientras aún es grande.
-      .to(textosIntro, { opacity: 0, y: () => recorridoScroll() * 0.3 * 0.5, duration: 0.3, ease: "none" }, 0);
+      .to(textosIntro, { opacity: 0, y: () => recorridoScroll() * 0.2 * 0.5, duration: 0.2 }, 0);
     if (desliza) vuelo.to(desliza, { autoAlpha: 0, duration: 0.06 }, 0);
 
-    /* ---------- Aleteo, balanceo e inclinación (siempre en marcha) ---------- */
-    // Cada ala se pliega en horizontal desde su unión con el cuerpo
-    const aleteo = gsap.timeline({ repeat: -1, yoyo: true, defaults: { duration: 0.16, ease: "sine.inOut" } });
-    aleteo
-      .fromTo(alaIzq, { scaleX: 1 }, { scaleX: 0.3 }, 0)
-      .fromTo(alaDer, { scaleX: 1 }, { scaleX: 0.3 }, 0);
+    /* ---------- Despegue y aterrizaje (por tiempo, no con el scroll) ---------- */
+    // Las alas: frecuencia (aleteos/s) y amplitud (0 = abiertas del todo)
+    const alas = { frecuencia: 1.2, amplitud: 0.16 };
+    if (sombra) gsap.set(sombra, { transformOrigin: "46% 91%" });
+    const despegue = gsap.timeline({
+      paused: true,
+      onComplete: () => { fase = "aire"; },
+    });
+    despegue
+      // (a) Anticipación: se agacha y abre las alas del todo
+      .to(salto, { scaleX: 1.06, scaleY: 0.9, duration: 0.22, ease: "power2.out" }, 0)
+      .to(alas, { amplitud: 0, frecuencia: 2, duration: 0.18, ease: "power1.out" }, 0)
+      // (b) Impulso: se estira y salta con aleteo rápido; la sombra se queda abajo
+      .to(salto, { scaleX: 0.95, scaleY: 1.08, yPercent: -14, duration: 0.2, ease: "power2.out" }, 0.22)
+      .to(alas, { amplitud: 0.75, frecuencia: 7, duration: 0.08 }, 0.22)
+      // (c) Ya en el aire: vuelve a su forma y pasa al ritmo de vuelo
+      .to(salto, { scaleX: 1, scaleY: 1, yPercent: 0, duration: 0.28, ease: "sine.inOut" }, 0.42)
+      .to(alas, { frecuencia: 3.5, amplitud: 0.6, duration: 0.28 }, 0.42);
+    if (sombra) despegue.to(sombra, { scale: 0.4, opacity: 0, duration: 0.4, ease: "power1.in" }, 0.22);
 
-    const ponerRotacion = gsap.quickSetter(balanceo, "rotation", "deg");
-    const ponerSubida = gsap.quickSetter(balanceo, "yPercent");
+    const aterrizaje = gsap.timeline({
+      paused: true,
+      onComplete: () => { fase = "suelo"; },
+    });
+    aterrizaje
+      .to(alas, { frecuencia: 1.2, amplitud: 0.16, duration: 0.5 }, 0)
+      // Amortiguado: se aplasta un poco al tocar el suelo y recupera su forma
+      .to(salto, { scaleX: 1.05, scaleY: 0.93, yPercent: 0, duration: 0.14, ease: "power2.out" }, 0.05)
+      .to(salto, { scaleX: 1, scaleY: 1, duration: 0.5, ease: "elastic.out(1, 0.45)" }, 0.19);
+    if (sombra) aterrizaje.to(sombra, { scale: 1, opacity: 1, duration: 0.35, ease: "power1.out" }, 0);
+
+    function despegar() {
+      fase = "despegando";
+      aterrizaje.pause();
+      despegue.restart();
+    }
+    function aterrizar() {
+      fase = "aterrizando";
+      despegue.pause();
+      aterrizaje.restart();
+    }
+
+    /* ---------- Aleteo, respiración, balanceo e inclinación (por tiempo) ---------- */
+    const ponerAlaIzq = gsap.quickSetter(alaIzq, "scaleX");
+    const ponerAlaDer = gsap.quickSetter(alaDer, "scaleX");
+    const ponerRespiracion = gsap.quickSetter(cuerpo, "scaleY");
+    const ponerBalanceo = gsap.quickSetter(balanceo, "css");
     const st = vuelo.scrollTrigger;
     let velocidadSuave = 0;
-    let ritmo = 0.35;
+    let faseAlas = 0;
+    let faseRespiracion = 0;
+    let faseBalanceo = 0;
     let inclinacion = 0;
-    let fase = 0;
+    let respira = 1;
     function latido(tiempo, delta) {
       const dt = Math.min(delta, 50) / 1000;
+      const suave = (k) => Math.min(1, dt * k);
       // Velocidad del scroll suavizada (px/s); baja sola al parar
-      const v = st ? st.getVelocity() : 0;
-      velocidadSuave += (v - velocidadSuave) * Math.min(1, dt * 6);
-      const rapidez = Math.min(Math.abs(velocidadSuave) / 1500, 1.6);
-      // Ritmo del aleteo: lento en reposo (cabecera), vivo en vuelo, más con scroll rápido
-      const objetivo = posada ? 0.35 : enVuelo ? 1 + rapidez : 0.6;
-      ritmo += (objetivo - ritmo) * Math.min(1, dt * 3);
-      aleteo.timeScale(ritmo);
-      // Inclinación hacia donde va: a la derecha al bajar la página, al revés al subir
-      const objetivoInclinacion = enVuelo ? gsap.utils.clamp(-14, 14, velocidadSuave / 90) : 0;
-      inclinacion += (objetivoInclinacion - inclinacion) * Math.min(1, dt * 5);
-      ponerRotacion(inclinacion);
-      // Balanceo arriba y abajo, solo mientras vuela
-      fase += dt * 5.2;
+      velocidadSuave += ((st ? st.getVelocity() : 0) - velocidadSuave) * suave(6);
+      const rapidez = Math.min(Math.abs(velocidadSuave) / 1500, 1.5);
+
+      // Si vuelve arriba del todo (y la animación ya ha llegado), aterriza
+      if (fase === "aire" && vuelo.progress() < 0.002 && st.progress === 0) aterrizar();
+
+      // Ritmo de las alas según la fase (en el despegue lo marca su línea de tiempo)
+      if (fase === "aire") {
+        const objetivo = posada
+          ? { frecuencia: 1.1, amplitud: 0.2 }
+          : { frecuencia: (3.2 + rapidez * 2.5) * (1 + 0.35 * enRizo), amplitud: 0.6 };
+        alas.frecuencia += (objetivo.frecuencia - alas.frecuencia) * suave(3);
+        alas.amplitud += (objetivo.amplitud - alas.amplitud) * suave(3);
+      }
+      faseAlas += dt * alas.frecuencia * Math.PI * 2;
+      const pliegue = 1 - alas.amplitud * (0.5 - 0.5 * Math.cos(faseAlas));
+      ponerAlaIzq(pliegue);
+      ponerAlaDer(pliegue);
+
+      // Respiración (scaleY ±1,5 %) solo en reposo: en el suelo o en la cabecera
+      const enReposo = fase === "suelo" || (fase === "aire" && posada);
+      respira += ((enReposo ? 1 : 0) - respira) * suave(3);
+      faseRespiracion += dt * Math.PI * 2 * 0.45;
+      ponerRespiracion(1 + 0.015 * Math.sin(faseRespiracion) * respira);
+
+      // Balanceo e inclinación solo en vuelo, y nunca en el rizo (ya gira solo)
+      const libre = enVuelo ? 1 - enRizo : 0;
+      const objetivoInclinacion = gsap.utils.clamp(-10, 10, velocidadSuave / 110) * libre;
+      inclinacion += (objetivoInclinacion - inclinacion) * suave(5);
+      faseBalanceo += dt * 5;
       const p = vuelo.progress();
-      ponerSubida(Math.sin(fase) * 6 * Math.sin(Math.PI * p));
+      ponerBalanceo({ rotation: inclinacion, yPercent: Math.sin(faseBalanceo) * 5 * Math.sin(Math.PI * p) * libre });
     }
     gsap.ticker.add(latido);
 
@@ -261,9 +306,7 @@
     // Al quitar la animación (p. ej. si el usuario activa "reducir movimiento")
     return () => {
       gsap.ticker.remove(latido);
-      aleteo.kill();
       volador.remove();
-      estela.remove();
       document.removeEventListener("focusin", alEnfocar);
       window.removeEventListener("scroll", alFondo);
       document.documentElement.classList.remove("con-vuelo");

@@ -58,7 +58,8 @@
     $$("[data-img]").forEach((n) => {
       const v = leer(n.dataset.img);
       if (v) {
-        n.src = v.src;
+        // Puede ser { src, alt } o solo la ruta (capas de la mascota)
+        n.src = typeof v === "string" ? v : v.src;
         // La mascota es decorativa salvo en la cabecera
         if (n.id === "mascota-cabecera") n.alt = v.alt;
       }

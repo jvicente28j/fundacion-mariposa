@@ -5,7 +5,7 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: el usuario revisa la rama animacion-v2 en local (npx serve) y decide si se fusiona con main. NO hacer merge sin su aprobación.
+- Siguiente paso exacto: Codex hace la revisión cruzada de los ajustes (fotogramas cada 50 px a 390 y 1366 px, rizo dentro de pantalla, consola, reduced-motion, teclado, anclas y CPU x4); Claude aplica los arreglos.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
@@ -20,6 +20,15 @@
 - [x] Revisión cruzada por Codex (390, 768, 1366 px)
 - Revisado por Codex: OK en fundido, aleteo según la velocidad, curva, balanceo, escala continua, aterrizaje con la misma mascota, reversión, titular en móvil, teclado, anclas, modo reducido (inicial y al cambiarlo), fallback sin GSAP/MotionPath, sin desbordes y consola limpia. Fallo arreglado: la estela iba hasta 41–52 px por detrás o por delante de la mascota porque no usaba la misma aceleración (sine.inOut) que el vuelo; ahora va a 1–3 px. Además, la caché de la estela se reinicia al redimensionar.
 
+### Ajustes de la animación v2 (12/12/2026)
+- [x] Estela de puntos eliminada (SVG y lógica)
+- [x] Intro con la mascota en capas (alas + cuerpo-sin-sombra.png) de pie sobre sombra.png; pose-baile.png ya no se usa en la intro
+- [x] Reposo: aleteo lento de poca amplitud y respiración del cuerpo (scaleY ±1,5 %)
+- [x] Despegue por tiempo (~0,7 s) en tres tiempos al empezar el scroll; aterrizaje amortiguado al volver arriba; la sombra se encoge y vuelve
+- [x] Rizo vertical de 360° antes de aterrizar (boca abajo arriba), dentro de pantalla a 390 px
+- [x] Recorrido más corto (0,6 × alto de la intro): Descubre sube mientras vuela
+- [ ] Revisión cruzada por Codex
+
 ### Pista B · URL pública en la organización
 - Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.
 
@@ -31,7 +40,12 @@
 - La mascota en capas es la que se queda en la cabecera (la imagen estática pose-frente se oculta mientras hay animación). En modo reducido y sin GSAP se ve la imagen estática.
 - Intro: el titular y la frase se desvanecen en el primer 30 % del vuelo y suben a la mitad de velocidad que la página, para no meterse debajo de la mascota. Su entrada al cargar es una animación CSS con la propiedad translate, para no chocar con el transform del vuelo. Por eso ya no están en la lista de aparición progresiva.
 - Estela: un SVG fijo con un path de puntos (stroke-dasharray) que sigue la curva ya calculada (61 muestras), se traza con el progreso y se desvanece del 70 % al 98 %. Actualizar el atributo d no es solo transform/opacity, pero son pocos puntos y solo cambia cuando avanza un tramo.
-- Pendiente de valorar por el usuario: cuerpo.png incluye la sombra morada bajo los pies, que también vuela.
+- Resuelto con los ajustes: el cuerpo que vuela es cuerpo-sin-sombra.png y la sombra (sombra.png) es un elemento aparte en el suelo de la intro. sombra.png traía restos de las patas a la derecha (x 150–171 de 265); se recortan con clip-path sin tocar el archivo.
+- Ajustes: el despegue y el aterrizaje son líneas de tiempo GSAP por tiempo (no ligadas al scrub). El despegue se dispara cuando el ScrollTrigger del vuelo pasa de 0; el aterrizaje, cuando la animación con scrub vuelve a 0 y el scroll está arriba del todo. Fases: suelo → despegando → aire → aterrizando.
+- Ajustes: el aleteo ya no es una línea de tiempo, sino una onda calculada en gsap.ticker con frecuencia y amplitud (scaleX = 1 − amplitud·(1 − cos)/2). Reposo: 1,2 Hz y amplitud 0,16. Anticipación: amplitud 0 (alas abiertas). Impulso: 7 Hz. Vuelo: 3,2 Hz más la velocidad del scroll, ×1,35 en el rizo. Cabecera: 1,1 Hz y amplitud 0,2.
+- Ajustes: el recorrido se calcula en píxeles en cada refresco: subida (curva hacia la izquierda), rizo (dos semicírculos SVG, radio min(18vw, 140px), centrado en horizontal y justo bajo la cabecera) y planeo hasta el hueco. MotionPathPlugin lo mide (stringToRawPath, cacheRawPathMeasurements) y da la posición (getPositionOnPath). El giro del rizo es el equivalente a autoRotate, pero solo dentro del rizo (0° → −180° boca abajo → −360°). Con autoRotate en todo el recorrido la mascota iría tumbada al subir y al llegar a la cabecera.
+- Ajustes: el titular y la frase se desvanecen en el primer 20 % del vuelo (antes, 30 %) y suben a la mitad de velocidad que la página.
+- Ajustes: no existe despegue-prueba.gif en el proyecto; el despegue se ha hecho con la descripción del usuario.
 - Las capas (265×249) tienen el mismo encuadre que pose-frente.png, así que la mascota en capas sustituye a pose-frente también en la cabecera.
 
 ## Resumen para mañana
