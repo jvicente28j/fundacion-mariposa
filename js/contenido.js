@@ -29,6 +29,12 @@ const CONTENIDO = {
     vuelo: { src: "assets/img/mascota/pose-vuelo.png", alt: "Mascota de la Fundación Mariposa volando" },
     frente: { src: "assets/img/mascota/pose-frente.png", alt: "Mascota de la Fundación Mariposa" },
     saludo: { src: "assets/img/mascota/pose-saludo.png", alt: "Mascota de la Fundación Mariposa saludando" },
+    /* La mascota en capas que vuela y aletea (mismo tamaño las tres) */
+    capas: {
+      cuerpo: "assets/img/mascota/capas/cuerpo.png",
+      alaIzquierda: "assets/img/mascota/capas/ala-izquierda.png",
+      alaDerecha: "assets/img/mascota/capas/ala-derecha.png",
+    },
   },
 
   intro: {

@@ -524,8 +524,9 @@ a { color: var(--turquesa-oscuro); }
   50% { transform: translateY(6px); }
 }
 
-/* Capa que vuela (la crea animacion-mascota.js) */
-.con-vuelo #mascota-intro { visibility: hidden; }
+/* Capa que vuela (la crea animacion-mascota.js, versión 2 en capas) */
+.con-vuelo #mascota-intro,
+.con-vuelo #mascota-cabecera { visibility: hidden; }
 .mascota-voladora {
   position: fixed;
   top: 0;
@@ -534,26 +535,64 @@ a { color: var(--turquesa-oscuro); }
   pointer-events: none;
   will-change: transform;
 }
-.mascota-voladora__aleteo { position: relative; width: 100%; height: 100%; }
-.mascota-voladora__aleteo.aleteando { animation: aleteo 2.4s ease-in-out infinite; transform-origin: 50% 70%; }
-.mascota-voladora__pose {
+.mascota-voladora__balanceo { position: relative; width: 100%; height: 100%; }
+.mascota-voladora__baile,
+.mascota-capas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.15s linear;
 }
-.mascota-voladora__pose.es-visible { opacity: 1; }
-/* pose-vuelo trae un trazo punteado debajo: se recorta */
-.mascota-voladora__pose--vuelo {
-  left: 12%;
-  top: 4%;
-  width: 76%;
-  height: auto;
-  inset: 4% auto auto 12%;
-  clip-path: inset(0 0 37% 0);
+.mascota-voladora__baile { object-fit: contain; transform-origin: 50% 70%; }
+.mascota-voladora__baile.aleteando { animation: aleteo 2.4s ease-in-out infinite; }
+/* Las tres capas miden lo mismo (265 × 249) y encajan superpuestas.
+   Ocupan todo el alto de la caja y se centran en horizontal. */
+.mascota-capas {
+  left: 50%;
+  right: auto;
+  width: auto;
+  aspect-ratio: 265 / 249;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.mascota-capas > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+/* El ala se pliega desde donde se une al cuerpo */
+.mascota-capas__ala--izquierda { transform-origin: 53% 50%; }
+.mascota-capas__ala--derecha { transform-origin: 62% 50%; }
+
+/* Estela de puntos (como el trazo punteado del dibujo original) */
+.mascota-estela {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
+}
+.mascota-estela path {
+  fill: none;
+  stroke: var(--lavanda);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 11;
+}
+
+/* Entrada del titular y la frase de la intro (con "translate" para no
+   chocar con el desvanecimiento del vuelo, que usa transform y opacity) */
+@keyframes entrar-intro {
+  from { opacity: 0; translate: 0 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .con-vuelo .intro__titulo { animation: entrar-intro 0.8s ease-out backwards; }
+  .con-vuelo .intro__texto { animation: entrar-intro 0.8s 0.12s ease-out backwards; }
 }
 
 @media (prefers-reduced-motion: reduce) {

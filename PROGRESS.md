@@ -5,25 +5,32 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: Claude monta la mascota en capas (cuerpo + alas) en js/animacion-mascota.js con aleteo GSAP; Codex prepara js/scroll-suave.js (valorar Lenis) y el script de fotogramas en el scratchpad.
+- Siguiente paso exacto: Codex mide la fluidez con CPU x4 y hace la revisión cruzada (390, 768, 1366 px); Claude aplica los arreglos.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
-- [ ] Mascota en capas con aleteo real (scaleX por ala, velocidad según el scroll)
-- [ ] Vuelo con MotionPathPlugin, scrub suavizado, balanceo e inclinación; aterriza la misma mascota y queda aleteando en reposo
-- [ ] Fundido de la pose de baile a la mascota en capas al empezar el scroll
-- [ ] Móvil: el recorrido no tapa el titular; titular y frase se desvanecen al despegar
-- [ ] Estela de puntos SVG (extra)
-- [ ] js/scroll-suave.js (Lenis) valorado por Codex
-- [ ] Reduced-motion, fallback sin GSAP y sin desbordes revisados
+- [x] Mascota en capas con aleteo real (scaleX por ala, velocidad según el scroll)
+- [x] Vuelo con MotionPathPlugin, scrub suavizado, balanceo e inclinación; aterriza la misma mascota y queda aleteando en reposo
+- [x] Fundido de la pose de baile a la mascota en capas al empezar el scroll
+- [x] Móvil: el recorrido no tapa el titular; titular y frase se desvanecen al despegar
+- [x] Estela de puntos SVG (extra)
+- [x] js/scroll-suave.js (Lenis) valorado por Codex: descartado, no se crea el archivo
+- [x] Reduced-motion, fallback sin GSAP y sin desbordes revisados
 - [ ] Rendimiento con CPU x4 (Codex)
 - [ ] Revisión cruzada por Codex (390, 768, 1366 px)
 
 ### Pista B · URL pública en la organización
-- [ ] Repo transferido y renombrado a `<org>.github.io`, Pages funcionando
-- [ ] Revisión por Claude
+- Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.
 
 ### Decisiones animación v2
+- Lenis descartado (Codex): el scroll nativo más el scrub de 1,2 ya suavizan el vuelo, y otra inercia obligaría a coordinar anclas, hash, teclado y scroll anidado sin una mejora clara.
+- Estructura: .mascota-voladora (fijo: x, y, escala) > .mascota-voladora__balanceo (balanceo e inclinación) > pose de baile + .mascota-capas (ala izquierda, ala derecha, cuerpo). Cada transform va en un elemento distinto para que no se pisen.
+- Recorrido: MotionPathPlugin mueve un punto en coordenadas normalizadas (0,0 = mascota de la intro; 1,1 = hueco de la cabecera) y render() lo pasa a píxeles. Así la curva se adapta a cualquier pantalla sin reconstruir la línea de tiempo. Primero sube (el titular está debajo) y luego planea hacia el hueco. Scrub 1,2.
+- Aleteo: línea de tiempo GSAP infinita con scaleX 1 → 0,3 en cada ala (transform-origin 53 % 50 % y 62 % 50 %). Su timeScale sigue la velocidad del scroll (ScrollTrigger.getVelocity suavizada en gsap.ticker): 0,6 en la intro, 1 a 2,6 en vuelo y 0,35 en reposo en la cabecera. La inclinación (hasta ±14°) sigue el signo de la velocidad y el balanceo (±6 %) solo actúa a mitad de vuelo.
+- La mascota en capas es la que se queda en la cabecera (la imagen estática pose-frente se oculta mientras hay animación). En modo reducido y sin GSAP se ve la imagen estática.
+- Intro: el titular y la frase se desvanecen en el primer 30 % del vuelo y suben a la mitad de velocidad que la página, para no meterse debajo de la mascota. Su entrada al cargar es una animación CSS con la propiedad translate, para no chocar con el transform del vuelo. Por eso ya no están en la lista de aparición progresiva.
+- Estela: un SVG fijo con un path de puntos (stroke-dasharray) que sigue la curva ya calculada (61 muestras), se traza con el progreso y se desvanece del 70 % al 98 %. Actualizar el atributo d no es solo transform/opacity, pero son pocos puntos y solo cambia cuando avanza un tramo.
+- Pendiente de valorar por el usuario: cuerpo.png incluye la sombra morada bajo los pies, que también vuela.
 - Las capas (265×249) tienen el mismo encuadre que pose-frente.png, así que la mascota en capas sustituye a pose-frente también en la cabecera.
 
 ## Resumen para mañana
