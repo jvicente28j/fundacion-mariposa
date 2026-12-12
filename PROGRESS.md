@@ -5,7 +5,7 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: Codex hace la revisión cruzada de los ajustes (fotogramas cada 50 px a 390 y 1366 px, rizo dentro de pantalla, consola, reduced-motion, teclado, anclas y CPU x4); Claude aplica los arreglos.
+- Siguiente paso exacto: el usuario revisa la rama animacion-v2 en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
@@ -27,7 +27,8 @@
 - [x] Despegue por tiempo (~0,7 s) en tres tiempos al empezar el scroll; aterrizaje amortiguado al volver arriba; la sombra se encoge y vuelve
 - [x] Rizo vertical de 360° antes de aterrizar (boca abajo arriba), dentro de pantalla a 390 px
 - [x] Recorrido más corto (0,6 × alto de la intro): Descubre sube mientras vuela
-- [ ] Revisión cruzada por Codex
+- [x] Revisión cruzada por Codex
+- Revisado por Codex (a8ed464): OK a 390, 768 y 1366 px en rizo, escala, alas, sombra, vuelta arriba, teclado, anclas, modo reducido y fallbacks; sin errores ni desbordes; CPU x4 0/1009 fotogramas lentos en los tres tamaños (igual que antes). Arreglos: (1, Codex) si el scroll vuelve a bajar mientras termina el amortiguado, la mascota despega otra vez (antes podía quedarse la sombra visible con la mascota en la cabecera). (2, Claude, a partir de su aviso) con un scroll muy rápido el vuelo avanzaba mientras la mascota seguía agachada; ahora el vuelo se retiene durante el despegue y se suelta desde el impulso (0,3 s), alcanzando al scroll en 0,9 s.
 
 ### Pista B · URL pública en la organización
 - Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.

@@ -126,6 +126,9 @@
 
     /* ---------- Vuelo ligado al scroll (scrub) ---------- */
     const avance = { t: 0 };
+    // Durante el despegue el vuelo se retiene (liberado 0 → 1): aunque el scroll
+    // sea muy rápido, primero se agacha y salta, y luego alcanza al scroll.
+    const retencion = { liberado: 1 };
     const estado = { escala: 0 };
     let enRizo = 0;
     let enVuelo = false;
@@ -135,8 +138,8 @@
     const ponerVolador = gsap.quickSetter(volador, "css");
     function render() {
       const p = vuelo ? vuelo.progress() : 0;
-      const pos = enRecorrido(avance.t);
-      const s = 1 + (escalaFinal - 1) * estado.escala;
+      const pos = enRecorrido(avance.t * retencion.liberado);
+      const s = 1 + (escalaFinal - 1) * estado.escala * retencion.liberado;
       ponerVolador({ x: pos.x, y: pos.y, scale: s, rotation: pos.giro });
       enRizo = pos.rizo;
       enVuelo = p > 0.002 && p < 0.998;
@@ -187,12 +190,18 @@
       .to(alas, { amplitud: 0.75, frecuencia: 7, duration: 0.08 }, 0.22)
       // (c) Ya en el aire: vuelve a su forma y pasa al ritmo de vuelo
       .to(salto, { scaleX: 1, scaleY: 1, yPercent: 0, duration: 0.28, ease: "sine.inOut" }, 0.42)
-      .to(alas, { frecuencia: 3.5, amplitud: 0.6, duration: 0.28 }, 0.42);
+      .to(alas, { frecuencia: 3.5, amplitud: 0.6, duration: 0.28 }, 0.42)
+      // El vuelo se suelta a partir del impulso y alcanza al scroll con suavidad
+      .fromTo(retencion, { liberado: 0 }, { liberado: 1, duration: 0.9, ease: "power2.inOut", onUpdate: () => render() }, 0.3);
     if (sombra) despegue.to(sombra, { scale: 0.4, opacity: 0, duration: 0.4, ease: "power1.in" }, 0.22);
 
     const aterrizaje = gsap.timeline({
       paused: true,
-      onComplete: () => { fase = "suelo"; },
+      onComplete: () => {
+        fase = "suelo";
+        // El scroll puede haber vuelto a bajar mientras terminaba el amortiguado.
+        if (vuelo.scrollTrigger.progress > 0) despegar();
+      },
     });
     aterrizaje
       .to(alas, { frecuencia: 1.2, amplitud: 0.16, duration: 0.5 }, 0)
