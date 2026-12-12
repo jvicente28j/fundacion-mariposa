@@ -86,7 +86,7 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 - **Slider Swiper de contenido** con 3 diapositivas, en este orden: "Descubre la piel de mariposa", "¿Por qué Fundación Siete Hilos?" y "Nuestro equipo".
 - Cada diapositiva reúne su imagen, título y párrafos, copiados exactamente de `docs/textos-descubre.md` en `CONTENIDO.descubre.slides` (`titulo`, `parrafos`, `imagen: { src, alt }`).
 - Cambio por **fundido**, con flechas, puntos y soporte táctil, **sin autoplay**.
-- Imagen y texto en una rejilla de 2 columnas con el texto **sticky** en escritorio; apilados en móvil.
+- Imagen y texto en una rejilla de 2 columnas en escritorio: los tres bloques de texto apilados en la misma celda (la columna mide lo que el más largo) y la imagen **sticky** bajo la cabecera. En móvil, imagen arriba y texto debajo, con la altura animada al cambiar.
 - Las imágenes `.webp` se muestran enteras, conservando su proporción. La tercera (`slide-3-equipo.webp`) es provisional y se sustituirá con el mismo nombre de archivo.
 
 ### 2 · Tres tarjetas (ids `cuidados`, `derma-vii`, `teo`)

@@ -15,6 +15,7 @@
 - [x] Escritorio: bloques de texto apilados en la misma celda del grid (la columna mide lo que el más largo) e imagen sticky bajo la cabecera. Móvil: imagen arriba, texto debajo y altura animada al cambiar
 - [x] Accesibilidad: anuncio aria-live con «Slide n de 3: título», flechas y puntos con nombre propio, bloques ocultos con inert y aria-hidden; axe sin fallos
 - [ ] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+- Revisado por Claude (parte de Codex): OK. Comparación independiente sobre la página renderizada: 27/27 textos idénticos a docs/textos-descubre.md (frase de la intro, 3 títulos, 17 párrafos y 3 alt). Nombre correcto en cabecera, title, © y contactos (@fundacionsietehilos, hola@fundacionsietehilos.example); cajas SVG válidas con el nombre nuevo; grep sin restos. Arreglo: PLAN.md decía «texto sticky» y lo sticky es la imagen; corregido.
 
 ### Decisiones contenido-descubre
 - Estructura acordada en contenido.js: descubre.slides = [{ titulo, parrafos: [], imagen: { src, alt } }]. Desaparecen descubre.titulo, descubre.parrafos y las diapositivas de ejemplo; se borran los SVG que ya no se usan (placeholders/slide-capas-piel, slide-teo y slide-fundacion, generados por el agente).
