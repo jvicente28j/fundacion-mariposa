@@ -42,6 +42,7 @@
     { x: 0.88, y: 0.9 },
     { x: 1, y: 1 },
   ];
+  const suavizarRecorrido = gsap.parseEase("sine.inOut");
 
   const mm = gsap.matchMedia();
 
@@ -119,6 +120,7 @@
 
     // Puntos de la curva ya en píxeles, para la estela
     let curva = [];
+    let ultimoTramo = -1;
     function dibujarEstelaCompleta() {
       const muestra = { x: 0, y: 0 };
       const t = gsap.to(muestra, { motionPath: { path: RECORRIDO, curviness: 1.25 }, duration: 1, ease: "none", paused: true });
@@ -128,11 +130,12 @@
         curva.push(aPixeles(muestra));
       }
       t.kill();
+      ultimoTramo = -1; // las coordenadas cambian al redimensionar aunque el progreso sea el mismo
     }
-    let ultimoTramo = -1;
     function actualizarEstela(p) {
       // Se va trazando mientras vuela y se desvanece al llegar
-      const tramo = Math.round(p * 60);
+      // La muestra debe seguir la misma aceleración que el punto animado.
+      const tramo = Math.round(suavizarRecorrido(p) * 60);
       if (tramo !== ultimoTramo) {
         ultimoTramo = tramo;
         const pts = curva.slice(0, Math.max(tramo, 1) + 1);
@@ -171,7 +174,7 @@
       },
     });
     vuelo
-      .to(punto, { motionPath: { path: RECORRIDO, curviness: 1.25 }, ease: "sine.inOut" }, 0)
+      .to(punto, { motionPath: { path: RECORRIDO, curviness: 1.25 }, ease: suavizarRecorrido }, 0)
       // Se encoge antes de acercarse a la cabecera, para no tapar el nombre
       .to(estado, { escala: 1, ease: "power2.out" }, 0)
       .to(estado, { mezcla: 1, duration: 0.08 }, 0)

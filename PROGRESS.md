@@ -5,7 +5,7 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: Codex mide la fluidez con CPU x4 y hace la revisión cruzada (390, 768, 1366 px); Claude aplica los arreglos.
+- Siguiente paso exacto: el usuario revisa la rama animacion-v2 en local (npx serve) y decide si se fusiona con main. NO hacer merge sin su aprobación.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
@@ -16,8 +16,9 @@
 - [x] Estela de puntos SVG (extra)
 - [x] js/scroll-suave.js (Lenis) valorado por Codex: descartado, no se crea el archivo
 - [x] Reduced-motion, fallback sin GSAP y sin desbordes revisados
-- [ ] Rendimiento con CPU x4 (Codex)
-- [ ] Revisión cruzada por Codex (390, 768, 1366 px)
+- [x] Rendimiento con CPU x4 (Codex): fotogramas de más de 50 ms durante un scroll continuo de ida y vuelta: 1/994 (390 px), 3/961 (768 px) y 0/1005 (1366 px), similar a la versión anterior (1/996 y 1/993); P95 de 7,1 ms. Sin tirones atribuibles a la estela (comparado con y sin ella).
+- [x] Revisión cruzada por Codex (390, 768, 1366 px)
+- Revisado por Codex: OK en fundido, aleteo según la velocidad, curva, balanceo, escala continua, aterrizaje con la misma mascota, reversión, titular en móvil, teclado, anclas, modo reducido (inicial y al cambiarlo), fallback sin GSAP/MotionPath, sin desbordes y consola limpia. Fallo arreglado: la estela iba hasta 41–52 px por detrás o por delante de la mascota porque no usaba la misma aceleración (sine.inOut) que el vuelo; ahora va a 1–3 px. Además, la caché de la estela se reinicia al redimensionar.
 
 ### Pista B · URL pública en la organización
 - Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.
