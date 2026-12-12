@@ -5,7 +5,7 @@
 ## Contenido real de «Descubre» y nombre nuevo (rama contenido-descubre)
 > **Todo este trabajo va en la rama `contenido-descubre` (upstream `origin/contenido-descubre`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
 
-- Siguiente paso exacto: revisión cruzada (Codex revisa lo de Claude: maquetación, slider y accesibilidad; Claude revisa lo de Codex: nombre y textos exactos).
+- Siguiente paso exacto: el usuario revisa la rama contenido-descubre en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
 - Antes, la animación v2 (aprobada por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin animacion-v2:main`, f40a268 → 98ee8c1). GitHub Pages publicó 98ee8c1 y se comprobó sin errores a 390 y 1366 px (rizo de una sola vuelta, Fase 2 intacta). La rama `animacion-v2` se conserva.
 
 - [x] A) Nombre «Fundación Siete Hilos» en toda la web (Codex: contenido.js, README.md, PLAN.md y las cajas SVG; Claude: index.html y comentario de styles.css). Instagram y correo de ejemplo: fundacionsietehilos. Comprobado con grep: no queda «Fundación Mariposa» ni «fundacionmariposa» fuera de PROGRESS.md y docs/. El repo y su URL siguen llamándose fundacion-mariposa.
@@ -14,7 +14,8 @@
 - [x] C) Slider de contenido: 3 slides con imagen, título y párrafos; fundido cruzado de la imagen (600 ms) y del texto (sale en 200 ms, entra en 300 ms); sin autoplay ni botón de pausa; flechas, puntos, deslizar y teclado
 - [x] Escritorio: bloques de texto apilados en la misma celda del grid (la columna mide lo que el más largo) e imagen sticky bajo la cabecera. Móvil: imagen arriba, texto debajo y altura animada al cambiar
 - [x] Accesibilidad: anuncio aria-live con «Slide n de 3: título», flechas y puntos con nombre propio, bloques ocultos con inert y aria-hidden; axe sin fallos
-- [ ] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+- [x] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+- Revisado por Codex (parte de Claude): OK a 390, 768 y 1366 px con flechas, puntos, teclado, toque emulado, cambios rápidos, proporciones, sticky, altura en móvil, árbol AX, Tab, aria-live, modo reducido, seis fallbacks sin JS o CSS de Swiper, menú, anclas, pestañas, aparición del contenido y vuelo de la mascota. Nueve auditorías axe sin infracciones, consola limpia y sin desbordes. CPU x4: vuelo 0/1009 y 0/999 (móvil y tablet), un pico aislado 1/972 en escritorio y luego 0/1009; slider sin fotogramas de más de 50 ms con caché caliente. Arreglos de Codex en main.js: al pulsar muy deprisa va al último slide elegido (antes reproducía la cola de cambios), conservando la altura animada; las imágenes inactivas también llevan inert y aria-hidden; anuncio inicial del slide 1; al activar reducir movimiento se cancelan de inmediato las transiciones de texto, altura y Swiper.
 - Revisado por Claude (parte de Codex): OK. Comparación independiente sobre la página renderizada: 27/27 textos idénticos a docs/textos-descubre.md (frase de la intro, 3 títulos, 17 párrafos y 3 alt). Nombre correcto en cabecera, title, © y contactos (@fundacionsietehilos, hola@fundacionsietehilos.example); cajas SVG válidas con el nombre nuevo; grep sin restos. Arreglo: PLAN.md decía «texto sticky» y lo sticky es la imagen; corregido.
 
 ### Decisiones contenido-descubre

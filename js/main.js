@@ -203,7 +203,6 @@
     const slides = C.descubre.slides;
     const total = slides.length;
     const nombre = (i) => `Slide ${i + 1} de ${total}: ${slides[i].titulo}`;
-    let actual = 0;
 
     // Oculta de verdad los bloques inactivos: ni se ven, ni se leen, ni reciben foco
     function mostrarSolo(i) {
@@ -236,6 +235,12 @@
         if (j === i) p.setAttribute("aria-current", "true");
         else p.removeAttribute("aria-current");
       });
+      $$(".swiper-slide", slider).forEach((s, j) => {
+        s.toggleAttribute("inert", j !== i);
+        if (j === i) s.removeAttribute("aria-hidden");
+        else s.setAttribute("aria-hidden", "true");
+      });
+      anuncio.textContent = nombre(i);
     }
 
     const swiper = new window.Swiper(slider, {
@@ -268,37 +273,44 @@
 
     // Cambio del texto: sale con un fundido y un ligero desplazamiento y entra igual.
     // En móvil (una columna) la altura de la caja se anima del bloque viejo al nuevo.
-    let cambio = Promise.resolve();
-    function cambiarTexto(desde, hasta) {
-      const viejo = bloques[desde];
+    let revisionCambio = 0;
+    function cambiarTexto(hasta, animar = true) {
+      const revision = ++revisionCambio;
+      const viejo = bloques.find((b) => b.classList.contains("es-activo"));
       const nuevo = bloques[hasta];
-      if (movimientoReducido.matches || !viejo.animate) {
+      // El último destino sustituye al anterior, sin acumular slides pendientes.
+      const estado = getComputedStyle(viejo);
+      const inicio = { opacity: estado.opacity, transform: estado.transform };
+      bloques.forEach((b) => b.getAnimations?.().forEach((a) => a.cancel()));
+      if (!animar || movimientoReducido.matches || !viejo.animate) {
+        caja.getAnimations?.().forEach((a) => a.cancel());
         mostrarSolo(hasta);
-        return Promise.resolve();
+        return;
+      }
+      if (viejo === nuevo) {
+        nuevo.animate([inicio, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
+        return;
       }
       const unaColumna = !vistaEscritorio.matches;
-      const altoAntes = caja.offsetHeight;
-      return viejo
-        .animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 200, easing: "ease-in", fill: "forwards" })
-        .finished.then((a) => {
-          mostrarSolo(hasta);
-          viejo.getAnimations().forEach((x) => x.cancel());
-          if (unaColumna) {
-            const altoDespues = caja.offsetHeight;
-            caja.animate([{ height: `${altoAntes}px` }, { height: `${altoDespues}px` }], { duration: 300, easing: "ease-out" });
-          }
-          return nuevo.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" }).finished;
-        })
-        .catch(() => {});
+      const salida = viejo.animate([inicio, { opacity: 0, transform: "translateY(-8px)" }], { duration: 200, easing: "ease-in", fill: "forwards" });
+      salida.finished.then(() => {
+        if (revision !== revisionCambio) return;
+        const altoAntes = caja.getBoundingClientRect().height;
+        caja.getAnimations?.().forEach((a) => a.cancel());
+        mostrarSolo(hasta);
+        salida.cancel();
+        if (unaColumna) {
+          const altoDespues = caja.offsetHeight;
+          caja.animate([{ height: `${altoAntes}px` }, { height: `${altoDespues}px` }], { duration: 300, easing: "ease-out" });
+        }
+        nuevo.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
+      }).catch(() => {});
     }
 
     swiper.on("slideChange", () => {
       const hasta = swiper.activeIndex;
-      actual = hasta;
       actualizarNombres(hasta);
-      anuncio.textContent = nombre(hasta);
-      // Encadenados, por si se pulsa muy deprisa: cada cambio espera al anterior
-      cambio = cambio.then(() => (bloques[hasta].classList.contains("es-activo") ? null : cambiarTexto(bloques.findIndex((b) => b.classList.contains("es-activo")), hasta)));
+      cambiarTexto(hasta);
       // Si se estaba leyendo más abajo y el principio del texto ha quedado por
       // encima de la cabecera, sube hasta el principio del texto nuevo
       const cabecera = $(".cabecera").getBoundingClientRect().bottom;
@@ -308,6 +320,10 @@
     });
     movimientoReducido.addEventListener("change", () => {
       swiper.params.speed = movimientoReducido.matches ? 0 : 600;
+      if (movimientoReducido.matches) {
+        swiper.setTransition(0);
+        cambiarTexto(swiper.activeIndex, false);
+      }
     });
   }
 
