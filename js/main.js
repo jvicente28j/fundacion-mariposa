@@ -100,12 +100,14 @@
     let figura = null;
     if (p.imagen) {
       const img = imagen(p.imagen);
-      // La infografía (panel con lista numerada) se puede ampliar en el visor
+      // La infografía (panel con lista numerada) se puede ampliar en el visor:
+      // pulsando la imagen o con el botón «Ampliar imagen» de debajo (el que usa el teclado)
       figura = p.lista
-        ? el("figure", { clase: "panel__imagen" }, [
-            el("button", { clase: "panel__ampliar", type: "button", "aria-haspopup": "dialog", "aria-label": `Ampliar imagen: ${p.imagen.alt}` }, [
-              img,
-              el("span", { clase: "panel__lupa", "aria-hidden": "true", texto: "Ampliar" }),
+        ? el("figure", { clase: "panel__imagen panel__imagen--ampliable" }, [
+            img,
+            el("button", { clase: "panel__ampliar", type: "button", "aria-haspopup": "dialog" }, [
+              el("span", { clase: "panel__lupa", "aria-hidden": "true" }),
+              "Ampliar imagen",
             ]),
           ])
         : el("figure", { clase: "panel__imagen" }, img);
@@ -191,13 +193,20 @@
     $("#pestanas").setAttribute("aria-owns", C.tarjetas.map((t) => `tab-${t.id}`).join(" "));
   }
 
+  // Un correo largo solo puede partirse justo después de la @ (<wbr>), nunca a mitad de palabra
+  function conCorteTrasArroba(texto) {
+    const i = texto.indexOf("@");
+    if (i <= 0) return [texto];
+    return [texto.slice(0, i + 1), document.createElement("wbr"), texto.slice(i + 1)];
+  }
+
   function rellenarContacto() {
     const ul = $("#redes");
     C.contacto.redes.forEach((r) => {
       // Sin url (p. ej. LinkedIn, «Próximamente»): caja de texto, sin enlace ni clic
       const a = el(r.url ? "a" : "div", { clase: `red red--${r.tipo}${r.url ? "" : " red--pronto"}`, href: r.url || null }, [
         el("span", { clase: "red__icono" }),
-        el("span", { clase: "red__texto" }, [el("strong", { texto: r.texto }), el("span", { texto: r.detalle })]),
+        el("span", { clase: "red__texto" }, [el("strong", { texto: r.texto }), el("span", {}, conCorteTrasArroba(r.detalle))]),
       ]);
       a.firstChild.innerHTML = ICONOS[r.tipo] || "";
       if (/^https?:/.test(r.url || "")) {
@@ -390,8 +399,10 @@
     let origen = null;
 
     botones.forEach((boton) => {
+      const img = $("img", boton.closest("figure"));
+      // La imagen también abre el visor con el ratón o el dedo; el foco vuelve al botón
+      img.addEventListener("click", () => boton.click());
       boton.addEventListener("click", () => {
-        const img = $("img", boton);
         origen = boton;
         foto.src = img.currentSrc || img.src;
         foto.alt = img.alt;

@@ -444,41 +444,36 @@ a { color: var(--turquesa-oscuro); }
 }
 .panel__texto h3 { color: var(--c-oscuro); }
 .panel__entradilla { font-size: 1.1rem; }
-/* Infografía ampliable: toda la imagen es un botón que abre el visor */
-.panel__ampliar {
-  position: relative;
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radio-pequeno);
-  background: none;
-  cursor: zoom-in;
-}
-.panel__ampliar img { display: block; }
-.panel__lupa {
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
+/* Infografía ampliable: se pulsa la imagen o el botón de debajo, que no tapa ninguna viñeta */
+.panel__imagen--ampliable {
   display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.panel__imagen--ampliable img { cursor: zoom-in; }
+.panel__ampliar {
+  align-self: flex-end;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 14px 6px 10px;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px 8px 14px;
+  border: 0;
   border-radius: 999px;
   background: var(--c-oscuro);
   color: var(--blanco);
+  font: inherit;
   font-weight: 800;
-  font-size: 0.9rem;
-  box-shadow: var(--sombra-suave);
+  font-size: 0.95rem;
+  cursor: pointer;
   transition: transform 0.2s ease;
 }
-.panel__lupa::before {
-  content: "";
+.panel__ampliar:hover { transform: translateY(-2px); }
+.panel__lupa {
   width: 18px;
   height: 18px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.panel__ampliar:hover .panel__lupa { transform: scale(1.06); }
 
 /* Lista numerada de Cuidados: el número coincide con la viñeta de la infografía */
 .panel__lista {
@@ -600,7 +595,8 @@ a { color: var(--turquesa-oscuro); }
 .red--linkedin .red__icono { background: var(--celeste); }
 .red--correo .red__icono { background: var(--amarillo); }
 .red__texto { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
-.red__texto span { opacity: 0.85; font-size: 0.95rem; overflow-wrap: anywhere; }
+/* El correo solo se parte tras la @ (main.js pone un <wbr>); break-word queda como red de seguridad */
+.red__texto span { opacity: 0.85; font-size: 0.95rem; overflow-wrap: break-word; }
 .pie__aviso {
   padding: 16px 20px;
   border-radius: var(--radio-pequeno);
@@ -722,7 +718,12 @@ a { color: var(--turquesa-oscuro); }
   .pie__redes { grid-template-columns: repeat(3, 1fr); }
   .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 40px; gap: 40px; }
   .panel--sin-imagen { grid-template-columns: minmax(0, 1fr); }
-  .panel:has(.panel__lista) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  /* Cuidados: infografía ancha (55 / 45), arriba y sticky bajo la cabecera mientras se lee la lista */
+  .panel:has(.panel__lista) { grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); align-items: start; }
+  .panel:has(.panel__lista) .panel__imagen {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 16px);
+  }
   .panel__preguntas,
   .panel__galeria { grid-column: 1 / -1; }
   .intro__mascota { width: 380px; }
