@@ -74,7 +74,6 @@
        posición en cualquier punto (getPositionOnPath). */
     let W = 0, H = 0, escalaFinal = 1, R = 0;
     let tramos = []; // { raw, largo, rizo }
-    let largoTotal = 1;
     function medir() {
       const vw = window.innerWidth;
             const r = cajaIntro.getBoundingClientRect();
@@ -104,22 +103,37 @@
         MP.cacheRawPathMeasurements(raw);
         return { raw, largo: raw.totalLength, rizo: i === 1 };
       });
-      largoTotal = tramos.reduce((a, t) => a + t.largo, 0);
       gsap.set(volador, { width: W, height: H, xPercent: -50, yPercent: -50, transformOrigin: "50% 50%" });
     }
 
-    // Posición, giro del rizo y "cuánto rizo" para un avance t (0..1) del recorrido
+    // Reparto del avance entre tramos, a mano (no según su longitud): así el
+    // rizo dura lo bastante para verse como una sola vuelta lenta y clara.
+    const REPARTO = [0.25, 0.45, 0.3]; // subida, rizo, planeo
+    const suaveTramo = gsap.parseEase("sine.inOut"); // entrada y salida suaves en cada tramo
+    const suavePaso = (a, b, x) => {
+      const k = Math.min(Math.max((x - a) / (b - a), 0), 1);
+      return k * k * (3 - 2 * k);
+    };
+
+    // Posición, giro y "cuánto rizo" para un avance t (0..1) del recorrido
     function enRecorrido(t) {
-      let s = Math.min(Math.max(t, 0), 1) * largoTotal;
-      for (const tr of tramos) {
-        if (s <= tr.largo || tr === tramos[tramos.length - 1]) {
-          const local = tr.largo ? Math.min(s / tr.largo, 1) : 0;
+      t = Math.min(Math.max(t, 0), 1);
+      let inicio = 0;
+      for (let i = 0; i < tramos.length; i++) {
+        const fin = inicio + REPARTO[i];
+        if (t <= fin || i === tramos.length - 1) {
+          const local = suaveTramo(Math.min((t - inicio) / REPARTO[i], 1));
+          const tr = tramos[i];
           const pos = MP.getPositionOnPath(tr.raw, local, false);
-          // En el rizo la mascota gira siguiendo la curva (como autoRotate):
-          // 0° al entrar, -180° (boca abajo) arriba y -360° al salir.
-          return { x: pos.x, y: pos.y, giro: tr.rizo ? -360 * local : 0, rizo: tr.rizo ? Math.sin(Math.PI * local) : 0 };
+          // En el rizo la mascota gira siguiendo la curva (como autoRotate) con el
+          // MISMO avance que su posición en el círculo: una sola vuelta, de 0° al
+          // entrar a -180° (boca abajo) arriba y -360° al salir.
+          const giro = tr.rizo ? -360 * local : 0;
+          // Ventana suave alrededor del rizo: ahí no hay balanceo ni inclinación
+          const rizo = suavePaso(0.2, 0.27, t) * (1 - suavePaso(0.68, 0.75, t));
+          return { x: pos.x, y: pos.y, giro, rizo };
         }
-        s -= tr.largo;
+        inicio = fin;
       }
       return { x: 0, y: 0, giro: 0, rizo: 0 };
     }
@@ -147,7 +161,7 @@
     }
 
     // Recorrido corto: la sección Descubre empieza a subir mientras vuela
-    const recorridoScroll = () => Math.max(intro.offsetHeight * 0.6, 320);
+    const recorridoScroll = () => Math.max(intro.offsetHeight * 0.8, 360);
     vuelo = gsap.timeline({
       defaults: { duration: 1, ease: "none" },
       onUpdate: render,
@@ -165,7 +179,7 @@
       },
     });
     vuelo
-      .to(avance, { t: 1, ease: "sine.inOut" }, 0)
+      .to(avance, { t: 1 }, 0) // sin ease global: cada tramo lleva el suyo
       // La escala baja de forma continua durante todo el vuelo, también en el rizo
       .to(estado, { escala: 1, ease: "power1.out" }, 0)
       // El titular y la frase se desvanecen y suben a la mitad de velocidad que la
@@ -247,7 +261,7 @@
       if (fase === "aire") {
         const objetivo = posada
           ? { frecuencia: 1.1, amplitud: 0.2 }
-          : { frecuencia: (3.2 + rapidez * 2.5) * (1 + 0.35 * enRizo), amplitud: 0.6 };
+          : { frecuencia: (3.2 + rapidez * 2.5) * (1 + 0.15 * enRizo), amplitud: 0.6 };
         alas.frecuencia += (objetivo.frecuencia - alas.frecuencia) * suave(3);
         alas.amplitud += (objetivo.amplitud - alas.amplitud) * suave(3);
       }
@@ -262,7 +276,8 @@
       faseRespiracion += dt * Math.PI * 2 * 0.45;
       ponerRespiracion(1 + 0.015 * Math.sin(faseRespiracion) * respira);
 
-      // Balanceo e inclinación solo en vuelo, y nunca en el rizo (ya gira solo)
+      // Balanceo e inclinación solo en vuelo, y nunca en el rizo ni a su entrada o
+      // salida (ya gira solo): ninguna otra rotación se suma a la vuelta
       const libre = enVuelo ? 1 - enRizo : 0;
       const objetivoInclinacion = gsap.utils.clamp(-10, 10, velocidadSuave / 110) * libre;
       inclinacion += (objetivoInclinacion - inclinacion) * suave(5);

@@ -5,7 +5,7 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: el usuario revisa la rama animacion-v2 en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
+- Siguiente paso exacto: Codex revisa el ajuste del rizo (fotogramas cada 30 px); después, el usuario lo revisa en local o en el móvil. NO hacer merge a main sin su aprobación.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
@@ -29,6 +29,13 @@
 - [x] Recorrido más corto (0,6 × alto de la intro): Descubre sube mientras vuela
 - [x] Revisión cruzada por Codex
 - Revisado por Codex (a8ed464): OK a 390, 768 y 1366 px en rizo, escala, alas, sombra, vuelta arriba, teclado, anclas, modo reducido y fallbacks; sin errores ni desbordes; CPU x4 0/1009 fotogramas lentos en los tres tamaños (igual que antes). Arreglos: (1, Codex) si el scroll vuelve a bajar mientras termina el amortiguado, la mascota despega otra vez (antes podía quedarse la sombra visible con la mascota en la cabecera). (2, Claude, a partir de su aviso) con un scroll muy rápido el vuelo avanzaba mientras la mascota seguía agachada; ahora el vuelo se retiene durante el despegue y se suelta desde el impulso (0,3 s), alcanzando al scroll en 0,9 s.
+
+### Ajuste del rizo (12/12/2026)
+- [x] Una sola vuelta, lenta y clara: reparto a mano del avance (subida 25 %, rizo 45 %, planeo 30 %) con sine.inOut dentro de cada tramo; el giro (−360°) usa el mismo avance que la posición en el círculo
+- [x] Ninguna otra rotación se suma: balanceo e inclinación a 0 en una ventana suave alrededor del rizo (del 20 % al 75 % del avance)
+- [x] Vuelo más largo: 0,8 × alto de la intro (antes 0,6); Descubre sigue subiendo durante el vuelo
+- [x] Aleteo en el rizo: como mucho +15 % (antes +35 %)
+- [ ] Revisión cruzada por Codex (fotogramas cada 30 px, 390 y 1366 px, consola, reduced-motion, CPU x4)
 
 ### Pista B · URL pública en la organización
 - Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.
