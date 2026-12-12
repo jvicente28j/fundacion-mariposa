@@ -5,7 +5,7 @@
 ## Animación v2 (rama animacion-v2)
 > **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
-- Siguiente paso exacto: Codex revisa el ajuste del rizo (fotogramas cada 30 px); después, el usuario lo revisa en local o en el móvil. NO hacer merge a main sin su aprobación.
+- Siguiente paso exacto: el usuario revisa el rizo en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
 
 ### Pista A · Animación v2
 - [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
@@ -35,7 +35,8 @@
 - [x] Ninguna otra rotación se suma: balanceo e inclinación a 0 en una ventana suave alrededor del rizo (del 20 % al 75 % del avance)
 - [x] Vuelo más largo: 0,8 × alto de la intro (antes 0,6); Descubre sigue subiendo durante el vuelo
 - [x] Aleteo en el rizo: como mucho +15 % (antes +35 %)
-- [ ] Revisión cruzada por Codex (fotogramas cada 30 px, 390 y 1366 px, consola, reduced-motion, CPU x4)
+- [x] Revisión cruzada por Codex (fotogramas cada 30 px, 390 y 1366 px, consola, reduced-motion, CPU x4)
+- Revisado por Codex: OK. Una vuelta monótona de 0 a −360° (móvil −6, −32, −74, −128, −187, −246, −298, −336, −357; escritorio hasta −360) con el hijo a 0°, con rueda normal y rápida en los dos sentidos. Aterrizaje suave, Descubre sube durante el vuelo, modo reducido correcto, sin desbordes y consola limpia. CPU x4: 0/1009 fotogramas lentos en ambos anchos (P95 7,1 ms). Arreglos de Codex: la ventana sin inclinación cubre el rizo entero (25–70 %) y se anula también la inclinación residual de la suavización (llegaba a 7,6° dentro del rizo); el titular y la frase se desvanecen en el primer 15 % (antes, 20 %) para evitar un solapamiento fugaz en escritorio.
 
 ### Pista B · URL pública en la organización
 - Aplazada por el usuario (12/12/2026): no se transfiere ni se renombra el repositorio por ahora. El nombre de la organización venía como NOMBRE_ORG y gh no mostraba ninguna organización.

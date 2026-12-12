@@ -130,7 +130,7 @@
           // entrar a -180° (boca abajo) arriba y -360° al salir.
           const giro = tr.rizo ? -360 * local : 0;
           // Ventana suave alrededor del rizo: ahí no hay balanceo ni inclinación
-          const rizo = suavePaso(0.2, 0.27, t) * (1 - suavePaso(0.68, 0.75, t));
+          const rizo = suavePaso(0.2, 0.25, t) * (1 - suavePaso(0.7, 0.75, t));
           return { x: pos.x, y: pos.y, giro, rizo };
         }
         inicio = fin;
@@ -184,7 +184,7 @@
       .to(estado, { escala: 1, ease: "power1.out" }, 0)
       // El titular y la frase se desvanecen y suben a la mitad de velocidad que la
       // página, para no meterse debajo de la mascota mientras aún es grande.
-      .to(textosIntro, { opacity: 0, y: () => recorridoScroll() * 0.2 * 0.5, duration: 0.2 }, 0);
+      .to(textosIntro, { opacity: 0, y: () => recorridoScroll() * 0.15 * 0.5, duration: 0.15 }, 0);
     if (desliza) vuelo.to(desliza, { autoAlpha: 0, duration: 0.06 }, 0);
 
     /* ---------- Despegue y aterrizaje (por tiempo, no con el scroll) ---------- */
@@ -283,7 +283,7 @@
       inclinacion += (objetivoInclinacion - inclinacion) * suave(5);
       faseBalanceo += dt * 5;
       const p = vuelo.progress();
-      ponerBalanceo({ rotation: inclinacion, yPercent: Math.sin(faseBalanceo) * 5 * Math.sin(Math.PI * p) * libre });
+      ponerBalanceo({ rotation: inclinacion * libre, yPercent: Math.sin(faseBalanceo) * 5 * Math.sin(Math.PI * p) * libre });
     }
     gsap.ticker.add(latido);
 
