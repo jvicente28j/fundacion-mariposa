@@ -51,10 +51,8 @@ const CONTENIDO = {
       {
         titulo: "Descubre la piel de mariposa",
         parrafos: [
-          "La epidermólisis bullosa es una enfermedad genética rara que hace que la piel sea muy frágil. Un pequeño roce, un golpe o incluso una costura de la ropa pueden provocar heridas y ampollas.",
-          "Se la conoce como «piel de mariposa» porque la piel de quienes la tienen es tan delicada como las alas de una mariposa. El problema está en el colágeno VII.",
-          "La piel de mariposa no se contagia, se hereda.",
-          "En la forma más grave, la distrófica recesiva, el gen que da las instrucciones para fabricar el colágeno VII (el COL7A1) viene estropeado en las dos copias que tiene la persona, una de la madre y otra del padre.",
+          "La epidermólisis bullosa es una enfermedad genética rara que hace que la piel sea muy frágil. Se la conoce como «piel de mariposa» porque la piel de quienes la tienen es tan delicada como las alas de una mariposa. El problema está en el colágeno VII.",
+          "La piel de mariposa no se contagia, se hereda. En la forma más grave, la distrófica recesiva, el gen que da las instrucciones para fabricar el colágeno VII (el COL7A1) viene estropeado en las dos copias que tiene la persona, una de la madre y otra del padre.",
           "Para que eso ocurra, los dos progenitores tienen que ser portadores. Un portador tiene una copia buena y una estropeada: con la buena le basta, así que tiene la piel perfectamente normal y no sabe que lo es.",
           "Afecta a más de 500 personas en España y cerca de 500.000 personas en todo el mundo.",
         ],
@@ -67,11 +65,8 @@ const CONTENIDO = {
         titulo: "¿Por qué Fundación Siete Hilos?",
         parrafos: [
           "La piel se sostiene con hilos. A la piel de mariposa le falta el séptimo.",
-          "La piel tiene dos capas. Arriba la epidermis, la que ves y la que se renueva. Debajo la dermis, más gruesa, donde están los vasos y las terminaciones nerviosas.",
-          "Entre las dos hay costuras. Estructuras diminutas llamadas fibrillas de anclaje, funcionan como puntadas igual que un hilo que atraviesa dos telas.",
+          "La piel tiene dos capas. Arriba la epidermis, la que ves y la que se renueva. Debajo la dermis, más gruesa, donde están los vasos y las terminaciones nerviosas. Entre las dos hay costuras. Estructuras diminutas llamadas fibrillas de anclaje, funcionan como puntadas igual que un hilo que atraviesa dos telas.",
           "Las fibrillas de anclaje están hechas de una sola cosa: colágeno de tipo VII.",
-          "El colágeno no es una proteína, sino una familia de unas veintiocho, numeradas. Cada una sostiene una parte distinta del cuerpo: la tipo I está en los huesos y los tendones, la II en el cartílago, la IV forma las láminas sobre las que se apoyan los tejidos.",
-          "El tipo VII tiene un único trabajo en todo el organismo: fabricar las costuras de la piel.",
           "Las personas con piel de mariposa no lo tienen, o lo tienen en una cantidad insuficiente. Sus dos capas de piel están apoyadas una sobre otra, pero sin coser.",
           "De ahí nuestro nombre: Siete Hilos.",
         ],
