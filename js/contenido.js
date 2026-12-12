@@ -162,10 +162,10 @@ const CONTENIDO = {
   contacto: {
     titulo: "Hablemos",
     texto: "Síguenos o escríbenos. Nos encantará saber de ti.",
-    /* Una url vacía (LinkedIn) muestra la caja sin enlace. */
+    /* Una url vacía muestra la caja sin enlace (estilo «Próximamente»). */
     redes: [
       { tipo: "instagram", texto: "Instagram", detalle: "@fundacionsietehilos", url: "https://www.instagram.com/fundacionsietehilos/" },
-      { tipo: "linkedin", texto: "LinkedIn", detalle: "Próximamente", url: "" },
+      { tipo: "linkedin", texto: "LinkedIn", detalle: "Derma VII", url: "https://www.linkedin.com/in/derma-vii-258235456/" },
       { tipo: "correo", texto: "Correo", detalle: "info.fundacionsietehilos@gmail.com", url: "mailto:info.fundacionsietehilos@gmail.com" },
     ],
     aviso:

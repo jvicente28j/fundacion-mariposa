@@ -2,10 +2,19 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
+## Estado actual (13/12/2026)
+- Web publicada: https://jvicente28j.github.io/fundacion-mariposa/ (GitHub Pages desde `main`). El usuario revisa a partir de ahora en la web publicada.
+- Siguiente paso exacto: ninguno; esperar indicaciones del usuario. Las ramas de trabajo nuevas salen de `main` con upstream propio y nunca se fusionan sin su aprobación.
+- Pendiente:
+  - Imagen definitiva de «Nuestro equipo» (slide 3 de Descubre): sustituir `assets/img/slides/slide-3-equipo.webp` con el mismo nombre (y su alt en contenido.js).
+  - Migración del repositorio a la organización (Pista B, aplazada por el usuario).
+- [x] LinkedIn ya no está pendiente: la caja del pie enlaza a https://www.linkedin.com/in/derma-vii-258235456/ (pestaña nueva, rel="noopener") con «Derma VII» como texto secundario y el mismo estilo que Instagram y Correo. Cambio directo en `main` (solo js/contenido.js; la regla .red--pronto de styles.css se queda para futuras redes sin url, pero ya no se aplica). Revisado por Codex a 390, 768 y 1366 px: URL exacta, target _blank y rel noopener, tres cajas con el mismo estilo computado (fondo, sin borde, 84 px de alto, padding 18 × 20), consola limpia, axe sin fallos y sin desbordes.
+- [x] Servidor local parado: el `npx serve -l tcp://0.0.0.0:8000` que lanzó Claude (node PID 13100 y su cmd PID 14232) se detuvo por su id; el puerto 8000 queda libre. Para volver a probar en local: `npx serve -l 8000 .`
+
 ## Contenido real de los paneles, Leo y contacto (rama contenido-paneles)
 > **Aprobado por el usuario y llevado a `main` (3219aea).** La rama `contenido-paneles` se conserva.
 
-- Siguiente paso exacto: ninguno pendiente; esperar nuevas indicaciones del usuario. Las ramas de trabajo nuevas salen de `main` con upstream propio y nunca se fusionan sin su aprobación.
+- Siguiente paso exacto: ver «Estado actual».
 - Merge: fast-forward sin force push (`git push origin contenido-paneles:main`, ec4d037 → 3219aea). GitHub Pages publicó 3219aea y se comprobó a 390 y 1366 px: pestaña y ancla #leo, menú, galería de Leo (carrusel en móvil y 2 × 2 en escritorio), lista 1–7, 4 preguntas, visor (abre y se cierra con Esc, el foco vuelve al botón), enlaces del pie, Descubre con los textos v2, sin «Teo», sin desbordes, sin peticiones fallidas y consola limpia.
 - Antes, «Descubre» (aprobado por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin contenido-descubre:main`, 98ee8c1 → ec4d037). GitHub Pages publicó ec4d037. La rama `contenido-descubre` se conserva.
 
@@ -133,7 +142,7 @@
 4. El slider tiene un botón Pausar/Reanudar (lo añadió Codex por accesibilidad: el autoplay tiene que poder pararse).
 5. Al cargar se abre el panel de Derma VII. Si prefieres la bienvenida con la mascota saludando, pon `panelInicial: "bienvenida"` en `contenido.js`.
 
-**Pendiente:** textos reales, fotos de Teo, cajas reales del medicamento y los enlaces reales de Instagram, LinkedIn y correo. Ahora son de ejemplo.
+**Pendiente (en su momento; hoy resuelto salvo lo que indica «Estado actual»):** textos reales, fotos de Teo, cajas reales del medicamento y los enlaces reales de Instagram, LinkedIn y correo. Ahora son de ejemplo.
 
 **Decisiones importantes** (detalle en Decisiones, más abajo):
 - Se trabaja en la rama de este worktree y cada `git push` va directo a `main` en GitHub, que es lo que publica Pages.
