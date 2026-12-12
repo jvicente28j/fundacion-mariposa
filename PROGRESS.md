@@ -36,6 +36,27 @@
 - Pestañas accesibles con `aria-owns`. La auditoría axe-core (WCAG 2.1 AA) no da ningún fallo.
 - Una vez, GitHub Pages no publicó tras un push. Si un cambio no aparece en unos minutos: `gh api -X POST repos/jvicente28j/fundacion-mariposa/pages/builds`.
 
+## Animación v2 (rama animacion-v2)
+> **Todo este trabajo va en la rama  (upstream origin/animacion-v2). NUNCA se hace push ni merge a  hasta que el usuario lo apruebe.** GitHub Pages sigue publicando ; la rama se revisa en local con .
+
+- Siguiente paso exacto: Claude monta la mascota en capas (cuerpo + alas) en js/animacion-mascota.js con aleteo GSAP; Codex prepara js/scroll-suave.js (valorar Lenis) y el script de fotogramas en el scratchpad.
+
+### Pista A · Animación v2
+- [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
+- [ ] Mascota en capas con aleteo real (scaleX por ala, velocidad según el scroll)
+- [ ] Vuelo con MotionPathPlugin, scrub suavizado, balanceo e inclinación; aterriza la misma mascota y queda aleteando en reposo
+- [ ] Fundido de la pose de baile a la mascota en capas al empezar el scroll
+- [ ] Móvil: el recorrido no tapa el titular; titular y frase se desvanecen al despegar
+- [ ] Estela de puntos SVG (extra)
+- [ ] js/scroll-suave.js (Lenis) valorado por Codex
+- [ ] Reduced-motion, fallback sin GSAP y sin desbordes revisados
+- [ ] Rendimiento con CPU x4 (Codex)
+- [ ] Revisión cruzada por Codex (390, 768, 1366 px)
+
+### Pista B · URL pública en la organización
+- [ ] Repo transferido y renombrado a <org>.github.io, Pages funcionando
+- [ ] Revisión por Claude
+
 ## Estado actual
 - Fase en curso: **todas las fases terminadas** (0–5)
 - Siguiente paso exacto: esperar los textos e imágenes reales del usuario y sustituirlos en js/contenido.js.
