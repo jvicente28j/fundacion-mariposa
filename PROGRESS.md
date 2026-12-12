@@ -2,6 +2,30 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
+## Animación v2 (rama animacion-v2)
+> **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
+
+- Siguiente paso exacto: Claude monta la mascota en capas (cuerpo + alas) en js/animacion-mascota.js con aleteo GSAP; Codex prepara js/scroll-suave.js (valorar Lenis) y el script de fotogramas en el scratchpad.
+
+### Pista A · Animación v2
+- [x] Rama animacion-v2 creada con upstream propio; capas de la mascota añadidas (assets/img/mascota/capas/)
+- [ ] Mascota en capas con aleteo real (scaleX por ala, velocidad según el scroll)
+- [ ] Vuelo con MotionPathPlugin, scrub suavizado, balanceo e inclinación; aterriza la misma mascota y queda aleteando en reposo
+- [ ] Fundido de la pose de baile a la mascota en capas al empezar el scroll
+- [ ] Móvil: el recorrido no tapa el titular; titular y frase se desvanecen al despegar
+- [ ] Estela de puntos SVG (extra)
+- [ ] js/scroll-suave.js (Lenis) valorado por Codex
+- [ ] Reduced-motion, fallback sin GSAP y sin desbordes revisados
+- [ ] Rendimiento con CPU x4 (Codex)
+- [ ] Revisión cruzada por Codex (390, 768, 1366 px)
+
+### Pista B · URL pública en la organización
+- [ ] Repo transferido y renombrado a `<org>.github.io`, Pages funcionando
+- [ ] Revisión por Claude
+
+### Decisiones animación v2
+- Las capas (265×249) tienen el mismo encuadre que pose-frente.png, así que la mascota en capas sustituye a pose-frente también en la cabecera.
+
 ## Resumen para mañana
 
 **Fases 0 a 5 terminadas y revisadas.** Cada fase la revisó el agente que no la programó:
