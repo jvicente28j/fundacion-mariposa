@@ -3,9 +3,10 @@
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
 ## Contenido real de los paneles, Leo y contacto (rama contenido-paneles)
-> **Todo este trabajo va en la rama `contenido-paneles` (upstream `origin/contenido-paneles`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
+> **Aprobado por el usuario y llevado a `main` (3219aea).** La rama `contenido-paneles` se conserva.
 
-- Siguiente paso exacto: el usuario revisa la rama contenido-paneles en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
+- Siguiente paso exacto: ninguno pendiente; esperar nuevas indicaciones del usuario. Las ramas de trabajo nuevas salen de `main` con upstream propio y nunca se fusionan sin su aprobación.
+- Merge: fast-forward sin force push (`git push origin contenido-paneles:main`, ec4d037 → 3219aea). GitHub Pages publicó 3219aea y se comprobó a 390 y 1366 px: pestaña y ancla #leo, menú, galería de Leo (carrusel en móvil y 2 × 2 en escritorio), lista 1–7, 4 preguntas, visor (abre y se cierra con Esc, el foco vuelve al botón), enlaces del pie, Descubre con los textos v2, sin «Teo», sin desbordes, sin peticiones fallidas y consola limpia.
 - Antes, «Descubre» (aprobado por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin contenido-descubre:main`, 98ee8c1 → ec4d037). GitHub Pages publicó ec4d037. La rama `contenido-descubre` se conserva.
 
 - [x] Textos, imágenes y alt de docs/textos-paneles.md volcados EXACTOS a contenido.js (Codex: comparación carácter a carácter 123/123 OK)
