@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fundación Mariposa · Derma VII</title>
-  <meta name="description" content="Fundación Mariposa: información cercana sobre la piel de mariposa (epidermólisis bullosa) y Derma VII. Proyecto universitario ficticio.">
+  <title>Fundación Siete Hilos · Derma VII</title>
+  <meta name="description" content="Fundación Siete Hilos: información cercana sobre la piel de mariposa (epidermólisis bullosa) y Derma VII. Proyecto universitario ficticio.">
   <link rel="icon" href="assets/img/mascota/pose-frente.png">
   <meta name="theme-color" content="#FFFFFF">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -23,7 +23,7 @@
       <button class="hamburguesa" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
-      <a class="marca" href="#inicio" data-texto="sitio.nombre">Fundación Mariposa</a>
+      <a class="marca" href="#inicio" data-texto="sitio.nombre">Fundación Siete Hilos</a>
       <div class="cabecera__mascota" id="hueco-mascota">
         <img id="mascota-cabecera" data-img="mascota.frente" src="assets/img/mascota/pose-frente.png" alt="" width="265" height="249">
       </div>
@@ -51,21 +51,21 @@
       </a>
     </section>
 
-    <!-- 1 · Descubre -->
-    <section class="seccion descubre" id="descubre" aria-labelledby="descubre-titulo">
+    <!-- 1 · Descubre: slider de contenido (imagen + título + texto por slide) -->
+    <section class="seccion descubre" id="descubre" aria-label="Descubre">
       <div class="contenedor descubre__rejilla">
-        <div class="descubre__texto aparecer">
-          <h2 id="descubre-titulo" data-texto="descubre.titulo"></h2>
-          <div id="descubre-parrafos"></div>
-        </div>
         <div class="descubre__slider aparecer">
-          <div class="swiper" id="slider" role="group" aria-roledescription="carrusel" aria-label="Galería de imágenes">
-            <button class="swiper-pausa" type="button" hidden></button>
+          <div class="swiper" id="slider" role="group" aria-roledescription="carrusel" aria-label="Descubre la piel de mariposa">
             <div class="swiper-wrapper" id="slider-diapositivas"></div>
-            <div class="swiper-pagination"></div>
-            <button class="swiper-button-prev" type="button" aria-label="Imagen anterior"></button>
-            <button class="swiper-button-next" type="button" aria-label="Imagen siguiente"></button>
+            <button class="swiper-button-prev" type="button" aria-label="Slide anterior"></button>
+            <button class="swiper-button-next" type="button" aria-label="Slide siguiente"></button>
           </div>
+          <div class="swiper-pagination descubre__puntos" id="slider-puntos"></div>
+        </div>
+        <div class="descubre__texto aparecer">
+          <!-- Anuncia el título del slide activo a los lectores de pantalla -->
+          <p class="solo-lector" id="descubre-anuncio" aria-live="polite"></p>
+          <div class="descubre__bloques" id="descubre-bloques"></div>
         </div>
       </div>
     </section>

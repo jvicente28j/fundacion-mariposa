@@ -1,10 +1,12 @@
-# Fundación Mariposa · Derma VII
+# Fundación Siete Hilos · Derma VII
 
 Web de un **proyecto universitario ficticio** (asignatura Nuevos Fármacos y Biomoléculas) sobre la epidermólisis bullosa («piel de mariposa») y **Derma VII**, un medicamento inventado.
 
 > Derma VII no es un medicamento real y esta web no ofrece consejo médico.
 
 **Web publicada:** https://jvicente28j.github.io/fundacion-mariposa/
+
+La fundación se llama **Fundación Siete Hilos**. El repositorio conserva el nombre `fundacion-mariposa` y la URL de GitHub Pages no cambia.
 
 ---
 
@@ -29,6 +31,7 @@ Si el texto lleva comillas dentro, usa las españolas « » o las simples ' '.
 1. Copia la imagen nueva en su carpeta de `assets/img/`:
    - fotos de Teo → `assets/img/teo/`
    - cajas del medicamento → `assets/img/cajas/`
+   - diapositivas de Descubre → `assets/img/slides/`
    - otras imágenes → `assets/img/` (o crea una subcarpeta)
 2. En `js/contenido.js`, cambia la ruta `src` de la imagen que quieras sustituir.
 3. Cambia también el `alt`: una descripción breve de lo que se ve, para quien no pueda ver la imagen.
@@ -43,17 +46,18 @@ imagen: { src: "assets/img/teo/teo-familia.jpg", alt: "Teo jugando con su madre 
 Consejos:
 - Usa nombres de archivo **sin espacios, tildes ni mayúsculas** (`teo-familia.jpg`, no `Teo Familia.JPG`). GitHub Pages distingue mayúsculas de minúsculas.
 - Las fotos se ven bien a unos **1200 px de ancho** y conviene que no pasen de **300 KB** (puedes reducirlas con https://squoosh.app).
-- Las imágenes del slider se recortan en formato **4:3** (por ejemplo, 1200 × 900 px). Las de los paneles se muestran enteras, pero también quedan mejor en 4:3.
+- Las imágenes del slider se muestran **enteras, con su proporción, sin recorte 4:3**. Las actuales son archivos `.webp` de **1080 × ~985 px**. La tercera es provisional: se puede sustituir conservando `assets/img/slides/slide-3-equipo.webp`.
+- Las imágenes de los paneles también se muestran enteras.
 
 ### Qué hay en `contenido.js`
 
 | Bloque | Qué controla |
 |---|---|
-| `sitio` | Nombre de la fundación, año y título de la pestaña del navegador |
+| `sitio` | Nombre de la fundación, año, título de la pestaña del navegador y descripción del sitio |
 | `menu` | Enlaces del menú hamburguesa |
-| `mascota` | Las 4 poses de la mascota |
+| `mascota` | Las poses, capas y sombra de la mascota |
 | `intro` | Titular y frase de la pantalla inicial |
-| `descubre` | Título, párrafos y diapositivas del slider (`slides`) |
+| `descubre` | Diapositivas de contenido en `slides`: cada una tiene `titulo`, `parrafos` e `imagen` (`src` y `alt`) |
 | `tarjetas` | Las tres tarjetas (Cuidados, Derma VII, Teo) y el contenido de su panel: `titular`, `entradilla`, `imagen`, `puntos` y `galeria` (opcional) |
 | `panelInicial` | Panel abierto al cargar: `"derma-vii"`, `"cuidados"`, `"teo"` o `"bienvenida"` (mascota saludando) |
 | `bienvenida` | Titular y texto del panel de bienvenida |
@@ -108,5 +112,5 @@ css/styles.css           estilos; la paleta de colores está en :root, al princi
 js/contenido.js          ← TEXTOS E IMÁGENES
 js/main.js               menú, slider, tarjetas y panel
 js/animacion-mascota.js  vuelo de la mascota y aparición del contenido
-assets/img/              imágenes (mascota, cajas, teo, placeholders)
+assets/img/              imágenes (mascota, cajas, slides, teo, placeholders)
 ```

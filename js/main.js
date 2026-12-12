@@ -72,15 +72,22 @@
   }
 
   function rellenarDescubre() {
-    const caja = $("#descubre-parrafos");
-    C.descubre.parrafos.forEach((p) => caja.append(el("p", { texto: p })));
+    const slides = C.descubre.slides;
+    const total = slides.length;
     const wrap = $("#slider-diapositivas");
-    const total = C.descubre.slides.length;
-    C.descubre.slides.forEach((s, i) => {
+    const bloques = $("#descubre-bloques");
+    slides.forEach((s, i) => {
+      // Imagen: sin width/height fijos (la imagen 3 es provisional y puede cambiar de tamaño)
       wrap.append(
-        el("div", { clase: "swiper-slide", role: "group", "aria-roledescription": "diapositiva", "aria-label": `${i + 1} de ${total}` }, [
-          imagen(s, { loading: i === 0 ? "eager" : "lazy", width: 800, height: 600 }),
-          s.pie ? el("p", { clase: "swiper-slide__pie", texto: s.pie }) : null,
+        el("div", { clase: "swiper-slide", role: "group", "aria-roledescription": "slide", "aria-label": `Slide ${i + 1} de ${total}: ${s.titulo}` }, [
+          el("img", { src: s.imagen.src, alt: s.imagen.alt || "", loading: i === 0 ? "eager" : "lazy", decoding: "async" }),
+        ])
+      );
+      // Texto: los tres bloques van en la misma celda; solo se ve el activo
+      bloques.append(
+        el("article", { clase: "descubre__bloque", id: `descubre-slide-${i + 1}`, "aria-labelledby": `descubre-titulo-${i + 1}` }, [
+          el("h2", { id: `descubre-titulo-${i + 1}`, texto: s.titulo }),
+          ...s.parrafos.map((p) => el("p", { texto: p })),
         ])
       );
     });
@@ -186,85 +193,122 @@
     });
   }
 
-  /* ---------- Carrusel (conserva el scroll horizontal sin CDN) ---------- */
+  /* ---------- Slider de "Descubre": imagen, título y texto cambian a la vez ---------- */
   function iniciarSlider() {
+    const seccion = $("#descubre");
     const slider = $("#slider");
+    const caja = $("#descubre-bloques");
+    const bloques = $$(".descubre__bloque", caja);
+    const anuncio = $("#descubre-anuncio");
+    const slides = C.descubre.slides;
+    const total = slides.length;
+    const nombre = (i) => `Slide ${i + 1} de ${total}: ${slides[i].titulo}`;
+    let actual = 0;
+
+    // Oculta de verdad los bloques inactivos: ni se ven, ni se leen, ni reciben foco
+    function mostrarSolo(i) {
+      bloques.forEach((b, j) => {
+        const activo = j === i;
+        b.classList.toggle("es-activo", activo);
+        b.toggleAttribute("inert", !activo);
+        if (activo) b.removeAttribute("aria-hidden");
+        else b.setAttribute("aria-hidden", "true");
+      });
+    }
+
     // Esta variable la aporta el CSS de Swiper; link.sheet también puede existir si falla la descarga.
     const estilosCargados = getComputedStyle(slider).getPropertyValue("--swiper-theme-color").trim();
     if (typeof window.Swiper !== "function" || !estilosCargados) {
+      // Sin Swiper: las imágenes en fila con scroll horizontal y todos los textos, uno tras otro
+      seccion.classList.add("sin-swiper");
       $(".swiper-wrapper", slider).tabIndex = 0;
       return;
     }
+    mostrarSolo(0);
 
-    const swiper = new window.Swiper(slider, {
-      loop: true,
-      speed: movimientoReducido.matches ? 0 : 500,
-      autoplay: {
-        enabled: !movimientoReducido.matches,
-        delay: 5000,
-        disableOnInteraction: false,
-      },
-      navigation: {
-        prevEl: $(".swiper-button-prev", slider),
-        nextEl: $(".swiper-button-next", slider),
-      },
-      pagination: { el: $(".swiper-pagination", slider), clickable: true },
-      // Solo captura las flechas cuando el foco está en el carrusel.
-      keyboard: { enabled: false, onlyInViewport: true, pageUpDown: false },
-      a11y: {
-        enabled: true,
-        prevSlideMessage: "Imagen anterior",
-        nextSlideMessage: "Imagen siguiente",
-        firstSlideMessage: "Esta es la primera imagen",
-        lastSlideMessage: "Esta es la última imagen",
-        paginationBulletMessage: "Ir a la imagen {{index}}",
-        slideLabelMessage: "{{index}} de {{slidesLength}}",
-        containerRoleDescriptionMessage: "carrusel",
-        itemRoleDescriptionMessage: "diapositiva",
-      },
-    });
-    let ratonDentro = false;
-    let pausaManual = false;
-    const botonPausa = $(".swiper-pausa", slider);
-    slider.tabIndex = 0;
-
-    function actualizarReproduccion() {
-      const tieneFoco = slider.contains(document.activeElement);
-      const reproducir = !pausaManual && !movimientoReducido.matches && !ratonDentro && !tieneFoco && !document.hidden;
-      botonPausa.hidden = movimientoReducido.matches;
-      botonPausa.textContent = pausaManual ? "Reanudar" : "Pausar";
-      botonPausa.setAttribute("aria-label", pausaManual ? "Reanudar reproducción automática" : "Pausar reproducción automática");
-      swiper.params.speed = movimientoReducido.matches ? 0 : 500;
-      swiper.params.autoplay.enabled = !movimientoReducido.matches;
-      // stop/start evita que una transición interna reanude el autoplay con foco.
-      if (reproducir && !swiper.autoplay.running) swiper.autoplay.start();
-      else if (!reproducir && swiper.autoplay.running) swiper.autoplay.stop();
-      if (tieneFoco) swiper.keyboard.enable();
-      else swiper.keyboard.disable();
-      swiper.wrapperEl.setAttribute("aria-live", reproducir ? "off" : "polite");
+    const prev = $(".swiper-button-prev", slider);
+    const next = $(".swiper-button-next", slider);
+    function actualizarNombres(i) {
+      // Las flechas dicen a qué slide llevan; los puntos, cuál es el actual
+      prev.setAttribute("aria-label", i > 0 ? `Anterior. ${nombre(i - 1)}` : "Anterior (estás en el primer slide)");
+      next.setAttribute("aria-label", i < total - 1 ? `Siguiente. ${nombre(i + 1)}` : "Siguiente (estás en el último slide)");
+      $$(".swiper-pagination-bullet", $("#slider-puntos")).forEach((p, j) => {
+        if (j === i) p.setAttribute("aria-current", "true");
+        else p.removeAttribute("aria-current");
+      });
     }
 
-    botonPausa.addEventListener("click", () => {
-      pausaManual = !pausaManual;
-      actualizarReproduccion();
+    const swiper = new window.Swiper(slider, {
+      effect: "fade",
+      fadeEffect: { crossFade: true },
+      speed: movimientoReducido.matches ? 0 : 600,
+      // Sin autoplay: se cambia con flechas, puntos, deslizando y con el teclado
+      navigation: { prevEl: prev, nextEl: next },
+      pagination: {
+        el: "#slider-puntos",
+        clickable: true,
+        renderBullet: (i, clase) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = clase;
+          b.setAttribute("aria-label", nombre(i));
+          return b.outerHTML;
+        },
+      },
+      // Solo captura las flechas del teclado cuando el foco está en el slider
+      keyboard: { enabled: false, onlyInViewport: true, pageUpDown: false },
+      a11y: { enabled: false }, // los nombres accesibles los ponemos nosotros (en español y con título)
     });
-    slider.addEventListener("pointerenter", (evento) => {
-      if (evento.pointerType === "mouse") {
-        ratonDentro = true;
-        actualizarReproduccion();
+    slider.tabIndex = 0;
+    const zona = $(".descubre__slider");
+    const conFoco = () => (zona.contains(document.activeElement) ? swiper.keyboard.enable() : swiper.keyboard.disable());
+    zona.addEventListener("focusin", conFoco);
+    zona.addEventListener("focusout", () => queueMicrotask(conFoco));
+    actualizarNombres(0);
+
+    // Cambio del texto: sale con un fundido y un ligero desplazamiento y entra igual.
+    // En móvil (una columna) la altura de la caja se anima del bloque viejo al nuevo.
+    let cambio = Promise.resolve();
+    function cambiarTexto(desde, hasta) {
+      const viejo = bloques[desde];
+      const nuevo = bloques[hasta];
+      if (movimientoReducido.matches || !viejo.animate) {
+        mostrarSolo(hasta);
+        return Promise.resolve();
+      }
+      const unaColumna = !vistaEscritorio.matches;
+      const altoAntes = caja.offsetHeight;
+      return viejo
+        .animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }], { duration: 200, easing: "ease-in", fill: "forwards" })
+        .finished.then((a) => {
+          mostrarSolo(hasta);
+          viejo.getAnimations().forEach((x) => x.cancel());
+          if (unaColumna) {
+            const altoDespues = caja.offsetHeight;
+            caja.animate([{ height: `${altoAntes}px` }, { height: `${altoDespues}px` }], { duration: 300, easing: "ease-out" });
+          }
+          return nuevo.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" }).finished;
+        })
+        .catch(() => {});
+    }
+
+    swiper.on("slideChange", () => {
+      const hasta = swiper.activeIndex;
+      actual = hasta;
+      actualizarNombres(hasta);
+      anuncio.textContent = nombre(hasta);
+      // Encadenados, por si se pulsa muy deprisa: cada cambio espera al anterior
+      cambio = cambio.then(() => (bloques[hasta].classList.contains("es-activo") ? null : cambiarTexto(bloques.findIndex((b) => b.classList.contains("es-activo")), hasta)));
+      // Si se estaba leyendo más abajo y el principio del texto ha quedado por
+      // encima de la cabecera, sube hasta el principio del texto nuevo
+      const cabecera = $(".cabecera").getBoundingClientRect().bottom;
+      if (caja.getBoundingClientRect().top < cabecera) {
+        desplazarHasta(vistaEscritorio.matches ? seccion : caja);
       }
     });
-    slider.addEventListener("pointerleave", (evento) => {
-      if (evento.pointerType === "mouse") {
-        ratonDentro = false;
-        actualizarReproduccion();
-      }
+    movimientoReducido.addEventListener("change", () => {
+      swiper.params.speed = movimientoReducido.matches ? 0 : 600;
     });
-    slider.addEventListener("focusin", actualizarReproduccion);
-    slider.addEventListener("focusout", () => queueMicrotask(actualizarReproduccion));
-    document.addEventListener("visibilitychange", actualizarReproduccion);
-    movimientoReducido.addEventListener("change", actualizarReproduccion);
-    actualizarReproduccion();
   }
 
   /* ---------- Pestañas con activación automática (WAI-ARIA) ---------- */

@@ -1,4 +1,4 @@
-# PLAN — Web de la Fundación Mariposa / Derma VII
+# PLAN — Web de la Fundación Siete Hilos / Derma VII
 
 > Documento de referencia para los agentes. Léelo entero antes de tocar nada.
 > El estado real del trabajo está en `PROGRESS.md`. Si hay conflicto, manda lo que diga el usuario en el chat.
@@ -7,7 +7,7 @@
 
 - Trabajo universitario de la asignatura Nuevos Fármacos y Biomoléculas. **Todo es ficticio**: Derma VII no existe como medicamento.
 - Enfermedad tratada: **epidermólisis bullosa ("piel de mariposa")**, en concreto la forma distrófica, causada por fallos en el **colágeno VII** (gen COL7A1). De ahí viene el nombre Derma VII.
-- La web pertenece a la **Fundación Mariposa** (ficticia).
+- La web pertenece a la **Fundación Siete Hilos** (ficticia).
 - Público: familias, pacientes, estudiantes y el profesor que evalúa. El tono tiene que ser cercano, claro y visual, nada clínico ni frío.
 - Objetivo de esta etapa: **una base visual completa con contenido de ejemplo**. Los textos e imágenes reales los irá pasando el usuario más adelante.
 
@@ -70,7 +70,7 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 
 ### 0 · Cabecera (fija)
 - Izquierda: menú hamburguesa que abre un panel con anclas (Descubre · Cuidados · Derma VII · Conoce a Teo · Contacto).
-- Centro/izquierda: nombre **Fundación Mariposa**.
+- Centro/izquierda: nombre **Fundación Siete Hilos**.
 - Derecha: hueco donde queda la mascota pequeña (`pose-frente.png`) al final de la animación.
 - Fondo blanco o `--noche`, con buena legibilidad.
 
@@ -83,9 +83,11 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 6. Nota: `pose-vuelo.png` incluye un trazo punteado debajo; se puede recortar con CSS (`object-fit`/contenedor) u ocultar si queda raro.
 
 ### 1 · Descubre la piel de mariposa (id `descubre`)
-- Rejilla de 2 columnas en escritorio, apilada en móvil.
-- Izquierda: título "Descubre la piel de mariposa" y 2-3 párrafos de ejemplo (qué es, por qué se llama así y a cuántas personas afecta; luego el usuario pondrá el texto real).
-- Derecha: **slider Swiper** con 4 diapositivas de ejemplo (caja del medicamento, capas de la piel, Teo y fundación), con flechas, puntos, autoplay lento y soporte táctil.
+- **Slider Swiper de contenido** con 3 diapositivas, en este orden: "Descubre la piel de mariposa", "¿Por qué Fundación Siete Hilos?" y "Nuestro equipo".
+- Cada diapositiva reúne su imagen, título y párrafos, copiados exactamente de `docs/textos-descubre.md` en `CONTENIDO.descubre.slides` (`titulo`, `parrafos`, `imagen: { src, alt }`).
+- Cambio por **fundido**, con flechas, puntos y soporte táctil, **sin autoplay**.
+- Imagen y texto en una rejilla de 2 columnas con el texto **sticky** en escritorio; apilados en móvil.
+- Las imágenes `.webp` se muestran enteras, conservando su proporción. La tercera (`slide-3-equipo.webp`) es provisional y se sustituirá con el mismo nombre de archivo.
 
 ### 2 · Tres tarjetas (ids `cuidados`, `derma-vii`, `teo`)
 - Tres tarjetas en fila en escritorio y apiladas en móvil. Cada una lleva título, texto breve y botón.

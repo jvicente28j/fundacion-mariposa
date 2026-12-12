@@ -2,8 +2,31 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
+## Contenido real de «Descubre» y nombre nuevo (rama contenido-descubre)
+> **Todo este trabajo va en la rama `contenido-descubre` (upstream `origin/contenido-descubre`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
+
+- Siguiente paso exacto: revisión cruzada (Codex revisa lo de Claude: maquetación, slider y accesibilidad; Claude revisa lo de Codex: nombre y textos exactos).
+- Antes, la animación v2 (aprobada por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin animacion-v2:main`, f40a268 → 98ee8c1). GitHub Pages publicó 98ee8c1 y se comprobó sin errores a 390 y 1366 px (rizo de una sola vuelta, Fase 2 intacta). La rama `animacion-v2` se conserva.
+
+- [x] A) Nombre «Fundación Siete Hilos» en toda la web (Codex: contenido.js, README.md, PLAN.md y las cajas SVG; Claude: index.html y comentario de styles.css). Instagram y correo de ejemplo: fundacionsietehilos. Comprobado con grep: no queda «Fundación Mariposa» ni «fundacionmariposa» fuera de PROGRESS.md y docs/. El repo y su URL siguen llamándose fundacion-mariposa.
+- [x] B) Intro: frase pequeña nueva (el titular se mantiene)
+- [x] Textos de docs/textos-descubre.md volcados EXACTOS a contenido.js (Codex: comparación carácter a carácter 38/38 OK)
+- [x] C) Slider de contenido: 3 slides con imagen, título y párrafos; fundido cruzado de la imagen (600 ms) y del texto (sale en 200 ms, entra en 300 ms); sin autoplay ni botón de pausa; flechas, puntos, deslizar y teclado
+- [x] Escritorio: bloques de texto apilados en la misma celda del grid (la columna mide lo que el más largo) e imagen sticky bajo la cabecera. Móvil: imagen arriba, texto debajo y altura animada al cambiar
+- [x] Accesibilidad: anuncio aria-live con «Slide n de 3: título», flechas y puntos con nombre propio, bloques ocultos con inert y aria-hidden; axe sin fallos
+- [ ] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+
+### Decisiones contenido-descubre
+- Estructura acordada en contenido.js: descubre.slides = [{ titulo, parrafos: [], imagen: { src, alt } }]. Desaparecen descubre.titulo, descubre.parrafos y las diapositivas de ejemplo; se borran los SVG que ya no se usan (placeholders/slide-capas-piel, slide-teo y slide-fundacion, generados por el agente).
+- Slider sin el módulo a11y de Swiper. Los nombres accesibles los pone main.js en español y con el título: puntos como <button> («Slide 2 de 3: …», con aria-current en el activo) y flechas que dicen a dónde llevan («Siguiente. Slide 3 de 3: Nuestro equipo»). Sin bucle: en los extremos la flecha correspondiente queda desactivada.
+- Las imágenes no llevan width ni height (la 3 es provisional y puede cambiar de tamaño) y se muestran enteras, con su proporción.
+- La transición del texto usa la Web Animations API (solo opacity y transform). En móvil la altura de la caja se anima de un bloque al otro (300 ms), como pidió el usuario: es la única animación que no es transform ni opacity. Los cambios se encadenan si se pulsa muy deprisa.
+- Si se cambia de slide estando más abajo de donde empieza el texto (escritorio con la imagen sticky), la página sube suavemente al principio del texto nuevo.
+- Sin Swiper (CDN caído): imágenes en fila con scroll horizontal y los tres textos uno tras otro.
+- Los puntos van debajo de la imagen, fuera del recuadro, como botones de 44 × 44 px.
+
 ## Animación v2 (rama animacion-v2)
-> **Todo este trabajo va en la rama `animacion-v2` (upstream `origin/animacion-v2`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.** GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
+> **Aprobada por el usuario y llevada a `main` (98ee8c1).** La rama `animacion-v2` se conserva. GitHub Pages sigue publicando `main`; la rama se revisa en local con `npx serve`.
 
 - Siguiente paso exacto: el usuario revisa el rizo en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
 

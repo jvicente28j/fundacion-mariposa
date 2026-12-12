@@ -9,11 +9,11 @@
  */
 const CONTENIDO = {
   sitio: {
-    nombre: "Fundación Mariposa",
+    nombre: "Fundación Siete Hilos",
     año: "2026",
-    tituloPestaña: "Fundación Mariposa · Derma VII",
+    tituloPestaña: "Fundación Siete Hilos · Derma VII",
     descripcion:
-      "Fundación Mariposa: información cercana sobre la piel de mariposa (epidermólisis bullosa) y Derma VII. Proyecto universitario ficticio.",
+      "Fundación Siete Hilos: información cercana sobre la piel de mariposa (epidermólisis bullosa) y Derma VII. Proyecto universitario ficticio.",
   },
 
   menu: [
@@ -25,10 +25,10 @@ const CONTENIDO = {
   ],
 
   mascota: {
-    baile: { src: "assets/img/mascota/pose-baile.png", alt: "Mascota de la Fundación Mariposa bailando" },
-    vuelo: { src: "assets/img/mascota/pose-vuelo.png", alt: "Mascota de la Fundación Mariposa volando" },
-    frente: { src: "assets/img/mascota/pose-frente.png", alt: "Mascota de la Fundación Mariposa" },
-    saludo: { src: "assets/img/mascota/pose-saludo.png", alt: "Mascota de la Fundación Mariposa saludando" },
+    baile: { src: "assets/img/mascota/pose-baile.png", alt: "Mascota de la Fundación Siete Hilos bailando" },
+    vuelo: { src: "assets/img/mascota/pose-vuelo.png", alt: "Mascota de la Fundación Siete Hilos volando" },
+    frente: { src: "assets/img/mascota/pose-frente.png", alt: "Mascota de la Fundación Siete Hilos" },
+    saludo: { src: "assets/img/mascota/pose-saludo.png", alt: "Mascota de la Fundación Siete Hilos saludando" },
     /* La mascota en capas que despega, vuela y aletea (las cinco miden 265 × 249) */
     capas: {
       cuerpo: "assets/img/mascota/capas/cuerpo-sin-sombra.png",
@@ -40,22 +40,58 @@ const CONTENIDO = {
 
   intro: {
     titulo: "Pieles tan frágiles como las alas de una mariposa",
-    texto: "Acompañamos a las familias que conviven con la epidermólisis bullosa.",
+    texto: "Acompañamos a las familias que conviven con epidermólisis bullosa distrófica recesiva",
     desliza: "Desliza para descubrir",
   },
 
   descubre: {
-    titulo: "Descubre la piel de mariposa",
-    parrafos: [
-      "La epidermólisis bullosa es una enfermedad genética rara que hace que la piel sea muy frágil. Un pequeño roce, un golpe o incluso una costura de la ropa pueden provocar heridas y ampollas.",
-      "Se la conoce como «piel de mariposa» porque la piel de quienes la tienen es tan delicada como las alas de una mariposa. En su forma distrófica, el problema está en el colágeno VII, una proteína que actúa como «grapa» entre las capas de la piel.",
-      "Texto de ejemplo: se calcula que afecta a unas 500.000 personas en el mundo. Aquí irá el dato real que nos pase el equipo.",
-    ],
+    /* Para cambiar o añadir un slide, edita o copia su objeto completo: título, párrafos e imagen.
+       La imagen 3 es provisional: sustitúyela conservando el mismo nombre de archivo. */
     slides: [
-      { src: "assets/img/cajas/caja-3d-ejemplo.svg", alt: "Caja del medicamento Derma VII", pie: "Derma VII, nuestro medicamento" },
-      { src: "assets/img/placeholders/slide-capas-piel.svg", alt: "Ilustración de las capas de la piel", pie: "Así son las capas de la piel" },
-      { src: "assets/img/placeholders/slide-teo.svg", alt: "Foto de Teo sonriendo", pie: "Teo, un niño con piel de mariposa" },
-      { src: "assets/img/placeholders/slide-fundacion.svg", alt: "Equipo de la Fundación Mariposa", pie: "El equipo de la Fundación" },
+      {
+        titulo: "Descubre la piel de mariposa",
+        parrafos: [
+          "La epidermólisis bullosa es una enfermedad genética rara que hace que la piel sea muy frágil. Un pequeño roce, un golpe o incluso una costura de la ropa pueden provocar heridas y ampollas.",
+          "Se la conoce como «piel de mariposa» porque la piel de quienes la tienen es tan delicada como las alas de una mariposa. El problema está en el colágeno VII.",
+          "La piel de mariposa no se contagia, se hereda.",
+          "En la forma más grave, la distrófica recesiva, el gen que da las instrucciones para fabricar el colágeno VII (el COL7A1) viene estropeado en las dos copias que tiene la persona, una de la madre y otra del padre.",
+          "Para que eso ocurra, los dos progenitores tienen que ser portadores. Un portador tiene una copia buena y una estropeada: con la buena le basta, así que tiene la piel perfectamente normal y no sabe que lo es.",
+          "Afecta a más de 500 personas en España y cerca de 500.000 personas en todo el mundo.",
+        ],
+        imagen: {
+          src: "assets/img/slides/slide-1-descubre.webp",
+          alt: "Ilustración del 25 de octubre, Día Internacional contra la Piel de Mariposa: la mascota junto a un corte de piel con EBDR, con una ampolla, y otro de piel sana.",
+        },
+      },
+      {
+        titulo: "¿Por qué Fundación Siete Hilos?",
+        parrafos: [
+          "La piel se sostiene con hilos. A la piel de mariposa le falta el séptimo.",
+          "La piel tiene dos capas. Arriba la epidermis, la que ves y la que se renueva. Debajo la dermis, más gruesa, donde están los vasos y las terminaciones nerviosas.",
+          "Entre las dos hay costuras. Estructuras diminutas llamadas fibrillas de anclaje, funcionan como puntadas igual que un hilo que atraviesa dos telas.",
+          "Las fibrillas de anclaje están hechas de una sola cosa: colágeno de tipo VII.",
+          "El colágeno no es una proteína, sino una familia de unas veintiocho, numeradas. Cada una sostiene una parte distinta del cuerpo: la tipo I está en los huesos y los tendones, la II en el cartílago, la IV forma las láminas sobre las que se apoyan los tejidos.",
+          "El tipo VII tiene un único trabajo en todo el organismo: fabricar las costuras de la piel.",
+          "Las personas con piel de mariposa no lo tienen, o lo tienen en una cantidad insuficiente. Sus dos capas de piel están apoyadas una sobre otra, pero sin coser.",
+          "De ahí nuestro nombre: Siete Hilos.",
+        ],
+        imagen: {
+          src: "assets/img/slides/slide-2-siete-hilos.webp",
+          alt: "Esquema de la piel: epidermis, lámina densa y dermis unidas por fibrillas de anclaje de colágeno VII; sin colágeno VII la epidermis se despega y se forma una ampolla.",
+        },
+      },
+      {
+        titulo: "Nuestro equipo",
+        parrafos: [
+          "La Fundación Siete Hilos nace del equipo que desarrolló Derma VII, un tratamiento para la epidermólisis bullosa distrófica.",
+          "Y nace de algo que aprendimos mientras lo desarrollábamos. La piel de mariposa afecta a muy pocas personas y casi nadie la conoce. No la conoce el profesor, ni el monitor del comedor, ni el niño de la mesa de al lado.",
+          "Por eso creamos esta fundación: para ocuparnos de la parte del problema que no cura un medicamento. Explicamos la enfermedad a quien la necesita entender, acompañamos y damos visibilidad.",
+        ],
+        imagen: {
+          src: "assets/img/slides/slide-3-equipo.webp",
+          alt: "Nuestro equipo (imagen provisional).",
+        },
+      },
     ],
   },
 
@@ -132,9 +168,9 @@ const CONTENIDO = {
     titulo: "Hablemos",
     texto: "Síguenos o escríbenos. Nos encantará saber de ti.",
     redes: [
-      { tipo: "instagram", texto: "Instagram", detalle: "@fundacionmariposa", url: "#" },
-      { tipo: "linkedin", texto: "LinkedIn", detalle: "Fundación Mariposa", url: "#" },
-      { tipo: "correo", texto: "Correo", detalle: "hola@fundacionmariposa.example", url: "mailto:hola@fundacionmariposa.example" },
+      { tipo: "instagram", texto: "Instagram", detalle: "@fundacionsietehilos", url: "#" },
+      { tipo: "linkedin", texto: "LinkedIn", detalle: "Fundación Siete Hilos", url: "#" },
+      { tipo: "correo", texto: "Correo", detalle: "hola@fundacionsietehilos.example", url: "mailto:hola@fundacionsietehilos.example" },
     ],
     aviso:
       "Proyecto universitario ficticio. Derma VII no es un medicamento real y esta web no ofrece consejo médico.",
