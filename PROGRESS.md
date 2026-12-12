@@ -5,7 +5,7 @@
 ## Contenido real de los paneles, Leo y contacto (rama contenido-paneles)
 > **Todo este trabajo va en la rama `contenido-paneles` (upstream `origin/contenido-paneles`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
 
-- Siguiente paso exacto: revisión cruzada final (Codex revisa lo de Claude y Claude lo de Codex) y, después, el usuario revisa la rama en local o en el móvil. NO hacer merge sin su aprobación.
+- Siguiente paso exacto: el usuario revisa la rama contenido-paneles en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
 - Antes, «Descubre» (aprobado por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin contenido-descubre:main`, 98ee8c1 → ec4d037). GitHub Pages publicó ec4d037. La rama `contenido-descubre` se conserva.
 
 - [x] Textos, imágenes y alt de docs/textos-paneles.md volcados EXACTOS a contenido.js (Codex: comparación carácter a carácter 123/123 OK)
@@ -16,7 +16,9 @@
 - [x] D) Pie: Instagram enlazado (pestaña nueva, rel="noopener", aviso para lectores de pantalla), LinkedIn «Próximamente» sin enlace y correo mailto:info.fundacionsietehilos@gmail.com
 - [x] E) Placeholders sin uso (no se borran todavía): placeholders/cuidados-principal.svg, derma-como-actua.svg, derma-aplicacion.svg, teo-principal.svg, cajas/caja-frontal-ejemplo.svg y cajas/caja-3d-ejemplo.svg
 - [x] Comprobado por Claude a 390, 768 y 1366 px (normal y movimiento reducido): ancla #leo desde el menú, pestañas con flechas, visor (Enter, Esc, botón, clic fuera, clic en la imagen no cierra, foco), carrusel con deslizamiento y puntos, axe sin fallos en los tres paneles, consola limpia, sin desbordes; sin CDN de Swiper la galería queda en fila con scroll horizontal en móvil y 2 × 2 en escritorio
-- [ ] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+- [x] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+- Revisado por Codex (parte de Claude): OK a 390, 768 y 1366 px: 115/115 textos del DOM idénticos al documento, 12 auditorías axe sin infracciones, pestañas con teclado, ancla #leo (menú y URL), visor, galería con toque, puntos y cambio de ancho en caliente, contactos, seis fallbacks sin JS o CSS de Swiper, movimiento reducido, Descubre y mascota sin regresiones, consola limpia y sin desbordes. Arreglos: el marco del visor es enfocable y se recorre con las flechas (Tab alterna entre él y «Cerrar», con contorno de foco interior); si falta el CSS de Swiper, la galería se queda en su forma nativa con scroll.
+- Revisado por Claude (parte de Codex): OK. Comparación independiente sobre la página cargada: 37/37 (alt y src de las 6 imágenes, lista 1–7, entradilla y 4 preguntas, tarjeta, botón y titular de Leo, sin entradilla ni puntos sobrantes). Menú con «Conoce a Leo» → #leo, sin «Teo» en la página, intro, Descubre y mascota sin cambios en contenido.js, renombrado de imágenes correcto.
 
 ### Decisiones contenido-paneles
 - Estructura acordada en contenido.js: cada panel usa solo los bloques que tenga (`titular`, `entradilla`, `imagen`, `lista`, `preguntas`, `galeria`). Cuidados: `lista` de 7 cadenas sin número; Derma VII: `preguntas` [{ titulo, texto }]; Leo: `galeria` sin imagen principal. Contacto: `url: ""` = caja sin enlace.

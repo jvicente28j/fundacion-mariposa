@@ -672,6 +672,7 @@ a { color: var(--turquesa-oscuro); }
 }
 .visor__cerrar:hover { color: var(--magenta-oscuro); }
 .visor :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+.visor__marco:focus-visible { outline-offset: -3px; }
 /* Móvil: la infografía se ve a toda la altura y se desplaza a los lados (o se pellizca) */
 @media (max-width: 699px) {
   .visor__imagen { max-width: none; max-height: none; height: min(100%, 1086px); }

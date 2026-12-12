@@ -381,9 +381,10 @@
     const cerrar = el("button", { clase: "visor__cerrar", type: "button", "aria-label": "Cerrar imagen ampliada" }, [
       el("span", { "aria-hidden": "true", texto: "×" }),
     ]);
+    const marco = el("div", { clase: "visor__marco", tabindex: "0", role: "group", "aria-label": "Imagen ampliada. Usa las flechas para desplazarte." }, foto);
     const visor = el("dialog", { clase: "visor", "aria-label": "Imagen ampliada" }, [
       cerrar,
-      el("div", { clase: "visor__marco" }, foto),
+      marco,
     ]);
     document.body.append(visor);
     let origen = null;
@@ -397,16 +398,16 @@
         visor.classList.toggle("visor--animado", !movimientoReducido.matches);
         if (typeof visor.showModal === "function") visor.showModal();
         else window.open(foto.src, "_blank", "noopener"); // navegadores muy antiguos
-        $(".visor__marco", visor).scrollTo(0, 0);
+        marco.scrollTo(0, 0);
         cerrar.focus();
       });
     });
     cerrar.addEventListener("click", () => visor.close());
-    // El único control es «Cerrar»: Tab no sale del visor
+    // Tab alterna entre «Cerrar» y la imagen desplazable, sin salir del visor.
     visor.addEventListener("keydown", (evento) => {
       if (evento.key === "Tab") {
         evento.preventDefault();
-        cerrar.focus();
+        (document.activeElement === cerrar ? marco : cerrar).focus({ preventScroll: true });
       }
     });
     // Pulsar fuera de la imagen (en el fondo oscuro) cierra
@@ -424,9 +425,13 @@
     const galerias = $$(".panel__galeria");
     const movil = window.matchMedia("(max-width: 699px)");
     if (!galerias.length) return;
-    if (typeof window.Swiper !== "function") {
+    const estilosCargados = getComputedStyle(galerias[0]).getPropertyValue("--swiper-theme-color").trim();
+    if (typeof window.Swiper !== "function" || !estilosCargados) {
       // Sin Swiper: en móvil, fila con desplazamiento horizontal (ver CSS)
-      galerias.forEach((g) => g.classList.add("panel__galeria--sin-swiper"));
+      galerias.forEach((g) => {
+        g.classList.add("panel__galeria--sin-swiper");
+        $(".swiper-wrapper", g).tabIndex = 0;
+      });
       return;
     }
     const activos = new Map();
