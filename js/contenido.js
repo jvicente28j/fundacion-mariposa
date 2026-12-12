@@ -20,7 +20,7 @@ const CONTENIDO = {
     { texto: "Descubre", ancla: "#descubre" },
     { texto: "Cuidados", ancla: "#cuidados" },
     { texto: "Derma VII", ancla: "#derma-vii" },
-    { texto: "Conoce a Teo", ancla: "#teo" },
+    { texto: "Conoce a Leo", ancla: "#leo" },
     { texto: "Contacto", ancla: "#contacto" },
   ],
 
@@ -100,13 +100,16 @@ const CONTENIDO = {
       boton: "Ver cuidados",
       panel: {
         titular: "Cuidar la piel cada día",
-        entradilla: "Texto de ejemplo: una rutina tranquila y constante ayuda a prevenir heridas y a que curen mejor.",
-        imagen: { src: "assets/img/placeholders/cuidados-principal.svg", alt: "Infografía de los cuidados diarios de la piel" },
-        puntos: [
-          { titulo: "Curas", texto: "Limpiar las heridas con suavidad y usar apósitos que no se peguen." },
-          { titulo: "Vendajes", texto: "Proteger las zonas que más rozan con vendas blandas." },
-          { titulo: "Ropa suave", texto: "Tejidos de algodón, sin costuras ni etiquetas que rocen." },
-          { titulo: "Hidratación", texto: "Crema hidratante y beber agua para mantener la piel elástica." },
+        imagen: { src: "assets/img/cuidados/infografia-cuidados.webp", alt: "Infografía con 7 cuidados diarios de la piel de mariposa, ilustrados por la mascota: curar ampollas, apósitos, baño, crema, ropa suave, alimentación y uñas cortas." },
+        /* Cada texto corresponde a la viñeta con ese número de la imagen (1–7). */
+        lista: [
+          "Puncionar las ampollas para vaciar el líquido. Limpiar y secar las heridas con suavidad.",
+          "Usar apósitos de silicona que no se peguen. Proteger zonas de roce frecuente con vendas suaves.",
+          "Baños con agua tibia para retirar los apósitos sin dolor. Uso de jabones syndet y nunca frotar para secar.",
+          "Aplicar crema hidratante y emoliente para mantener la piel elástica.",
+          "Usar ropa suave y sin costuras. Tejidos de algodón holgados, costuras hacia fuera, sin etiquetas ni cremalleras.",
+          "Alimentación adaptada, nutritiva y de fácil deglución. Y una buena hidratación.",
+          "Mantener las uñas cortadas.",
         ],
       },
     },
@@ -118,54 +121,52 @@ const CONTENIDO = {
       boton: "Conoce Derma VII",
       panel: {
         titular: "Derma VII: devolver el colágeno VII a la piel",
-        entradilla: "Texto de ejemplo: Derma VII es un medicamento ficticio en gel que se aplica sobre las heridas.",
-        imagen: { src: "assets/img/cajas/caja-frontal-ejemplo.svg", alt: "Caja de Derma VII vista de frente" },
-        puntos: [
-          { titulo: "Qué es", texto: "Un gel que aporta colágeno VII, la «grapa» que une las capas de la piel." },
-          { titulo: "Cómo actúa", texto: "Ayuda a que la piel vuelva a estar unida y se formen menos ampollas." },
-          { titulo: "Cómo se aplica", texto: "Una capa fina sobre la herida limpia, cubierta después con un apósito." },
-          { titulo: "Cada cuánto", texto: "Texto de ejemplo: según indique el equipo médico." },
-        ],
-        galeria: [
-          { src: "assets/img/placeholders/derma-como-actua.svg", alt: "Esquema de cómo actúa Derma VII en la piel" },
-          { src: "assets/img/placeholders/derma-aplicacion.svg", alt: "Cómo se aplica Derma VII sobre la piel" },
+        entradilla: "Derma VII es un tratamiento en gel de aplicación local diseñado para ayudar a cerrar las heridas de las personas con piel de mariposa.",
+        imagen: { src: "assets/img/cajas/derma-vii-envases.webp", alt: "Envases de Derma VII: dos frascos cuentagotas de gel cutáneo con sus cajas, decoradas con la mascota." },
+        /* Preguntas de Derma VII: título y respuesta en este orden. */
+        preguntas: [
+          { titulo: "Qué es", texto: "Es un medicamento en gel hidratante que se aplica directamente sobre las heridas. Lleva en su interior instrucciones protegidas en microgotas para que la piel produzca colágeno VII. No altera los genes ni cura la enfermedad de forma definitiva, sino que ofrece un refuerzo temporal para reparar la piel dañada." },
+          { titulo: "Cómo actúa", texto: "Al aplicarlo sobre una herida abierta, las células de la zona reciben esas instrucciones y fabrican colágeno VII durante un tiempo. Esta proteína vuelve a unir las capas de la piel con mayor resistencia, ayudando a que la herida se cierre mejor y reduciendo el dolor al cambiar los apósitos." },
+          { titulo: "Cómo se aplica", texto: "Con la herida limpia y seca, se aplica en gotas directamente sobre la lesión sin frotar (al contacto con el calor de la piel se convierte en un gel). Después, se cubre con un apósito de silicona que no se adhiera y se venda para proteger la zona." },
+          { titulo: "Cada cuánto", texto: "Se aplica una vez a la semana. La dosis se calcula según el tamaño de la lesión (1 gota por cada centímetro cuadrado de herida) y se repite semanalmente mientras sea necesario, ya que su efecto es temporal a medida que la piel se renueva." },
         ],
       },
     },
     {
-      id: "teo",
+      id: "leo",
       color: "naranja",
-      titulo: "Conoce a Teo",
-      texto: "Teo tiene 8 años y piel de mariposa. Esta es su historia.",
-      boton: "Conocer a Teo",
+      titulo: "Conoce a Leo",
+      texto: "Leo tiene 12 años y piel de mariposa. Esta es su historia.",
+      boton: "Conocer a Leo",
       panel: {
-        titular: "La historia de Teo",
-        entradilla: "Texto de ejemplo: Teo es un niño curioso al que le encantan los dinosaurios y dibujar.",
-        imagen: { src: "assets/img/placeholders/teo-principal.svg", alt: "Teo con su familia" },
-        puntos: [
-          { titulo: "Su día a día", texto: "Por la mañana, cura y vendajes con su madre antes de ir al cole." },
-          { titulo: "En el cole", texto: "Sus compañeros saben que hay que jugar con cuidado." },
-          { titulo: "Lo que más le gusta", texto: "Dibujar mariposas de todos los colores." },
+        titular: "La historia de Leo",
+        /* Cuatro imágenes en orden (~440 × 390); se muestran sin ampliarlas. */
+        galeria: [
+          { src: "assets/img/leo/leo-1-historia.webp", alt: "Portada: «¿Conocías la historia de Leo?», con Leo en su silla junto a una mujer que le sonríe." },
+          { src: "assets/img/leo/leo-2-este-es.webp", alt: "«Este es Leo»: tiene 12 años, es de Sevilla y nació con piel de mariposa; con 12 años contó en el Parlamento Europeo cómo es vivir con la enfermedad y hoy Andalucía paga un tratamiento para él y 45 personas más." },
+          { src: "assets/img/leo/leo-3-camiseta.webp", alt: "Leo enseña su camiseta del Sevilla FC con el 16; él y su amigo Adrián fueron los primeros en probar una terapia génica; quiere ser periodista para dar la noticia de que existe la cura." },
+          { src: "assets/img/leo/leo-4-encantado.webp", alt: "Leo saluda sonriente con el texto «¡Encantado de conocerte!»." },
         ],
       },
     },
   ],
 
-  /* Panel que se ve al principio: "bienvenida" o el id de una tarjeta (p. ej. "derma-vii") */
+  /* Panel inicial: "derma-vii", "cuidados", "leo" o "bienvenida". */
   panelInicial: "derma-vii",
   /* Texto del panel de bienvenida (solo se usa si panelInicial es "bienvenida") */
   bienvenida: {
     titular: "¡Hola! Elige una tarjeta",
-    texto: "Pulsa en Cuidados, Derma VII o Conoce a Teo para ver más.",
+    texto: "Pulsa en Cuidados, Derma VII o Conoce a Leo para ver más.",
   },
 
   contacto: {
     titulo: "Hablemos",
     texto: "Síguenos o escríbenos. Nos encantará saber de ti.",
+    /* Una url vacía (LinkedIn) muestra la caja sin enlace. */
     redes: [
-      { tipo: "instagram", texto: "Instagram", detalle: "@fundacionsietehilos", url: "#" },
-      { tipo: "linkedin", texto: "LinkedIn", detalle: "Fundación Siete Hilos", url: "#" },
-      { tipo: "correo", texto: "Correo", detalle: "hola@fundacionsietehilos.example", url: "mailto:hola@fundacionsietehilos.example" },
+      { tipo: "instagram", texto: "Instagram", detalle: "@fundacionsietehilos", url: "https://www.instagram.com/fundacionsietehilos/" },
+      { tipo: "linkedin", texto: "LinkedIn", detalle: "Próximamente", url: "" },
+      { tipo: "correo", texto: "Correo", detalle: "info.fundacionsietehilos@gmail.com", url: "mailto:info.fundacionsietehilos@gmail.com" },
     ],
     aviso:
       "Proyecto universitario ficticio. Derma VII no es un medicamento real y esta web no ofrece consejo médico.",

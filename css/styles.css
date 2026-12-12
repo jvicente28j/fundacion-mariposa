@@ -444,22 +444,59 @@ a { color: var(--turquesa-oscuro); }
 }
 .panel__texto h3 { color: var(--c-oscuro); }
 .panel__entradilla { font-size: 1.1rem; }
-.panel__puntos {
+/* Infografía ampliable: toda la imagen es un botón que abre el visor */
+.panel__ampliar {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radio-pequeno);
+  background: none;
+  cursor: zoom-in;
+}
+.panel__ampliar img { display: block; }
+.panel__lupa {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 10px;
+  border-radius: 999px;
+  background: var(--c-oscuro);
+  color: var(--blanco);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: var(--sombra-suave);
+  transition: transform 0.2s ease;
+}
+.panel__lupa::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.panel__ampliar:hover .panel__lupa { transform: scale(1.06); }
+
+/* Lista numerada de Cuidados: el número coincide con la viñeta de la infografía */
+.panel__lista {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 12px;
+  gap: 10px;
 }
-.panel__puntos li {
+.panel__lista li {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  padding: 14px 16px;
+  padding: 12px 16px;
   border-radius: var(--radio-pequeno);
   background: var(--blanco);
 }
-.panel__puntos p { margin: 0; font-size: 1rem; }
+.panel__lista p { margin: 0; padding-top: 5px; font-size: 1rem; }
 .panel__num {
   flex: 0 0 36px;
   display: grid;
@@ -470,13 +507,56 @@ a { color: var(--turquesa-oscuro); }
   background: var(--c-oscuro);
   color: var(--blanco);
   font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
   font-weight: 800;
 }
-.panel__galeria {
+
+/* Preguntas de Derma VII: tarjetas (2 × 2 en pantallas anchas) */
+.panel__preguntas {
   display: grid;
   gap: 16px;
 }
-.panel__galeria img { border-radius: var(--radio-pequeno); width: 100%; }
+.pregunta {
+  padding: 20px 22px;
+  border-radius: var(--radio-pequeno);
+  background: var(--blanco);
+  box-shadow: var(--sombra-suave);
+}
+.pregunta h4 { margin: 0 0 8px; color: var(--magenta-oscuro); font-size: 1.3rem; }
+.pregunta p { margin: 0; }
+
+/* Galería de Leo: carrusel en móvil y cuadrícula 2 × 2 desde 700 px.
+   Las imágenes miden ~440 × 390 y nunca se amplían por encima de ese tamaño. */
+.panel__galeria.swiper {
+  max-width: 440px;
+  margin-inline: auto;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+/* height:auto deja sitio a los puntos debajo de las imágenes */
+.panel__galeria .swiper-wrapper { height: auto; }
+.panel__galeria .swiper-slide { margin: 0; background: none; }
+/* width:auto + max-width: nunca más grandes que su tamaño real */
+.panel__galeria img { width: auto; max-width: 100%; height: auto; border-radius: var(--radio-pequeno); }
+.panel__galeria > .panel__galeria-puntos.swiper-pagination {
+  position: static;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+.panel__galeria .swiper-pagination-bullet {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  margin: 0 8px !important;
+  background: var(--noche);
+  opacity: 0.35;
+}
+/* Zona de toque de 44 px alrededor de cada punto */
+.panel__galeria .swiper-pagination-bullet::after { content: ""; position: absolute; inset: -16px; }
+.panel__galeria .swiper-pagination-bullet-active { background: var(--naranja-oscuro); opacity: 1; }
 
 /* ---------- 4 · Pie ---------- */
 .pie {
@@ -530,12 +610,97 @@ a { color: var(--turquesa-oscuro); }
 .pie__firma { margin: 24px 0 0; opacity: 0.8; font-size: 0.95rem; }
 .pie :focus-visible { outline-color: var(--amarillo); }
 
+/* LinkedIn todavía no existe: caja sin enlace ni efecto al pasar */
+.red--pronto,
+.red--pronto:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  transform: none;
+  cursor: default;
+}
+
+/* ---------- Visor de imagen ampliada ---------- */
+.visor {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.visor::backdrop { background: rgba(30, 32, 56, 0.9); }
+.visor__marco {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 72px 16px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+/* margin:auto centra la imagen sin cortarla cuando es más grande que la pantalla */
+.visor__imagen {
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: var(--radio-pequeno);
+  background: var(--blanco);
+}
+.visor__cerrar {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--noche);
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+}
+.visor__cerrar:hover { color: var(--magenta-oscuro); }
+.visor :focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
+/* Móvil: la infografía se ve a toda la altura y se desplaza a los lados (o se pellizca) */
+@media (max-width: 699px) {
+  .visor__imagen { max-width: none; max-height: none; height: min(100%, 1086px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .visor--animado[open] .visor__imagen { animation: visor-entrar 250ms ease-out; }
+  .visor--animado[open]::backdrop { animation: visor-fondo 250ms ease-out; }
+}
+@keyframes visor-entrar { from { opacity: 0; transform: scale(0.96); } }
+@keyframes visor-fondo { from { opacity: 0; } }
+
 /* ---------- Tablet ---------- */
 @media (min-width: 700px) {
   .contenedor { padding: 0 32px; }
   .seccion { padding: 88px 0; }
   .panel { padding: 32px; }
-  .panel__galeria { grid-template-columns: 1fr 1fr; }
+  .panel__preguntas { grid-template-columns: 1fr 1fr; }
+  /* Galería de Leo: cuadrícula 2 × 2 en orden de lectura (sin carrusel) */
+  .panel__galeria.swiper { max-width: none; overflow: visible; }
+  .panel__galeria.swiper .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 440px));
+    justify-content: center;
+    gap: 20px;
+    overflow: visible;
+    transform: none;
+  }
+  .panel__galeria .swiper-slide { width: auto; }
+  .panel__galeria > .panel__galeria-puntos.swiper-pagination { display: none; }
   .cabecera__mascota { width: 64px; height: 60px; }
 }
 
@@ -555,6 +720,9 @@ a { color: var(--turquesa-oscuro); }
   .tarjetas__lista { grid-template-columns: repeat(3, 1fr); }
   .pie__redes { grid-template-columns: repeat(3, 1fr); }
   .panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; padding: 40px; gap: 40px; }
+  .panel--sin-imagen { grid-template-columns: minmax(0, 1fr); }
+  .panel:has(.panel__lista) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .panel__preguntas,
   .panel__galeria { grid-column: 1 / -1; }
   .intro__mascota { width: 380px; }
 }

@@ -93,24 +93,66 @@
     });
   }
 
+  // Cada panel usa solo los bloques que tenga en contenido.js:
+  // imagen, entradilla, lista (numerada), preguntas (tarjetas) y galeria (fotos de Leo)
   function crearPanel(t) {
     const p = t.panel;
-    const puntos = el(
-      "ol",
-      { clase: "panel__puntos" },
-      p.puntos.map((pt, i) =>
-        el("li", {}, [el("span", { clase: "panel__num", "aria-hidden": "true", texto: String(i + 1) }), el("div", {}, [el("h4", { texto: pt.titulo }), el("p", { texto: pt.texto })])])
-      )
-    );
+    let figura = null;
+    if (p.imagen) {
+      const img = imagen(p.imagen);
+      // La infografía (panel con lista numerada) se puede ampliar en el visor
+      figura = p.lista
+        ? el("figure", { clase: "panel__imagen" }, [
+            el("button", { clase: "panel__ampliar", type: "button", "aria-haspopup": "dialog", "aria-label": `Ampliar imagen: ${p.imagen.alt}` }, [
+              img,
+              el("span", { clase: "panel__lupa", "aria-hidden": "true", texto: "Ampliar" }),
+            ]),
+          ])
+        : el("figure", { clase: "panel__imagen" }, img);
+    }
+    const lista = p.lista
+      ? el(
+          "ol",
+          { clase: "panel__lista", role: "list" },
+          p.lista.map((texto, i) => el("li", {}, [el("span", { clase: "panel__num", texto: String(i + 1) }), el("p", { texto })]))
+        )
+      : null;
+    const preguntas = p.preguntas
+      ? el(
+          "div",
+          { clase: "panel__preguntas" },
+          p.preguntas.map((q) => el("article", { clase: "pregunta" }, [el("h4", { texto: q.titulo }), el("p", { texto: q.texto })]))
+        )
+      : null;
+    // Galería: cuadrícula 2 × 2 en pantallas anchas y carrusel Swiper en móvil (iniciarGalerias)
     const galeria = p.galeria
-      ? el("div", { clase: "panel__galeria" }, p.galeria.map((g) => el("figure", {}, imagen(g, { width: 800, height: 600 }))))
+      ? el("div", { clase: "panel__galeria swiper", role: "group", "aria-label": `Imágenes de ${p.titular}` }, [
+          el(
+            "div",
+            { clase: "swiper-wrapper" },
+            // Son pequeñas: se cargan ya, para que el carrusel no muestre huecos al deslizar
+            p.galeria.map((g) => el("figure", { clase: "swiper-slide" }, imagen(g, { loading: "eager" })))
+          ),
+          el("div", { clase: "swiper-pagination panel__galeria-puntos" }),
+        ])
       : null;
     return el(
       "div",
-      { clase: `panel panel--${t.color}`, id: `panel-${t.id}`, role: "tabpanel", "aria-labelledby": `tab-${t.id}`, tabindex: "0" },
+      {
+        clase: `panel panel--${t.color}${figura ? "" : " panel--sin-imagen"}`,
+        id: `panel-${t.id}`,
+        role: "tabpanel",
+        "aria-labelledby": `tab-${t.id}`,
+        tabindex: "0",
+      },
       [
-        el("figure", { clase: "panel__imagen" }, imagen(p.imagen, { width: 800, height: 600 })),
-        el("div", { clase: "panel__texto" }, [el("h3", { texto: p.titular }), el("p", { clase: "panel__entradilla", texto: p.entradilla }), puntos]),
+        figura,
+        el("div", { clase: "panel__texto" }, [
+          el("h3", { texto: p.titular }),
+          p.entradilla ? el("p", { clase: "panel__entradilla", texto: p.entradilla }) : null,
+          lista,
+        ]),
+        preguntas,
         galeria,
       ]
     );
@@ -152,14 +194,16 @@
   function rellenarContacto() {
     const ul = $("#redes");
     C.contacto.redes.forEach((r) => {
-      const a = el("a", { clase: `red red--${r.tipo}`, href: r.url }, [
+      // Sin url (p. ej. LinkedIn, «Próximamente»): caja de texto, sin enlace ni clic
+      const a = el(r.url ? "a" : "div", { clase: `red red--${r.tipo}${r.url ? "" : " red--pronto"}`, href: r.url || null }, [
         el("span", { clase: "red__icono" }),
         el("span", { clase: "red__texto" }, [el("strong", { texto: r.texto }), el("span", { texto: r.detalle })]),
       ]);
       a.firstChild.innerHTML = ICONOS[r.tipo] || "";
-      if (/^https?:/.test(r.url)) {
+      if (/^https?:/.test(r.url || "")) {
         a.target = "_blank";
         a.rel = "noopener";
+        a.append(el("span", { clase: "solo-lector", texto: " (se abre en una pestaña nueva)" }));
       }
       ul.append(el("li", {}, a));
     });
@@ -327,6 +371,103 @@
     });
   }
 
+  /* ---------- Visor de imagen ampliada (infografía de Cuidados) ---------- */
+  // <dialog> modal: atrapa el foco, se cierra con Esc, con el botón o pulsando fuera,
+  // y el foco vuelve a la imagen que lo abrió.
+  function iniciarVisor() {
+    const botones = $$(".panel__ampliar");
+    if (!botones.length) return;
+    const foto = el("img", { clase: "visor__imagen", alt: "" });
+    const cerrar = el("button", { clase: "visor__cerrar", type: "button", "aria-label": "Cerrar imagen ampliada" }, [
+      el("span", { "aria-hidden": "true", texto: "×" }),
+    ]);
+    const visor = el("dialog", { clase: "visor", "aria-label": "Imagen ampliada" }, [
+      cerrar,
+      el("div", { clase: "visor__marco" }, foto),
+    ]);
+    document.body.append(visor);
+    let origen = null;
+
+    botones.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const img = $("img", boton);
+        origen = boton;
+        foto.src = img.currentSrc || img.src;
+        foto.alt = img.alt;
+        visor.classList.toggle("visor--animado", !movimientoReducido.matches);
+        if (typeof visor.showModal === "function") visor.showModal();
+        else window.open(foto.src, "_blank", "noopener"); // navegadores muy antiguos
+        $(".visor__marco", visor).scrollTo(0, 0);
+        cerrar.focus();
+      });
+    });
+    cerrar.addEventListener("click", () => visor.close());
+    // El único control es «Cerrar»: Tab no sale del visor
+    visor.addEventListener("keydown", (evento) => {
+      if (evento.key === "Tab") {
+        evento.preventDefault();
+        cerrar.focus();
+      }
+    });
+    // Pulsar fuera de la imagen (en el fondo oscuro) cierra
+    visor.addEventListener("click", (evento) => {
+      if (!evento.target.closest(".visor__imagen, .visor__cerrar")) visor.close();
+    });
+    visor.addEventListener("close", () => {
+      if (origen) origen.focus();
+      origen = null;
+    });
+  }
+
+  /* ---------- Galería de Leo: 2 × 2 en pantallas anchas, carrusel en móvil ---------- */
+  function iniciarGalerias() {
+    const galerias = $$(".panel__galeria");
+    const movil = window.matchMedia("(max-width: 699px)");
+    if (!galerias.length) return;
+    if (typeof window.Swiper !== "function") {
+      // Sin Swiper: en móvil, fila con desplazamiento horizontal (ver CSS)
+      galerias.forEach((g) => g.classList.add("panel__galeria--sin-swiper"));
+      return;
+    }
+    const activos = new Map();
+    function ajustar() {
+      galerias.forEach((g) => {
+        const s = activos.get(g);
+        if (movil.matches && !s) {
+          activos.set(
+            g,
+            new window.Swiper(g, {
+              slidesPerView: 1,
+              spaceBetween: 16,
+              speed: movimientoReducido.matches ? 0 : 400,
+              // El panel puede estar oculto al iniciarse: se recalcula al mostrarse
+              observer: true,
+              observeParents: true,
+              pagination: { el: $(".panel__galeria-puntos", g), clickable: true },
+              a11y: {
+                enabled: true,
+                containerRoleDescriptionMessage: "carrusel",
+                itemRoleDescriptionMessage: "imagen",
+                slideLabelMessage: "Imagen {{index}} de {{slidesLength}}",
+                paginationBulletMessage: "Ir a la imagen {{index}}",
+                firstSlideMessage: "Primera imagen",
+                lastSlideMessage: "Última imagen",
+              },
+            })
+          );
+        } else if (!movil.matches && s) {
+          s.destroy(true, true);
+          activos.delete(g);
+        }
+      });
+    }
+    movil.addEventListener("change", ajustar);
+    movimientoReducido.addEventListener("change", () => {
+      activos.forEach((s) => { s.params.speed = movimientoReducido.matches ? 0 : 400; });
+    });
+    ajustar();
+  }
+
   /* ---------- Pestañas con activación automática (WAI-ARIA) ---------- */
   function iniciarPestanas() {
     const lista = $("#tarjetas");
@@ -456,6 +597,8 @@
   rellenarContacto();
   iniciarMenu();
   iniciarSlider();
+  iniciarVisor();
+  iniciarGalerias();
   const activarPanel = iniciarPestanas();
   iniciarAnclas(activarPanel);
 })();

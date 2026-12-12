@@ -29,7 +29,7 @@ Defínela como variables CSS en `:root` y no uses colores sueltos fuera de ellas
 | Variable | Hex | Uso orientativo |
 |---|---|---|
 | `--magenta` | `#EB4F8D` | Acento principal, botones y tarjeta Derma VII |
-| `--naranja` | `#F29C51` | Acento cálido y tarjeta Teo |
+| `--naranja` | `#F29C51` | Acento cálido y tarjeta Leo |
 | `--amarillo` | `#F7D35A` | Detalles y resaltados |
 | `--turquesa` | `#41BDC6` | Tarjeta Cuidados y enlaces |
 | `--celeste` | `#82EAF9` | Fondos suaves y detalles |
@@ -55,7 +55,8 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 │   └── img/
 │       ├── mascota/   pose-baile.png, pose-vuelo.png, pose-frente.png, pose-saludo.png (YA EXISTEN)
 │       ├── cajas/     caja-frontal-ejemplo.svg y caja-3d-ejemplo.svg (YA EXISTEN, provisionales; el usuario pondrá las reales)
-│       ├── teo/       imágenes de Teo (las añade el usuario)
+│       ├── cuidados/  infografía de cuidados (la añade el usuario)
+│       ├── leo/       imágenes de Leo (las añade el usuario)
 │       └── placeholders/  SVG de ejemplo generados por el agente
 ├── PLAN.md
 ├── PROGRESS.md
@@ -69,7 +70,7 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 ## 5. Secciones de la página (one-page)
 
 ### 0 · Cabecera (fija)
-- Izquierda: menú hamburguesa que abre un panel con anclas (Descubre · Cuidados · Derma VII · Conoce a Teo · Contacto).
+- Izquierda: menú hamburguesa que abre un panel con anclas (Descubre · Cuidados · Derma VII · Conoce a Leo · Contacto).
 - Centro/izquierda: nombre **Fundación Siete Hilos**.
 - Derecha: hueco donde queda la mascota pequeña (`pose-frente.png`) al final de la animación.
 - Fondo blanco o `--noche`, con buena legibilidad.
@@ -89,24 +90,24 @@ Estilo: esquinas redondeadas, mucho espacio en blanco y formas suaves (se pueden
 - Imagen y texto en una rejilla de 2 columnas en escritorio: los tres bloques de texto apilados en la misma celda (la columna mide lo que el más largo) y la imagen **sticky** bajo la cabecera. En móvil, imagen arriba y texto debajo, con la altura animada al cambiar.
 - Las imágenes `.webp` se muestran enteras, conservando su proporción. La tercera (`slide-3-equipo.webp`) es provisional y se sustituirá con el mismo nombre de archivo.
 
-### 2 · Tres tarjetas (ids `cuidados`, `derma-vii`, `teo`)
+### 2 · Tres tarjetas (ids `cuidados`, `derma-vii`, `leo`)
 - Tres tarjetas en fila en escritorio y apiladas en móvil. Cada una lleva título, texto breve y botón.
   - **Cuidados** (turquesa), botón "Ver cuidados".
   - **Derma VII** (magenta), botón "Conoce Derma VII".
-  - **Conoce a Teo** (naranja), botón "Conocer a Teo". Teo es **un niño con la enfermedad**, no la mascota.
+  - **Conoce a Leo** (naranja), botón "Conocer a Leo". Leo es **un niño de 12 años con la enfermedad**, no la mascota.
 - Funcionan como **pestañas accesibles** (`role="tablist"`/`tab`/`tabpanel`, `aria-selected`, flechas de teclado). La tarjeta activa se resalta con su color.
 
 ### 3 · Panel dinámico (debajo de las tarjetas)
 - Muestra el contenido de la tarjeta pulsada con una transición suave (fundido y deslizamiento).
 - Al inicio aparece abierto el panel de Derma VII (o un estado de bienvenida con la mascota `pose-saludo.png`).
-- Contenido de ejemplo muy visual: imagen grande + titular + 3-4 puntos cortos o una mini infografía.
-  - Cuidados: infografía de cuidados diarios (curas, vendajes, ropa suave, hidratación).
-  - Derma VII: cajas del medicamento, cómo actúa (devuelve el colágeno VII a la piel) y cómo se aplica.
-  - Teo: historia de Teo (texto e imágenes reales más adelante).
+- Contenido real (textos en `docs/textos-paneles.md`):
+  - Cuidados: infografía de 7 viñetas y, debajo (al lado en escritorio), una lista numerada del 1 al 7 cuyo número coincide con la viñeta. Al pulsar la infografía se abre ampliada en un visor accesible (`<dialog>`: Esc, botón de cerrar y clic fuera; el foco vuelve a la imagen; sin animación con movimiento reducido).
+  - Derma VII: imagen de los envases, entradilla y 4 preguntas (Qué es, Cómo actúa, Cómo se aplica, Cada cuánto) en tarjetas, 2 × 2 desde tablet y apiladas en móvil, con el título en magenta.
+  - Leo: titular y 4 imágenes en orden (leo-1 a leo-4, ~440 × 390, nunca ampliadas): cuadrícula 2 × 2 desde tablet y carrusel Swiper en móvil (puntos y deslizamiento, sin autoplay).
 - En móvil, al pulsar un botón la página baja suavemente hasta el panel.
 
 ### 4 · Pie de página (id `contacto`)
-- Tres cajas: **Instagram**, **LinkedIn** y **correo** (de momento enlaces de ejemplo `#` y un `mailto:` ficticio, definidos en `contenido.js`).
+- Tres cajas: **Instagram** (enlace a la cuenta, en pestaña nueva), **LinkedIn** («Próximamente», sin enlace) y **correo** (`mailto:` con la dirección visible), definidas en `contenido.js`.
 - Aviso visible: *"Proyecto universitario ficticio. Derma VII no es un medicamento real y esta web no ofrece consejo médico."*
 - Nombre de la fundación y año.
 

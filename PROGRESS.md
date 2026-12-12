@@ -2,10 +2,31 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
-## Contenido real de «Descubre» y nombre nuevo (rama contenido-descubre)
-> **Todo este trabajo va en la rama `contenido-descubre` (upstream `origin/contenido-descubre`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
+## Contenido real de los paneles, Leo y contacto (rama contenido-paneles)
+> **Todo este trabajo va en la rama `contenido-paneles` (upstream `origin/contenido-paneles`). NUNCA se hace push ni merge a `main` hasta que el usuario lo apruebe.**
 
-- Siguiente paso exacto: el usuario revisa la rama contenido-descubre en local o en el móvil y decide si se fusiona con main. NO hacer merge sin su aprobación.
+- Siguiente paso exacto: revisión cruzada final (Codex revisa lo de Claude y Claude lo de Codex) y, después, el usuario revisa la rama en local o en el móvil. NO hacer merge sin su aprobación.
+- Antes, «Descubre» (aprobado por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin contenido-descubre:main`, 98ee8c1 → ec4d037). GitHub Pages publicó ec4d037. La rama `contenido-descubre` se conserva.
+
+- [x] Textos, imágenes y alt de docs/textos-paneles.md volcados EXACTOS a contenido.js (Codex: comparación carácter a carácter 123/123 OK)
+- [x] Teo → Leo (12 años) en toda la web: tarjeta, botón, menú, bienvenida, id y ancla `#leo`, aria-label de la sección, README y PLAN. `git mv` de assets/img/teo → assets/img/leo y teo-N → leo-N (Codex). grep sin «Teo» salvo en PROGRESS.md, docs/textos-paneles.md (historial) y el placeholder sin uso teo-principal.svg
+- [x] A) Cuidados: infografía de 7 viñetas + lista numerada 1–7 (número en círculo turquesa oscuro); al lado en escritorio y debajo en móvil. Visor `<dialog>` al pulsar la infografía: Esc, botón «Cerrar» visible, clic fuera, foco atrapado y de vuelta a la imagen; en móvil se ve a toda la altura con desplazamiento lateral; sin animación con movimiento reducido
+- [x] B) Derma VII: imagen de los envases, entradilla nueva y 4 preguntas en tarjetas (2 × 2 desde 700 px, apiladas en móvil) con el título en magenta oscuro; sin galería antigua
+- [x] C) Leo: titular «La historia de Leo» y 4 imágenes en orden; cuadrícula 2 × 2 desde 700 px y carrusel Swiper en móvil (puntos y deslizamiento, sin autoplay); nunca más grandes que su tamaño real
+- [x] D) Pie: Instagram enlazado (pestaña nueva, rel="noopener", aviso para lectores de pantalla), LinkedIn «Próximamente» sin enlace y correo mailto:info.fundacionsietehilos@gmail.com
+- [x] E) Placeholders sin uso (no se borran todavía): placeholders/cuidados-principal.svg, derma-como-actua.svg, derma-aplicacion.svg, teo-principal.svg, cajas/caja-frontal-ejemplo.svg y cajas/caja-3d-ejemplo.svg
+- [x] Comprobado por Claude a 390, 768 y 1366 px (normal y movimiento reducido): ancla #leo desde el menú, pestañas con flechas, visor (Enter, Esc, botón, clic fuera, clic en la imagen no cierra, foco), carrusel con deslizamiento y puntos, axe sin fallos en los tres paneles, consola limpia, sin desbordes; sin CDN de Swiper la galería queda en fila con scroll horizontal en móvil y 2 × 2 en escritorio
+- [ ] Revisión cruzada (Codex revisa lo de Claude y Claude lo de Codex)
+
+### Decisiones contenido-paneles
+- Estructura acordada en contenido.js: cada panel usa solo los bloques que tenga (`titular`, `entradilla`, `imagen`, `lista`, `preguntas`, `galeria`). Cuidados: `lista` de 7 cadenas sin número; Derma VII: `preguntas` [{ titulo, texto }]; Leo: `galeria` sin imagen principal. Contacto: `url: ""` = caja sin enlace.
+- Solo se amplía la imagen del panel que tiene lista numerada (la infografía). El visor es un `<dialog>` nativo creado por main.js.
+- La galería de Leo es carrusel por debajo de 700 px (no solo por debajo de 960): de 700 a 959 px caben ya dos imágenes por fila sin ampliarlas. Se usa el módulo a11y de Swiper con textos en español («Imagen 2 de 4», «Ir a la imagen 3»).
+- Las 4 imágenes de Leo se cargan sin lazy (pesan ~150 KB en total) para que el carrusel no muestre huecos al deslizar.
+
+## Contenido real de «Descubre» y nombre nuevo (rama contenido-descubre)
+> **Aprobado por el usuario y llevado a `main` (ec4d037).** La rama `contenido-descubre` se conserva. Textos v2 de los slides 1 y 2 incluidos.
+
 - Antes, la animación v2 (aprobada por el usuario) se llevó a `main` con un fast-forward sin force push (`git push origin animacion-v2:main`, f40a268 → 98ee8c1). GitHub Pages publicó 98ee8c1 y se comprobó sin errores a 390 y 1366 px (rizo de una sola vuelta, Fase 2 intacta). La rama `animacion-v2` se conserva.
 
 - [x] A) Nombre «Fundación Siete Hilos» en toda la web (Codex: contenido.js, README.md, PLAN.md y las cajas SVG; Claude: index.html y comentario de styles.css). Instagram y correo de ejemplo: fundacionsietehilos. Comprobado con grep: no queda «Fundación Mariposa» ni «fundacionmariposa» fuera de PROGRESS.md y docs/. El repo y su URL siguen llamándose fundacion-mariposa.

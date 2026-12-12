@@ -29,7 +29,8 @@ Si el texto lleva comillas dentro, usa las españolas « » o las simples ' '.
 ### Cambiar una imagen
 
 1. Copia la imagen nueva en su carpeta de `assets/img/`:
-   - fotos de Teo → `assets/img/teo/`
+   - infografía de cuidados → `assets/img/cuidados/`
+   - imágenes de Leo → `assets/img/leo/`
    - cajas del medicamento → `assets/img/cajas/`
    - diapositivas de Descubre → `assets/img/slides/`
    - otras imágenes → `assets/img/` (o crea una subcarpeta)
@@ -38,13 +39,13 @@ Si el texto lleva comillas dentro, usa las españolas « » o las simples ' '.
 
 ```js
 // Antes (imagen provisional):
-imagen: { src: "assets/img/placeholders/teo-principal.svg", alt: "Teo con su familia" },
+imagen: { src: "assets/img/placeholders/cuidados-principal.svg", alt: "Infografía de los cuidados diarios de la piel" },
 // Después (imagen real):
-imagen: { src: "assets/img/teo/teo-familia.jpg", alt: "Teo jugando con su madre en el parque" },
+imagen: { src: "assets/img/cuidados/infografia-cuidados.webp", alt: "Infografía con 7 cuidados diarios de la piel de mariposa" },
 ```
 
 Consejos:
-- Usa nombres de archivo **sin espacios, tildes ni mayúsculas** (`teo-familia.jpg`, no `Teo Familia.JPG`). GitHub Pages distingue mayúsculas de minúsculas.
+- Usa nombres de archivo **sin espacios, tildes ni mayúsculas** (`leo-familia.jpg`, no `Leo Familia.JPG`). GitHub Pages distingue mayúsculas de minúsculas.
 - Las fotos se ven bien a unos **1200 px de ancho** y conviene que no pasen de **300 KB** (puedes reducirlas con https://squoosh.app).
 - Las imágenes del slider se muestran **enteras, con su proporción, sin recorte 4:3**. Las actuales son archivos `.webp` de **1080 × ~985 px**. La tercera es provisional: se puede sustituir conservando `assets/img/slides/slide-3-equipo.webp`.
 - Las imágenes de los paneles también se muestran enteras.
@@ -58,14 +59,14 @@ Consejos:
 | `mascota` | Las poses, capas y sombra de la mascota |
 | `intro` | Titular y frase de la pantalla inicial |
 | `descubre` | Diapositivas de contenido en `slides`: cada una tiene `titulo`, `parrafos` e `imagen` (`src` y `alt`) |
-| `tarjetas` | Las tres tarjetas (Cuidados, Derma VII, Teo) y el contenido de su panel: `titular`, `entradilla`, `imagen`, `puntos` y `galeria` (opcional) |
-| `panelInicial` | Panel abierto al cargar: `"derma-vii"`, `"cuidados"`, `"teo"` o `"bienvenida"` (mascota saludando) |
+| `tarjetas` | Las tres tarjetas (Cuidados, Derma VII, Conoce a Leo) y el contenido de su panel. Cada panel usa solo los bloques que tenga: `titular`, `entradilla`, `imagen`, `lista` (Cuidados: textos numerados del 1 al 7, como las viñetas de la infografía), `preguntas` (Derma VII: `titulo` y `texto`) y `galeria` (Leo: imágenes en orden) |
+| `panelInicial` | Panel abierto al cargar: `"derma-vii"`, `"cuidados"`, `"leo"` o `"bienvenida"` (mascota saludando) |
 | `bienvenida` | Titular y texto del panel de bienvenida |
-| `contacto` | Instagram, LinkedIn, correo y aviso legal del pie |
+| `contacto` | Instagram, LinkedIn, correo y aviso legal del pie. Una red con `url: ""` se muestra como caja sin enlace (p. ej. LinkedIn, «Próximamente») |
 
 Puedes añadir o quitar párrafos copiando o borrando una cadena completa con su coma (`"Texto del párrafo",`). Para diapositivas o puntos, copia o borra el objeto completo (de `{` a `},`).
 
-Si la URL termina en `#cuidados`, `#derma-vii` o `#teo`, ese tema tiene prioridad sobre `panelInicial`.
+Si la URL termina en `#cuidados`, `#derma-vii` o `#leo`, ese tema tiene prioridad sobre `panelInicial`.
 
 ### Publicar los cambios
 
@@ -73,7 +74,7 @@ Sube los cambios a la rama `main` de GitHub para publicarlos en GitHub Pages:
 
 ```bash
 git add .
-git commit -m "textos reales de Teo"
+git commit -m "textos reales de Leo"
 git push
 ```
 
@@ -112,5 +113,5 @@ css/styles.css           estilos; la paleta de colores está en :root, al princi
 js/contenido.js          ← TEXTOS E IMÁGENES
 js/main.js               menú, slider, tarjetas y panel
 js/animacion-mascota.js  vuelo de la mascota y aparición del contenido
-assets/img/              imágenes (mascota, cajas, slides, teo, placeholders)
+assets/img/              imágenes (mascota, cajas, cuidados, slides, leo, placeholders)
 ```
