@@ -4,9 +4,12 @@ Web de un **proyecto universitario ficticio** (asignatura Nuevos Fármacos y Bio
 
 > Derma VII no es un medicamento real y esta web no ofrece consejo médico.
 
-**Web publicada:** https://jvicente28j.github.io/fundacion-mariposa/
+**Web publicada:** https://fundacion-siete-hilos.github.io/
 
-La fundación se llama **Fundación Siete Hilos**. El repositorio conserva el nombre `fundacion-mariposa` y la URL de GitHub Pages no cambia.
+La fundación se llama **Fundación Siete Hilos**. Hay dos repositorios:
+
+- **Taller** (este repositorio, `fundacion-mariposa`): aquí se trabaja, con todo el historial, el plan, el progreso y los documentos de textos. No publica nada en GitHub Pages.
+- **Escaparate** ([`fundacion-siete-hilos/fundacion-siete-hilos.github.io`](https://github.com/fundacion-siete-hilos/fundacion-siete-hilos.github.io)): una copia limpia de la web (solo `index.html`, `css/`, `js/` y las imágenes que se usan), con un único commit firmado como «Fundación Siete Hilos» y sin historial. Es lo que publica GitHub Pages. No se edita a mano: lo rellena `publicar.ps1`.
 
 ---
 
@@ -70,21 +73,23 @@ Si la URL termina en `#cuidados`, `#derma-vii` o `#leo`, ese tema tiene priorida
 
 ### Publicar los cambios
 
-Sube los cambios a la rama `main` de GitHub para publicarlos en GitHub Pages:
+1. Sube los cambios a la rama `main` del taller:
 
-```bash
-git add .
-git commit -m "textos reales de Leo"
-git push
-```
+   ```bash
+   git add .
+   git commit -m "textos nuevos"
+   git push
+   ```
 
-También puedes editar `js/contenido.js` directamente en la web de GitHub (icono del lápiz) y pulsar **Commit changes**.
+2. Después, desde la carpeta del taller, en PowerShell:
 
-La publicación suele tardar unos minutos. En este repositorio algún push no ha disparado la publicación automática; si no arranca, solicítala con GitHub CLI (`gh`, con sesión iniciada):
+   ```powershell
+   .publicar.ps1
+   ```
 
-```bash
-gh api -X POST repos/jvicente28j/fundacion-mariposa/pages/builds
-```
+   El script copia `main` en una carpeta temporal, deja solo la web y las imágenes que se usan, comprueba que no hay rastros internos (si los hay, se para sin publicar), crea un único commit firmado como la fundación, lo sube al escaparate (el único repositorio donde se permite `push --force`), espera a que GitHub Pages termine, comprueba que no falta ningún archivo y borra la carpeta temporal. Necesita `git` y `gh` con sesión iniciada y permiso en la organización. Si PowerShell no deja ejecutar scripts: `powershell -ExecutionPolicy Bypass -File .publicar.ps1`.
+
+La web nueva tarda uno o dos minutos en verse en https://fundacion-siete-hilos.github.io/ (recarga con Ctrl+F5).
 
 ---
 
@@ -113,5 +118,6 @@ css/styles.css           estilos; la paleta de colores está en :root, al princi
 js/contenido.js          ← TEXTOS E IMÁGENES
 js/main.js               menú, slider, tarjetas y panel
 js/animacion-mascota.js  vuelo de la mascota y aparición del contenido
+publicar.ps1             publica una copia limpia de main en el escaparate
 assets/img/              imágenes (mascota, cajas, cuidados, slides, leo, placeholders)
 ```
