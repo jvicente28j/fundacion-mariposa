@@ -2,12 +2,12 @@
 
 > Los agentes actualizan este archivo en cada commit relevante. El plan completo está en `PLAN.md`.
 
-## Estado actual (13/12/2026)
+## Estado actual (17/12/2026)
 - Web publicada: https://jvicente28j.github.io/fundacion-mariposa/ (GitHub Pages desde `main`). El usuario revisa a partir de ahora en la web publicada.
 - Siguiente paso exacto: ninguno; esperar indicaciones del usuario. Las ramas de trabajo nuevas salen de `main` con upstream propio y nunca se fusionan sin su aprobación.
 - Pendiente:
-  - Imagen definitiva de «Nuestro equipo» (slide 3 de Descubre): sustituir `assets/img/slides/slide-3-equipo.webp` con el mismo nombre (y su alt en contenido.js).
   - Migración del repositorio a la organización (Pista B, aplazada por el usuario).
+- [x] Imágenes de Descubre definitivas: el usuario sustituyó las tres (mismos nombres, 1600 × ~1455 px, .webp de 129–142 KB); la 3, «Nuestro equipo», ya no es provisional. Su alt nuevo se copió EXACTO de docs/textos-descubre.md a contenido.js, y se quitaron las menciones a «provisional» del comentario de contenido.js, README y PLAN. Ya no queda ninguna imagen provisional en la web. Comprobado por Claude a 390 (DPR 3) y 1366 px: imágenes enteras, con su proporción y nítidas, altura del marco estable al cambiar de slide (326 y 464 px), axe sin fallos y consola limpia. Revisado por Codex a 390, 768 y 1366 px: naturalWidth 1600 en las tres, 78/78 comparaciones exactas con el documento, nueve auditorías axe sin infracciones, consola limpia y sin desbordes.
 - [x] LinkedIn ya no está pendiente: la caja del pie enlaza a https://www.linkedin.com/in/derma-vii-258235456/ (pestaña nueva, rel="noopener") con «Derma VII» como texto secundario y el mismo estilo que Instagram y Correo. Cambio directo en `main` (solo js/contenido.js; la regla .red--pronto de styles.css se queda para futuras redes sin url, pero ya no se aplica). Revisado por Codex a 390, 768 y 1366 px: URL exacta, target _blank y rel noopener, tres cajas con el mismo estilo computado (fondo, sin borde, 84 px de alto, padding 18 × 20), consola limpia, axe sin fallos y sin desbordes.
 - [x] Servidor local parado: el `npx serve -l tcp://0.0.0.0:8000` que lanzó Claude (node PID 13100 y su cmd PID 14232) se detuvo por su id; el puerto 8000 queda libre. Para volver a probar en local: `npx serve -l 8000 .`
 

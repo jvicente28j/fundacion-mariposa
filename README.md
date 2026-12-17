@@ -47,7 +47,7 @@ imagen: { src: "assets/img/cuidados/infografia-cuidados.webp", alt: "Infografía
 Consejos:
 - Usa nombres de archivo **sin espacios, tildes ni mayúsculas** (`leo-familia.jpg`, no `Leo Familia.JPG`). GitHub Pages distingue mayúsculas de minúsculas.
 - Las fotos se ven bien a unos **1200 px de ancho** y conviene que no pasen de **300 KB** (puedes reducirlas con https://squoosh.app).
-- Las imágenes del slider se muestran **enteras, con su proporción, sin recorte 4:3**. Las actuales son archivos `.webp` de **1080 × ~985 px**. La tercera es provisional: se puede sustituir conservando `assets/img/slides/slide-3-equipo.webp`.
+- Las imágenes del slider se muestran **enteras, con su proporción, sin recorte 4:3**. Las actuales son archivos `.webp` de **1600 × ~1455 px**. Para cambiar una, sustitúyela con el mismo nombre de archivo.
 - Las imágenes de los paneles también se muestran enteras.
 
 ### Qué hay en `contenido.js`

@@ -38,7 +38,7 @@ Fundación Siete Hilos
 
 **Alt de la imagen:** Esquema de la piel: epidermis, lámina densa y dermis unidas por fibrillas de anclaje de colágeno VII; sin colágeno VII la epidermis se despega y se forma una ampolla.
 
-## Slide 3 — imagen `assets/img/slides/slide-3-equipo.webp` (PROVISIONAL, se sustituirá por otra con el mismo nombre)
+## Slide 3 — imagen `assets/img/slides/slide-3-equipo.webp` (definitiva desde el 17/12)
 
 **Título:** Nuestro equipo
 
@@ -46,4 +46,4 @@ Fundación Siete Hilos
 - Y nace de algo que aprendimos mientras lo desarrollábamos. La piel de mariposa afecta a muy pocas personas y casi nadie la conoce. No la conoce el profesor, ni el monitor del comedor, ni el niño de la mesa de al lado.
 - Por eso creamos esta fundación: para ocuparnos de la parte del problema que no cura un medicamento. Explicamos la enfermedad a quien la necesita entender, acompañamos y damos visibilidad.
 
-**Alt de la imagen:** Nuestro equipo (imagen provisional).
+**Alt de la imagen:** Nuestro equipo: corte de la piel con cinco fibrillas de anclaje de colores, una por cada integrante: Sofia Puerta, directora de desarrollo farmacéutico y formulación; Carmen Guillomía, directora de seguridad preclínica y asuntos regulatorios; Paula Molina, directora de comunicación y desarrollo comercial; Marina Mateo, directora del departamento de bioinformática y biotecnología; y Jimena Carrillo, responsable médica de ensayos clínicos. Lema: «Cada hilo sostiene la piel. Cada una de nosotras sostiene el proyecto».

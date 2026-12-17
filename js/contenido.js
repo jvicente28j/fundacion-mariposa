@@ -45,8 +45,7 @@ const CONTENIDO = {
   },
 
   descubre: {
-    /* Para cambiar o añadir un slide, edita o copia su objeto completo: título, párrafos e imagen.
-       La imagen 3 es provisional: sustitúyela conservando el mismo nombre de archivo. */
+    /* Para cambiar o añadir un slide, edita o copia su objeto completo: título, párrafos e imagen. */
     slides: [
       {
         titulo: "Descubre la piel de mariposa",
@@ -84,7 +83,7 @@ const CONTENIDO = {
         ],
         imagen: {
           src: "assets/img/slides/slide-3-equipo.webp",
-          alt: "Nuestro equipo (imagen provisional).",
+          alt: "Nuestro equipo: corte de la piel con cinco fibrillas de anclaje de colores, una por cada integrante: Sofia Puerta, directora de desarrollo farmacéutico y formulación; Carmen Guillomía, directora de seguridad preclínica y asuntos regulatorios; Paula Molina, directora de comunicación y desarrollo comercial; Marina Mateo, directora del departamento de bioinformática y biotecnología; y Jimena Carrillo, responsable médica de ensayos clínicos. Lema: «Cada hilo sostiene la piel. Cada una de nosotras sostiene el proyecto».",
         },
       },
     ],
